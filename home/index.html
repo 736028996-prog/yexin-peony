@@ -15,13 +15,19 @@
   .veil{background:linear-gradient(90deg,rgba(247,245,240,.66),rgba(247,245,240,.20))}
   a,button{color:inherit;font:inherit}
   a:focus-visible,button:focus-visible{outline:2px solid #3a3733;outline-offset:5px}
-  nav a{text-underline-offset:5px}
+  .bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .brand{font-size:15px;letter-spacing:.34em;text-decoration:none}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;text-decoration:none;opacity:.68;padding-bottom:3px;text-underline-offset:5px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  .intro-link{margin-left:18px;font-size:12px;letter-spacing:.12em;text-decoration:none;opacity:.7}
   main{align-self:center;padding:54px 0}
   h1{font:400 clamp(72px,16vw,230px)/1 "Songti SC",SimSun,serif;letter-spacing:.07em;margin:0}
   p{margin:24px 0 0;font-size:clamp(15px,2vw,21px);letter-spacing:.24em}
   button{border:1px solid #3a373355;border-radius:99px;background:#ffffffb8;padding:8px 15px;cursor:pointer}
   button[hidden]{display:none}
-  @media(max-width:600px){.veil{background:rgba(247,245,240,.52)}}
+  @media(max-width:600px){.veil{background:rgba(247,245,240,.52)}.bar{gap:14px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.brand{font-size:13px}.intro-link{margin-left:14px}}
 </style>
 <meta name='robots' content='max-image-preview:large' />
 <style id="wp-img-auto-sizes-contain-inline-css">
@@ -52,12 +58,20 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   <video id="background" class="background" muted loop playsinline preload="none" poster="/assets/home-bg-12.jpg" aria-hidden="true"
     data-source="/assets/home-bg-12.mp4"></video>
   <div class="veil" aria-hidden="true"></div>
-  <nav aria-label="网站导航"><a href="/">← 返回开场</a></nav>
+  <header class="bar">
+    <a class="brand" href="/home/">叶馨</a>
+    <nav aria-label="网站导航">
+      <a href="/home/" aria-current="page">首页</a>
+      <a href="/projects/">项目</a>
+      <a href="/articles/">文章</a>
+      <a href="/about/">关于我</a>
+    </nav>
+  </header>
   <main>
     <h1>叶馨</h1>
     <p>个人网站</p>
   </main>
-  <footer><button type="button" id="playback" hidden>暂停背景</button></footer>
+  <footer><button type="button" id="playback" hidden>暂停背景</button><a class="intro-link" href="/">← 返回开场</a></footer>
 </div>
 <script>
   const video = document.querySelector('#background');

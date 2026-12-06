@@ -284,5 +284,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   requestAnimationFrame(tick);
 })();
 </script>
+<script>
+/* 兼容旧链接 ?yexin_view=home，自动跳到主页 */
+if (location.search.indexOf('yexin_view=home') > -1) location.replace('/home/');
+</script>
 </body>
 </html>

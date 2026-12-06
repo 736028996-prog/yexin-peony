@@ -59,10 +59,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     <div class="stills" id="stills"><img id="startImage" class="media" alt="含苞的浅粉色牡丹" hidden><img id="endImage" class="media" alt="盛开的浅粉色牡丹" hidden></div>
     <video id="bloomVideo" class="media" muted playsinline preload="auto" hidden></video>
   </div>
-  <div class="botanical"><strong>牡丹 /</strong><span>Peony · Paeonia</span></div>
+  <div class="botanical"><strong>叶馨 /</strong><span>AI Product Manager</span></div>
 </main>
 <div class="bottom">
-  <p class="status" role="status" id="status"><span class="dot"></span>用滑块预览花开，或开启摄像头。</p>
+  <p class="status" role="status" id="status"><span class="dot"></span>花正自己开合 · 拖动滑块或开启摄像头即可手动控制。</p>
   <div class="controls"><span>含苞</span><input id="progress" type="range" min="0" max="1" step="0.001" value="0" aria-label="开花进度"><span>盛放</span></div>
   <button id="cameraButton">启用摄像头</button><br>
   <a class="entry-link" href="/home/">进入主页 <span aria-hidden="true">↗</span></a>
@@ -88,6 +88,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   const clamp = (n,a=0,b=1) => Math.max(a,Math.min(b,n));
   const smoothstep = n => n*n*(3-2*n);
   let target=0, filtered=0, progress=0, lastFrame=0, lastSeen=0;
+  const reduceMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  let autoBloom = !reduceMotionQuery.matches;
+  const autoStart = performance.now();
   let inputMode='manual', mediaMode='images', videoReady=false, preferImages=false;
   let stream=null, hands=null, cameraGeneration=0, busy=false, lastInference=0, lastCameraFrame=-1;
   let videoFailed=false, lastSeek=0, cameraStarting=false;
@@ -118,7 +121,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     $(key+'File').addEventListener('change',event=>{
       const file=event.target.files[0];if(!file)return;
       if(objectURLs[key])URL.revokeObjectURL(objectURLs[key]);
-      objectURLs[key]=URL.createObjectURL(file);loadImage(key,objectURLs[key]);preferImages=true;setMedia('images');
+      objectURLs[key]=URL.createObjectURL(file);autoBloom=false;loadImage(key,objectURLs[key]);preferImages=true;setMedia('images');
     });
   }
   const videoTimeout=setTimeout(()=>{if(!videoReady){videoFailed=true;reportAssets();}},8000);
@@ -142,6 +145,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     $('debugToggle').textContent=hidden?'显示调试 ↙':'隐藏调试 ↗';$('debugToggle').setAttribute('aria-pressed',String(hidden));
   };
   function manual(value){
+    autoBloom=false;
     if(inputMode!=='manual'){inputMode='manual';stopCamera();}
     target=clamp(value);status('手动控制 · 滚轮、左右拖动或滑块');
   }
@@ -185,8 +189,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     ctx.fillStyle='#ac7e7d';for(const v of p){ctx.beginPath();ctx.arc(v.x*640,v.y*480,3,0,Math.PI*2);ctx.fill();}
   }
   const MODEL_SOURCES=[
-    'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/',
-    'https://unpkg.com/@mediapipe/hands@0.4.1675469240/'
+    '/hands/',
+    'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'
   ];
   function loadHands(base){
     if(window.Hands)return Promise.resolve();
@@ -227,6 +231,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   }
   async function startCamera(){
     if(cameraStarting)return;
+    autoBloom=false;
     if(inputMode==='camera'){inputMode='manual';stopCamera();status('手动控制 · 滚轮、左右拖动或滑块');return;}
     const generation=++cameraGeneration;cameraStarting=true;$('cameraButton').disabled=true;
     status('正在请求摄像头与加载手势模型…');
@@ -253,6 +258,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   $('cameraButton').onclick=startCamera;
   function tick(now){
     const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):1/60;lastFrame=now;
+    if(autoBloom&&inputMode==='manual')target=(1-Math.cos((now-autoStart)/1000*(Math.PI*2/11)))/2;
     if(inputMode==='camera'&&now-lastSeen>400)target=0;
     filtered+=(target-filtered)*(1-Math.exp(-dt/.1));
     progress+=(filtered-progress)*(1-Math.exp(-dt/.2));

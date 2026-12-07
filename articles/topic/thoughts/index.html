@@ -21,6 +21,11 @@
   h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
   .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
   a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .hero{text-align:center;margin:0 0 clamp(34px,5.5vw,58px)}
+  .hero h1{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;font-weight:800;font-size:clamp(32px,5.2vw,56px);letter-spacing:-.02em;line-height:1.28;margin:0 0 20px;color:#242220}
+  .hero p{max-width:730px;margin:0 auto;color:#6d6961;font-size:clamp(15px,1.7vw,18px);line-height:1.85;letter-spacing:.01em}
+  .hero--compact h1{font-size:clamp(24px,3.2vw,32px);font-weight:700}
+  .hero--compact p{font-size:13px;letter-spacing:.12em;color:var(--muted)}
   .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
   .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
   .topics a:hover{background:#efece4}
@@ -51,8 +56,10 @@
   </nav>
 </header>
 <main>
-<h1>个人随想</h1>
-<p class="lede">共 45 篇 · 按时间倒序</p>
+<div class="hero hero--compact">
+  <h1>个人随想</h1>
+  <p>共 45 篇 · 按时间倒序</p>
+</div>
 <div class="topics" role="group" aria-label="按主题筛选">
   <a href="../../../articles/">全部文章</a>
   <a href="../../../articles/topic/ai-insight/">AI 洞察</a>

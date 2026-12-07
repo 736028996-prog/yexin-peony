@@ -74,11 +74,26 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   .rv{opacity:0;transform:translateY(16px);filter:blur(8px);animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0)*1ms)}
   @keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
   @media(prefers-reduced-motion:reduce){.rv{animation:none;opacity:1;transform:none;filter:none}}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-3}
+  video.film{opacity:0}
+  .dim{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(11,13,16,.62),rgba(11,13,16,.14) 70%)}
+  .home{background:#0b0d10;color:#f7f3e6}
+  .home .bar,.home .eyebrow,.hero-content h1,.hero-content .sub{color:#f7f3e6}
+  .hero-content h1 em{color:#f7f3e6;opacity:.85}
+  .home .link{border-color:rgba(247,243,230,.45)}
+  .home .btn{background:#f7f3e6;color:#141515}
+  .crt{position:fixed;pointer-events:none}
+  .glass{inset:-3%;z-index:48;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAIAAABvrngfAAAAFklEQVR42mP439MDRD1IFAM1hUIwAACCu0SbOMNBgAAAAABJRU5ErkJggg==) 0 0/3.04px 3.04px;transform:rotate(.15deg);mix-blend-mode:multiply;opacity:.58}
+  .lens{inset:0;z-index:49;background:radial-gradient(46% 30% at 28% 14%,rgba(255,255,255,.075),transparent),radial-gradient(120% 95% at 50% 46%,transparent 58%,rgb(0 0 18/.34) 100%),linear-gradient(118deg,rgba(255,255,255,.03),transparent 34%)}
+  .grain{inset:0;z-index:50;mix-blend-mode:overlay;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @media print{.crt{display:none}}
 </style>
 </head>
 <body>
 <div class="home">
-  <canvas data-bg data-focus=".5,.5" aria-hidden="true"></canvas>
+  <img class="film" src="/home/hero-poster.webp" alt="" aria-hidden="true">
+  <video class="film" src="/home/hero-film.mp4" poster="/home/hero-poster.webp" muted autoplay loop playsinline aria-hidden="true" onplaying="this.style.opacity=1"></video>
+  <div class="dim" aria-hidden="true"></div>
   
   <header class="bar">
     <a class="intro-link" href="/">← 返回开场</a>
@@ -99,6 +114,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </div>
   </main>
 </div>
-<script src="/home/bg.js?v=sand"></script>
+<div class="crt glass" aria-hidden="true"></div><div class="crt lens" aria-hidden="true"></div><div class="crt grain" aria-hidden="true"></div>
 </body>
 </html>

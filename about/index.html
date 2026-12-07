@@ -77,8 +77,6 @@
 /* 夜间花谷：gladeye.com 的原版编译引擎，本地托管。
    先让首帧图占位（秒开），确认首帧已经画出来以后，再在后台下载引擎和贴图。 */
 (function(){
-  if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}
-
   var TEX=[
     '/assets/valley/valley/flowers/pool_winter.png',
     '/assets/valley/valley/flowers/pool_summer.png',

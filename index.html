@@ -58,7 +58,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     <div class="placeholder" id="placeholder">等待一朵花<br>请选入首帧与尾帧</div>
     <div class="stills" id="stills"><img id="startImage" class="media" alt="含苞的浅粉色牡丹" hidden><img id="endImage" class="media" alt="盛开的浅粉色牡丹" hidden></div>
     <video id="bloomVideo" class="media" muted playsinline preload="auto" hidden></video>
-    <canvas id="gestureBloom" class="media" width="480" height="480" aria-hidden="true" hidden></canvas>
+    <canvas id="gestureBloom" class="media" width="1024" height="1024" aria-hidden="true" hidden></canvas>
   </div>
   <div class="botanical"><strong>叶馨 /</strong><span>AI Product Manager</span></div>
 </main>
@@ -88,9 +88,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   const ctx = el.canvas.getContext('2d');
   const gestureBloom = $('gestureBloom');
   const gestureContext = gestureBloom.getContext('2d');
-  const gestureFrames = new Image();
-  const gestureFrameCount = 60;
-  const gestureColumns = 8;
+  const gestureSheets = [new Image(), new Image()];
+  const gestureColumns = 4;
+  const gestureFramesPerSheet = gestureColumns ** 2;
+  const gestureFrameCount = gestureSheets.length * gestureFramesPerSheet;
   let displayedGestureFrame = -1;
   const clamp = (n,a=0,b=1) => Math.max(a,Math.min(b,n));
   const smoothstep = n => n*n*(3-2*n);
@@ -139,7 +140,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     if(!preferImages)setMedia('video');else reportAssets();
   });
   el.video.addEventListener('error',()=>{clearTimeout(videoTimeout);videoFailed=true;videoReady=false;setMedia('images');});
-  const film = "/assets/bloom-intro.mp4";
+  const film = "/assets/bloom-intro-hd.mp4";
   if (film) { el.video.src = film; el.video.load(); }
   else { clearTimeout(videoTimeout); videoFailed = true; reportAssets(); }
   $('modeButton').onclick=()=>{
@@ -270,7 +271,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     if(cameraStarting){manual(progress);return;}
     autoBloom=false;
     if(inputMode==='camera'){inputMode='manual';stopCamera();status('手动控制 · 滚轮、左右拖动或滑块');return;}
-    if (!gestureFrames.src) gestureFrames.src = '/assets/bloom-gesture.jpg';
+    gestureSheets.forEach((sheet, index) => {
+      if (!sheet.src) sheet.src = `/assets/bloom-gesture-hd-${index + 1}.webp`;
+    });
     const generation=++cameraGeneration;cameraStarting=true;$('cameraButton').textContent='取消启动';
     status('正在启动摄像头，可取消');
     let pendingStream=null,stage='camera';
@@ -317,7 +320,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     el.end.style.transform=`scale(${.83+progress*.17})`;
     // 手势模式直接绘制已解码的视频帧，避免摄像头推理时频繁跳转视频。
     const useGestureFrames = inputMode==='camera' && !preferImages && gestureContext &&
-      gestureFrames.complete && gestureFrames.naturalWidth > 0;
+      gestureSheets.every(sheet => sheet.complete && sheet.naturalWidth > 0);
     gestureBloom.hidden = !useGestureFrames;
     el.stills.hidden = mediaMode==='video' || useGestureFrames;
     el.video.hidden = mediaMode!=='video' || useGestureFrames;
@@ -325,9 +328,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       const frame = Math.round(progress * (gestureFrameCount - 1));
       if (frame !== displayedGestureFrame) {
         const size = gestureBloom.width;
-        const x = (frame % gestureColumns) * size;
-        const y = Math.floor(frame / gestureColumns) * size;
-        gestureContext.drawImage(gestureFrames, x, y, size, size, 0, 0, size, size);
+        const cell = frame % gestureFramesPerSheet;
+        const sheet = gestureSheets[Math.floor(frame / gestureFramesPerSheet)];
+        const x = (cell % gestureColumns) * size;
+        const y = Math.floor(cell / gestureColumns) * size;
+        gestureContext.drawImage(sheet, x, y, size, size, 0, 0, size, size);
         displayedGestureFrame = frame;
       }
     } else if(mediaMode==='video'&&videoReady&&!el.video.seeking&&now-lastSeek>=50){

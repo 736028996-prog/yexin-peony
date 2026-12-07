@@ -302,6 +302,13 @@ if ('serviceWorker' in navigator) {
   }
   async function pickHandsSource(){
     if(!HANDS_MIRROR)return;
+    // 调试用：?hands=mirror / ?hands=origin 可强制指定源。
+    const forced=new URLSearchParams(location.search).get('hands');
+    if(forced==='mirror'||forced==='origin'){
+      handsBase=forced==='mirror'?HANDS_MIRROR:HANDS_BASE;
+      window.yexHandsSource=forced;
+      return;
+    }
     const [local,remote]=await Promise.all([sourceSpeed(HANDS_BASE),sourceSpeed(HANDS_MIRROR)]);
     handsBase=remote<local*.7?HANDS_MIRROR:HANDS_BASE;
     window.yexHandsSource=handsBase===HANDS_MIRROR?'mirror':'origin';
@@ -349,7 +356,6 @@ if ('serviceWorker' in navigator) {
   }
   async function prepareHandsFiles(){
     if(!window.indexedDB)throw Error('浏览器不支持本地模型存储');
-    await pickHandsSource();
     for(const name of handsFiles){
       if(handsBlobs.has(name))continue;
       const stored=await idbRead(name);
@@ -367,21 +373,27 @@ if ('serviceWorker' in navigator) {
     if(file==='hands_solution_packed_assets_loader.js')file='hands_lite_assets_loader.js';
     return handsBlobs.get(file)||HANDS_BASE+file;
   }
-  function loadHands(){
-    if(window.Hands)return Promise.resolve();
+  function loadHandsScript(base,timeout){
     return new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src=HANDS_BASE+'hands.js';
+      script.src=base+'hands.js';
       const finish=error=>{
         clearTimeout(timer);
         if(error){script.remove();reject(error);}
         else resolve();
       };
-      const timer=setTimeout(()=>finish(Error('手势组件下载超时')),12000);
+      const timer=setTimeout(()=>finish(Error('手势组件下载超时')),timeout);
       script.onload=()=>finish(window.Hands?null:Error('手势组件不可用'));
       script.onerror=()=>finish(Error('手势组件下载失败'));
       document.head.append(script);
     });
+  }
+  async function loadHands(){
+    if(window.Hands)return;
+    if(handsBase!==HANDS_BASE){
+      try{await loadHandsScript(handsBase,8000);return;}catch{}
+    }
+    await loadHandsScript(HANDS_BASE,25000);
   }
   let modelRequest;
   window.yexHandsStatus='idle';
@@ -389,6 +401,7 @@ if ('serviceWorker' in navigator) {
     if(!modelRequest){
       window.yexHandsStatus='loading';
       const request=(async()=>{
+        await pickHandsSource();
         await Promise.all([loadHands(),prepareHandsFiles()]);
         const candidate=new window.Hands({locateFile:locateHandsFile});
         candidate.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.65,minTrackingConfidence:.6});
@@ -404,6 +417,7 @@ if ('serviceWorker' in navigator) {
       })().catch(error=>{
         if(modelRequest===request)modelRequest=null;
         if(window.yexHandsStatus!=='ready')window.yexHandsStatus='error';
+        window.yexHandsError=String(error&&error.message||error);
         throw error;
       });
       modelRequest=request;

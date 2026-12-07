@@ -80,6 +80,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   <p id="trackingInfo">21 LANDMARKS · 等待摄像头</p>
 </details>
 <script>
+/* 手势模型只下载一次：/hands/ 下约 5.5 MB 组件由 Service Worker 缓存，后续打开直接命中本机缓存。 */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(() => {});
+}
+</script>
+<script>
 /* 单文件，无构建。素材默认同目录 peony.mp4 / start.jpg / end.jpg。
    MediaPipe 仅在启用摄像头时加载；图像和视频留在本机，无上传接口。 */
 (() => {
@@ -250,8 +256,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     }
     return modelRequest;
   }
+  // 等缓存层就绪再预下载，保证首次下载能进缓存；之后打开直接命中，约 0.3 秒起好。
+  const cacheReady=('serviceWorker' in navigator&&navigator.serviceWorker.ready)
+    ?Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,2500))])
+    :Promise.resolve();
   // Start the model download without starting the webcam or asking for permission.
-  setTimeout(()=>{if(!document.hidden&&!hands&&!cameraStarting)warmHands().catch(()=>{});},1500);
+  setTimeout(()=>{if(!document.hidden&&!hands&&!cameraStarting)cacheReady.then(()=>warmHands(),()=>warmHands()).catch(()=>{});},1200);
   async function prepareHands(generation){
     const started=performance.now();
     const showLoading=()=>{

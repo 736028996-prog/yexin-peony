@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>NotebookLM 的引用能定位到段了，我反而看出了几处不对 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>NotebookLM 的引用能定位到段了，我反而看出了几处不对</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.06.14</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">6 月 NotebookLM 上了来源归属。我拿它读行业报告，一份问十来个问题，引用能直接定位到段以后，每个答案都点开，结果发现有时它引的那段和结论并不相关。发现了就追问依据。结论最后进工作文档，旁边一直开着 ChatGPT 对照。会议记录还是不准，问题在转写本身。</p>
+<div class="prose">
+<p>年初我写过一篇，说用 NotebookLM 主要做三件事：读行业报告，整理竞品资料，翻会议记录。看中的不是它答得多顺，是答案旁边那条引用，能把我送回原文。那时候引用能指到文档，指不到段，回去还得自己翻。</p>
+<p>6 月 5 日它上了来源归属功能。这段时间我主要拿它读行业报告。</p>
+<h2>一份报告，问十来个问题</h2>
+<p>我读报告的方式是问。一份报告丢进去，一般问十来个问题：市场规模多大，增速多少，几个细分方向各占多少，报告自己的判断是什么，依据是哪几个数。</p>
+<p>问完这十来个，一份几十页的报告里我要的东西，大概就齐了。剩下的，是核。</p>
+<h2>能定位到段了</h2>
+<p>这次的变化就一点：引用能直接定位到段。点一下，原文那一段亮出来，不用翻。</p>
+<p>省下来的时间，一次也就几十秒。但这几十秒，正好是我以前最容易偷懒的地方。以前引用只指到文档，一份报告几十页，翻两页没找到，我就算了，信它一次。</p>
+<p>一份报告十来个问题，每个都要翻，加起来就不是几十秒了。以前真正核过的，大概只有其中两三个。现在每个答案，我都点开。</p>
+<h2>点开以后，看出有些引用和结论不相关</h2>
+<p>每个都点开以后，看到了一个以前没注意的问题：有时候它引的那一段，和它得出的结论并不相关。</p>
+<p>它给出一个判断，旁边挂着引用，点开是报告里的一段，讲的却是别的内容，或者只是提到了相关的词，撑不起那个判断。结论不一定错，也许报告别处有依据，但它挂的这条引用撑不住。</p>
+<p>以前引用只到文档，这个问题看不见。整份报告里总能找到相关的内容，我会默认它是从某处来的。定位到段以后，引用和结论之间的距离暴露出来了。</p>
+<h2>发现以后，追问它依据</h2>
+<p>发现这种情况，我的做法是追问：这个结论的依据在哪一段。</p>
+<p>追问比自己去翻快，也比直接把结论扔掉好。它要么给出一段更贴的依据，要么就得把话收回来一点。不管是哪一种，我手上都多了一个判断：这个结论能不能用，能用到什么程度。</p>
+<p>我没有把这件事当成它的缺点来记。一个会引错段的工具，只要能被追问，比一个从不给引用的工具好用得多。</p>
+<h2>结论进工作文档，旁边开着 ChatGPT</h2>
+<p>读完的报告，结论最后进的是工作文档。</p>
+<p>所以我对引用这件事格外在意。进了工作文档的数，会被别人拿去用，拿去做判断。一个引错的数写进去，传出去的时候，已经没人记得它是从哪来的了。</p>
+<p>读报告的时候，我旁边一般还开着 ChatGPT，做对照。同一个问题，两边各问一次，结论对得上，心里踏实一点；对不上，就是需要自己去核的地方。NotebookLM 的长处是引用贴着原文，ChatGPT 的长处是能跳出这一份报告，说说别的来源怎么讲。两个一起用，比单用一个稳。</p>
+<h2>看引用的目的变了</h2>
+<p>这件事让我注意到自己一个习惯的变化。</p>
+<p>引用不准的时候，我看引用是为了防它编：它说的话，原文里到底有没有。引用准了，我看引用变成了核对：这一段是不是真的支持这个结论。</p>
+<p>同一个动作，目的换了。前一种问的是信不信它，后一种问的是它说得对不对。行业报告尤其需要后一种。报告里预测值和实际值常常写在一起，不同来源的口径不一样，只有定位到段，才看得出它是不是把两处拼在了一起。</p>
+<h2>行业报告里，最容易被拼错的地方</h2>
+<p>读得多了，我大概知道行业报告里哪些地方最容易被引错。</p>
+<p>一是同一个名词在不同章节指的范围不同。前面说的市场，可能是整个行业；后面说的市场，可能只是其中一个细分。答案里如果只写市场规模，挂的却是另一章的引用，数字就对不上口径。</p>
+<p>二是图表和正文不一致。报告里的图常常有自己的注释和统计口径，正文引用的时候又换了说法。定位到段，能看到它引的是正文还是图注，两者经常不是一回事。</p>
+<p>三是预测和实际混在一起。报告喜欢在同一段里既写去年的实际值，又写未来几年的预测值。答案里一个数，是哪一种，只有点开那一段才知道。</p>
+<h2>会议记录还是不准</h2>
+<p>三件事里，会议记录那部分还是不太准，但原因不在 NotebookLM。</p>
+<p>问题在转写本身。录音转成文字，错字很多，人名、产品名、数字尤其容易错。NotebookLM 定位得再准，也只是准确地指向了一段本身就有错的话。</p>
+<p>这件事要在前面解决，不在它这里。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/notebooklm-citations-now-point-to-the-paragraph" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

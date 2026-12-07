@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>两三家商家内测，全说不知道怎么填 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>两三家商家内测，全说不知道怎么填</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2022.02.13</span><span>实战复盘</span><span>4 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">把活动配置开放给商家自己做，内测只放了两三家，清吧和夜店都有，反馈一致：配置项太多，最卡的是优惠条件。少的不是说明，是一份能照着改的活动。这次我整理了十来个案例，加上用户侧预览，内测的几家已经能自己配出活动了。</p>
+<div class="prose">
+<p>以前商家想在贪杯熊上做活动，得先找负责对接的运营同事。商家把想法和资料交过来，运营整理好，再去后台配置。最近我们把这部分开放给商家，想让他们不用每次都等人。</p>
+<p>内测只放了两三家商家，清吧和夜店都有，反馈一致：配置项太多，不知道怎么填。</p>
+<p>顺着我们设计的流程走，很容易觉得没问题。选活动类型，填内容，设时间，确认发布，每一步都有用。可这个流程默认了一件事，进来的人已经知道自己要做一场什么样的活动。商家可能还没想这么细。他知道想做个优惠，想让某个时段多来些人，但这跟一份能直接往后台填的方案，中间差一截。拿开业优惠打比方，吸引人到店是一个想法，哪些商品参与、什么时候能用、有什么限制，得接着往下想。表里每一格都在等答案，我们没考虑这些答案从哪来。</p>
+<p>而且商家会做生意，不等于熟悉贪杯熊的配置方式。几句话能讲清的优惠，放到后台要拆开填。每个词都认识，组合起来是不是自己想做的那场活动，还得琢磨。</p>
+<h2>最卡的是优惠条件</h2>
+<p>配置项里，商家最卡的是优惠条件。</p>
+<p>活动类型好选，时间好填，商品勾一勾也不难。到了优惠条件，就停住了：满多少减多少，还是第几杯半价；限不限人数，能不能和别的优惠一起用；到店核销的时候，店员看什么。条件越多，格子越多，商家越容易在某一格上停下来，放弃。停下来的那一格，往往就是运营原来要接着问的那一句。</p>
+<p>这些问题，商家做生意的时候心里都有数，只是从来没有被要求一项项写下来。平时店员口头说一句今晚第二杯半价就行了，放到后台，每一个没说出口的条件都得变成一个格子。</p>
+<p>条件还是最容易出错的地方。填错了时间，用户看到的是活动还没开始；填错了条件，用户到店以后才发现用不了，这比没有活动还伤。所以优惠条件那一格，最该配上案例，也最该配上预览。</p>
+<h2>清吧和夜店，不一样</h2>
+<p>内测的两三家里，清吧和夜店都有。样本很少，但一次覆盖了两种店，至少能提早看到两种不一样的卡法。</p>
+<p>两种店做活动的方式差得挺远。清吧的活动常常是细水长流的，某个时段的酒水优惠，某个套餐；夜店的活动更像一场场的事件，某个晚上，某个主题，时间短，节奏快。</p>
+<p>同一套配置项，放在两种店面前，卡住的地方大概也不太一样。案例如果只照着一种店来准备，另一种店用起来就会别扭。</p>
+<h2>空表前面少了个人</h2>
+<p>负责对接的运营同事，原来就在做这段整理。运营原来在做的，正是把商家嘴里的优惠，翻译成后台的条件。商家发来的信息不一定齐，他们确认哪些还缺，把条件弄清，才往后台录。商家交过来的东西和最后填进系统的东西，中间有人处理过。换成自助，页面不会像同事一样接着问。站在做功能的这边，很容易只看到运营最后那下录入，把前面的工作漏掉。</p>
+<p>全部交回运营也不对，常规活动每次从头解释，还是原来的问题。这次补了活动案例库，上线时放了十来个案例。商家先看已有的活动，挑一个接近自己想法的，套用以后再改时间、商品和优惠条件，不用每项从零开始想。一个例子，比给字段加几行说明管用。</p>
+<p>上线时的十来个案例，是我整理的。</p>
+<p>整理案例，比写配置说明难。说明只要解释每一项是什么；案例得是一场说得通的活动，时间、商品、优惠条件放在一起，要像一家真实的店会做的事。整理的时候，我尽量让每个案例都是一场说得通的活动，而不是把配置项挨个填满的样板。</p>
+<p>十来个不算多，够商家找到一个接近的起点，又不至于挑花眼。</p>
+<p>案例选哪个、套用后改哪里，也得清楚。不能做一大堆案例让商家在里面找半天，更不能让他以为套用就等于适合自己的店。优惠要不要做、做到什么程度，还是商家拿主意。</p>
+<h2>发布前再看一眼</h2>
+<p>我们也做了用户侧预览。填完以后，先看看用户最后看到的样子，再决定发布。</p>
+<p>填表时容易盯着有没有漏项，切到预览，才能把内容连起来读。一项时间、一项商品、一项使用条件，单独看都没问题，放一起未必是商家想表达的意思。特别是套用了案例以后，有些条件可能顺手就留下了，自己并没认真确认过。</p>
+<p>真把不合适的活动发出去，又得回来改、解释，发布前多看一眼没什么不好。预览里读到的，是用户会读到的原话，条件写得绕，一读就能发现。只是别让预览变成再填一次表。</p>
+<p>案例库和预览补上以后，除了看商家怎么用，也想听对接同事那边还有什么问题。商家会来问什么，哪些地方仍然需要他们帮忙？如果中间反复找运营，最后自己按一下发布，也算一次自助完成，光看这个数字看不出来。有些特别的活动估计还是得沟通，没必要全塞进配置里。常规的这些，有了案例以后能不能顺着往下做，看下一轮。至少内测的这两三家，补上案例和预览以后，已经能自己把活动配出来了。</p>
+<h2>能配出来，和配得对</h2>
+<p>能自己配出来是好消息，但我想再多看一步：配出来的，和他们想做的是不是一回事。</p>
+<p>套用案例最大的风险，是把案例里的条件原样留下。案例里写着限周末，商家想做的是工作日，改了时间，忘了改条件，活动看起来配好了，其实是另一场活动。</p>
+<p>所以预览那一步更重要了。它不是走个过场，是让商家在发布前，用用户的眼睛把自己的活动读一遍。</p>
+<p>能自己配，也意味着运营那边的来回会少一些，这是当初开放自助的目的。少了多少，还得问对接的同事。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/a-form-is-not-an-activity-plan" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

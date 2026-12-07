@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>国产模型调用量反超那周，我想起了当时选 GPT-4o mini 的理由 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>国产模型调用量反超那周，我想起了当时选 GPT-4o mini 的理由</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.03.30</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">OpenRouter 和斯坦福 HAI 的数据说，中国模型的周调用量首次超过美国，我不意外。去年给文案模块选 GPT-4o mini，主要是因为英文 Listing 的质量，当时拿十来条文案和 DeepSeek 比过，英文偏直译。如果重新考虑旧模块的选型，我最没把握的是 Shopee 上的东南亚语言。</p>
+<div class="prose">
+<p>这个月看到一组数据，OpenRouter 和斯坦福 HAI 联合发的：中国模型的周调用量首次超过美国。</p>
+<p>我不意外。便宜、中文好、接口稳，这一年早有感觉。</p>
+<h2>去年选 GPT-4o mini，是因为英文</h2>
+<p>去年在上一家公司，给 Smart Photo 接文案模块，选的是 GPT-4o mini。主要理由只有一条：英文 Listing 的质量。</p>
+<p>文案模块写的是多语言 Listing，量最大的是亚马逊英文。英文 Listing 要读起来像本地卖家写的，不能像翻译过去的。这一条在跨境电商里很实际，买家看得出来。</p>
+<p>当时正式比过国产模型，比的是 DeepSeek，拿了十来条文案。中文没问题，英文写出来偏直译：句子是对的，但语序和用词，像是在中文里想好了再换成英文。GPT-4o mini 那边自然一些。就这一条，定了。</p>
+<h2>十来条，够看出什么</h2>
+<p>十来条不多。现在回头看，它够看出一件事，不够看出另一件。</p>
+<p>够看出的是风格。直译的毛病，不需要很多条，读几条就能感觉到，每一条都带着同样的痕迹：先按中文的顺序想好，再一个词一个词换成英文。十来条里，这个痕迹是一致的。</p>
+<p>不够看出的是稳定。一个模型在十来条里表现一致，不代表在几千条里也一致。去年那次，我们其实只回答了它写得像不像，没回答它每次都写得一样不一样。</p>
+<p>那时候风格差得明显，前一个问题就够做决定了。今年如果再比，差距小了，后一个问题就躲不开。</p>
+<h2>调用量反超说明了什么</h2>
+<p>调用量反超说明的，主要是觉得便宜、好用、够用的人多了。这和英文 Listing 像不像本地卖家，是两个问题。调用量里有大量中文场景，有大量代码和对话，这些国产模型确实强。</p>
+<p>而且调用量是一个总数。总数反超，不代表每一类任务都反超。写英文 Listing，是一类很窄的任务，窄到在总数里几乎看不见。</p>
+<p>所以我不会因为这组数据，就觉得当时选错了。但它是一个信号：一年过去，差距可能已经不是去年那样了，值得认真再比一次。</p>
+<h2>回看旧模块，如果换，最担心的是多语言</h2>
+<p>假如重新做那次选择，我最担心的不是英文，是多语言。</p>
+<p>当时的文案模块除了亚马逊英文，还覆盖 Shopee、TikTok Shop 的几种语言。英文是量最大的，也是最好比的，拿一批出来，好坏一眼就能看出来。其他几种语言不一样，写得好不好，不容易找人判断，往往要靠平台和运营的反馈，一轮下来要很久。</p>
+<p>换一个模型，英文也许比完就能定；其他语言的质量稳不稳，要跑一段时间才知道。这段时间里出的文案，都在平台上挂着。文案挂上去以后，买家不会告诉你这段话读着别扭，只会少下单。</p>
+<h2>最没把握的，是东南亚语言</h2>
+<p>几种语言里，我最没把握的是 Shopee 上的东南亚语言。</p>
+<p>那时英文好坏，团队里有人能读，读几条就有个大概。东南亚那几种语言，写得地道不地道，判断只能靠别人：靠平台的反馈，靠当地的运营，或者靠买家的反应。每一种都来得慢，而且不一定准。</p>
+<p>所以换模型这件事，在英文上是一次比较，在东南亚语言上更像一次赌。赌输了，不会马上知道，会在一段时间里悄悄地让商品页变差。</p>
+<h2>我自己偶尔用</h2>
+<p>我自己平时，也偶尔用国产模型。</p>
+<p>这组数据里的反超，大概不是我这样的人贡献的，更多来自在意价格的、做中文场景的、自己部署的人。</p>
+<p>一个人平时用什么，和一个模块该用什么，是两件事。前一件看习惯，后一件看质量。我个人偶尔用，不影响认真比；认真比完换了，也不影响我个人照旧。调用量说的是一大群人的选择，换不换，要看的是这一个模块的质量。</p>
+<h2>比的方式</h2>
+<p>所以这组数据对我来说，不是换的理由，是比的理由。</p>
+<p>真比的话，我大概会分开来：英文拿同一批商品，两边各跑一轮，这次条数要比去年多，多到能看出稳不稳，不只是看直译的问题还在不在；其他语言不急，先挑一个量小的平台试，跑够时间再说。</p>
+<p>去年那次比较，理由是对的。假如今年再比一次，理由可能还对，也可能不对了。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/when-chinese-models-passed-in-usage" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

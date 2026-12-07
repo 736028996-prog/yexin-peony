@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>Smart Photo 能卖，但我们没卖 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>Smart Photo 能卖，但我们没卖</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2025.11.08</span><span>实战复盘</span><span>4 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">我们认真讨论过把 Smart Photo 对外做成 SaaS，我也做过可行性分析，定价、客群分层、冷启动都想过。最后没推，不是能力问题，是公司选择：跨境电商公司，AI 是服务主业的工具，赛道又卷。现在整理这段判断，内部有人用和外面有人愿意买，中间还有不少事情。</p>
+<div class="prose">
+<p>Smart Photo 有没有可能拿出去卖？这个问题我们认真讨论过，我也做过商业化的可行性分析。它已经能给内部运营做商品图，场景模板、按品类适配的模型、CLIP 排序、三步操作的交互框架都有了，这些模块都可复用，做成多租户 SaaS 在架构上没有硬伤。</p>
+<p>最后没有往外推。</p>
+<p>现在整理这段经历，我不想把它写成一个差点成功的创业故事。没有外部付费验证，就不知道真卖出去会怎样。可也不能因为没做，就把之前的考虑一笔带过。一个工具做到了有人用，下一步是不是就该卖给更多人，这件事确实让我想了不少。</p>
+<h2>内部有两百多人在用，很容易心动</h2>
+<p>Smart Photo 服务的是跨境电商运营，切进去的是商品图片制作。我们知道同事处理什么品类、图片准备拿去哪里用，也能直接接触到使用中的反馈。产品逐步能用了，两百多个运营天天在用，再看外面的商家，确实会觉得他们可能也有相似的需要。</p>
+<p>我考虑过客群分层、定价模型和冷启动。已有的模板体系、品类模型和操作方式，都有可以复用的部分，不是每来一个用户就得从头做一个工具。站在产品这一侧，会自然地想往前走一点。毕竟认真做出来的东西，谁不希望能多帮一些人。</p>
+<p>但往外看时，熟悉的条件也在一点点消失。公司内部的品类和图片要求，我们是花时间才逐渐摸清的。到了外部，一个商家说他也要商品图，背后可能是另一种商品、另一套图片标准。需求的名字一样，不代表现有模板就能覆盖。以前内部有些前提不用每次重讲，面对陌生用户，这些前提都需要重新交代。用户试了一次，结果不符合预期，他不会自动知道换哪个场景、该找谁反馈，也没有义务再陪我们试几轮。</p>
+<p>内部使用的结果依然有价值，只是它能证明的事情比我希望的少一点。它证明我们在这套业务条件下做成了一件事，不能顺带证明换一批客户也会成立。</p>
+<h2>没推的三个原因</h2>
+<p>第一，公司的性质决定了重心。我们本质是一家跨境电商公司，核心竞争力在供应链和运营，AI 是服务主营业务的工具。老板的判断是，与其分精力做 AI SaaS 跟专业团队竞争，不如聚焦主营业务，用 AI 把内部效率拉到极致，这个回报更确定。站在公司的角度，这个判断我是认同的。</p>
+<p>第二，赛道的格局不适合我们下场。电商 AI 图片这个方向很卷，专门做这个的公司拿了大量融资在砸市场。一个电商公司的内部团队去做 SaaS，投入力度和迭代速度很难正面打。反过来，我们的优势是深扎在真实业务里，对电商运营需求的理解比纯技术公司深得多，这也是产品在内部效果好的原因。</p>
+<p>第三，能力本身是具备的。这一点我一直想说清楚：不是做不了，是在我们公司商业化不是最优解。</p>
+<p>这里最容易省略的，是继续服务内部也还有事情要做。已有品类要维护，没覆盖好的场景要补，运营的实际流程也在变化。把人抽出去做商业化，原来的工作不会跟着消失。同时推进，谁负责哪一边，遇到冲突先保哪一边，都得有人作决定。这些听起来不如上线一个新产品让人兴奋，却是对外卖以后每天都要面对的安排。</p>
+<h2>我对“能卖”的理解，还有点靠近功能</h2>
+<p>从已有能力出发看，确实有可以复用的东西。但写下来以后，我会把可以复用和已经适合商业化分得更开。</p>
+<p>拿收费来说，按张数收看起来直观，用户却可能连续生成了几次都没选到能用的图。系统消耗了资源，用户没有得到他要的结果，这个分歧不会被一个计费页面解决。支持成本也是。内部同事遇到问题，可以把需求和图片带回来讨论；外部客户的问题要怎么接，能承诺多快处理，都会影响他愿不愿意继续用。即使生成过程完全一样，服务这个客户的工作也可能多很多。</p>
+<p>还有结果的预期。对方买的是一个能帮他完成工作的工具，不会因为背后用了 LoRA 或者某种筛选方法，就降低对图片的要求。那些技术选择可以解释我们怎么做，却不能代替他判断值不值。</p>
+<p>对外以后，开发什么也会变成另一种讨论。内部的优先级再难排，至少还能回到同一套业务目标上。外部客户各有各的事情，其中一个愿意付钱让我们增加功能，要不要接？接了，其他客户用不上，那部分以后还要不要维护？不能把第一笔收入单独拿出来看，后面答应做的工作也在里面。</p>
+<p>把这些问题写下来以后，我仍然觉得它值得讨论，只是不再觉得差一个注册入口和支付功能就差不多了。</p>
+<h2>如果以后再试，先缩小一点</h2>
+<p>假设有机会重新验证，我不会先把 Smart Photo 改成一个谁都能注册的通用工具。我更想找一类需求接近、现有能力也比较有把握的用户，先看看我们到底能不能把他的图做好。接近，不能只停在都是电商。商品类型、需要的画面、使用频率、是否愿意自己调整，都值得问清楚。</p>
+<p>如果只能在我们投入大量人工帮助的情况下得到满意结果，这仍然是一条有用的信息。它可能说明产品还不够独立，也可能说明需要的是另一种服务方式。但至少不能把那部分人工藏掉，再给自己看一个很好看的使用数据。</p>
+<p>付费同样不能只听一句有兴趣。愿意试、愿意付一次钱、愿意下次继续用，离得并不近。验证能走到哪一步，就承认哪一步。</p>
+<h2>没有卖出去，也不等于只剩下一点遗憾</h2>
+<p>我还是希望自己做的东西能被更多人用到，这个想法没有变。但更多不一定每次都要靠对外销售来实现。在原有业务里覆盖更多真实需求，把同事已经依赖的部分做好，也是一种继续。</p>
+<p>Smart Photo 留下来的东西，不只有能演示的界面。我们逐渐知道什么样的图片不能用，哪些要求用模板合适，哪些还需要人来判断。这些理解换一家公司未必能直接复制，却会影响我下次怎么看一个新需求。</p>
+<p>如果以后到了一家以 AI 产品为主营业务的地方，这条路我是有完整思路的。有人问能不能对外卖，我还是愿意认真聊。但我会更想先知道，准备卖给谁，他现在怎么解决这件事，以及我们愿意为他持续做多少工作。先把这几个问题谈具体，再打开产品看还缺什么。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/why-smart-photo-stayed-internal" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

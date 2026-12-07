@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>工具调用和 MCP，我听懂了，然后呢 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>工具调用和 MCP，我听懂了，然后呢</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.09.06</span><span>个人随想</span><span>4 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">我常让 Claude 和 ChatGPT 帮我理解技术概念。最近一次是 Agent 里的工具调用和 MCP，解释听得很顺，两边比起来 Claude 更贴项目。那时手上没有具体项目，真到自己动手接的时候，还是不知道从哪判断。最后还是接了，确认自己懂了的办法，是动手试。听懂一个解释，和能在具体问题里用上，中间有段距离。</p>
+<div class="prose">
+<p>我会用 Claude 和 ChatGPT 帮自己理解技术概念。遇到不懂的，可以一直追问，让它换个例子，或者从自己熟悉的产品说起。这个过程确实比对着一个陌生词来回搜索轻松。轻松，也是这篇想说的问题的起点。</p>
+<p>但我现在有点在意，那种听懂了的感觉，到底能保留多久。</p>
+<p>最近一次是 Agent 里的工具调用和 MCP。解释听得很顺，比喻也好懂，我当时觉得清楚了。真到自己动手要接的时候，才发现还是不知道从哪判断。一个解释可以顺着我的问题往下讲，也可以把难的部分暂时绕开。读的时候没有卡住，不一定是自己已经理解了，也可能只是对方把路铺得太顺。</p>
+<h2>没有具体项目，更难判断</h2>
+<p>那次想接 MCP，手上其实没有一个具体的项目在等它。</p>
+<p>没有具体项目，判断就更难。要是有一件具体的事，比如某个工具需要读飞书里的文档，接不接、怎么接，至少有一个参照：接了能不能把这件事做好。没有具体的事，就只能对着概念想，想它能做什么、适合什么，越想越抽象。</p>
+<p>解释听得顺，很大一部分原因也在这里。概念层面的解释，本来就可以讲得很圆；一落到具体的事上，就会冒出解释里没有的细节。我当时缺的，不是更好的解释，是一件具体的事。</p>
+<p>后来想，那次与其说是想接 MCP，不如说是想弄明白它。弄明白一个东西，和用它做一件事，出发点不一样，停下来的地方也不一样。</p>
+<h2>听懂了的感觉，是怎么来的</h2>
+<p>听懂了的感觉，很多时候来自解释本身的顺。</p>
+<p>一个好的解释，会把难的地方铺平：先给一个类比，再一步步往下推，每一步都不跳。读的人跟着走，每一步都懂，走完就觉得全懂了。</p>
+<p>可铺平的路，是解释的一方铺的。它知道哪里难，就把哪里垫高了一点。换成自己走，没有人垫，那些难的地方就露出来了。所以听得越顺，越要留个心眼：顺，可能是讲得好，也可能是难的地方被绕开了。</p>
+<p>这不是解释的问题，是听懂和会用之间，本来就隔着这一段没人垫的路。</p>
+<h2>最后还是接了</h2>
+<p>最后还是接了。</p>
+<p>接的过程，比听解释有用得多。配置写在哪，工具怎么声明，模型什么时候会去调用，调用失败了会怎样，这些在解释里都是一句带过，动手的时候每一步都要真的弄明白。接的过程中，问题自然就具体了：这一步报错是什么意思，这个字段该填什么。具体的问题，得到的回答也具体，而且马上能验证对不对。</p>
+<p>接完以后回头看那段解释，发现它说的都对，只是说的是另一个层次的对。它讲清楚了 MCP 是什么，没讲清楚我接的时候会卡在哪。后者，只有接的时候才知道。</p>
+<h2>换个条件再问</h2>
+<p>这不是说之前的解释没有用。先有一个大致轮廓，才有办法继续问。我只是越来越不想把能重复一段话当成学会了。技术名词解释得再顺，也不能替我决定产品里该怎么做。解释回答的是它是什么，决定要回答的是我该不该用、怎么用，这两个问题中间，隔着自己的条件。</p>
+<p>想确认自己理解到哪里，我会更愿意试着换一个条件。原来的办法在什么情况下不合适，少一份数据会怎样，结果需要及时更新又会怎样。问到这些地方，往往比继续要一个更简单的解释更有意思。</p>
+<h2>动手试，是我确认懂了的办法</h2>
+<p>我确认自己是不是真的懂了，最管用的办法是动手试。</p>
+<p>听懂一个解释，我能复述；动手试一次，我才知道自己复述的是不是对的。复述的时候，所有地方都顺；试的时候，总有一两个地方和我以为的不一样。那一两个地方，就是我原来没懂的。</p>
+<p>动手试也有门槛。有些东西试一次成本很高，比如要动线上的系统；有些东西根本没法试，比如一个方案一年后会怎样。可对 MCP 这种能在自己电脑上接一接的东西，试一次，比问十次都值。试完再回去看解释，读法也变了：以前是跟着它走，现在是拿着自己的问题去对。</p>
+<p>也不想把学习搞得每次都像考试。有些东西只是好奇，知道一点就够了，不必马上找到工作用途。真正准备拿来作决定的部分，再多查一步，和懂的人讨论一下，或者动手试一小段。MCP 那次，就是走到了动手试一小段这一步，才算落了地。</p>
+<h2>Claude 和 ChatGPT，解释得不一样</h2>
+<p>我会同时问 Claude 和 ChatGPT。两边的解释有一点不太一样：Claude 的更贴项目，相比之下，ChatGPT 的更通用一些。</p>
+<p>贴项目的解释，更容易用上，也更容易让我误以为已经懂了。它说的就是我的情况，听起来就像是答案。可它贴的，是我描述出来的那个情况；我没描述到的部分，它也照样讲得很顺。</p>
+<p>所以两边都问，也有一个好处：一个偏情况，一个偏概念，两边对不上的地方，往往就是我该自己去试的地方。</p>
+<p>我在项目里也会问算法同事。有些概念让 AI 先解释，至少能让我知道下一句该问什么；涉及眼前的方案，还是得把具体条件带进讨论。两边不互相替代。AI 帮我把问题问得更准，同事帮我把问题放回真实的条件里。</p>
+<p>有时候觉得，这种方便反而需要自己留一点停顿。停顿不是不信 AI，是给自己一个机会，看看离开了那段解释，自己还剩下多少。别急着继续下一个词，先看看刚才那段话离开屏幕以后，还能不能说出自己的理解。说不出来也没什么，再问就是了。问完，再试一次。</p>
+<p>我还是挺喜欢现在可以随时问的状态。随时能问，是这几年最大的变化之一。只是希望问题越来越具体，而不是收藏的解释越来越多。那次接 MCP，要是一开始就有一件具体的事，大概能少绕一段。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/when-ai-explains-it-too-clearly" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>每个任务一个 Agent，我最担心的是出错难查 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>每个任务一个 Agent，我最担心的是出错难查</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.05.07</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">OpenAI 开源了编排规范 Symphony，每个任务启动一个 Codex 代理。我们的文案模块早就是写和审分开：同一个模型审自己会放水，审校退回最多的是合规和禁用词，退回后由生成模型自动重写。我自己用编码工具也按模块拆，一般同时开三四个。多个 Agent 各做一块，我最担心出错难查，真查过一次，靠的是工具自带的记录。</p>
+<div class="prose">
+<p>4 月底 OpenAI 开源了一个编排规范，叫 Symphony，思路是每个任务启动一个 Codex 代理，任务多就多开，做完各自收。</p>
+<p>这个思路我不陌生。</p>
+<h2>写和审，一开始就分开了</h2>
+<p>去年做文案模块时，生成是一个模型，审校是另一个模型。当时这么分，理由很直接：同一个模型写完再自己审，会放水，它会觉得自己写得挺好。这个理由听起来简单，却是整个设计的出发点，写的人不适合当自己的审稿人，模型也一样。</p>
+<p>审校退回以后，下一步是生成模型自动重写，重写完再审，审过了才到人手里，人最后再全部看一遍。</p>
+<p>所以每个任务一个 Agent，在我们这里早就是这么做的，只是没有这个名字。</p>
+<h2>退回最多的，是合规和禁用词</h2>
+<p>审校打分的四个维度里，退回最多的是合规和禁用词。</p>
+<p>这一点挺说明问题。生成模型写得通顺，关键词也放了，事实大体也对，最容易出事的，是它不知道哪些话在平台上不能说。这些规则是平台定的，会变，有的还很细，生成的时候就算带着规则写，也难免漏。</p>
+<p>禁用词还有一个特点：错一句，可能整条都上不了架。其他维度扣分，是写得好不好；这个维度出事，是能不能用。</p>
+<p>所以审校这个 Agent，最重要的工作其实很窄：拿着一份规则，一句句对。窄，恰恰适合单独拆出来。让写的人同时记着几十条禁用规则，和让一个专门的角色只盯这一件事，后者稳得多。</p>
+<h2>我自己用编码工具，也按模块拆</h2>
+<p>我自己用 Codex 和 Claude Code 的时候，也会把一个任务拆给几个代理，按模块拆，一般同时开三四个，各做各的。</p>
+<p>拆开的好处很明显。每个代理面对的范围小，说清楚要什么容易，做出来的东西也更集中。几个同时跑，时间也省。</p>
+<h2>为什么是三四个</h2>
+<p>同时开三四个，不是越多越好算出来的，是我看得过来的上限。</p>
+<p>每个代理跑一阵，会停下来等确认，或者做完了等我看。开得太多，它们在那里排队等我，我反而成了最慢的那一环。三四个，差不多是我能同时照看、又不让它们等太久的数。</p>
+<p>这也说明一件事：并行的上限，常常不在机器，在看结果的人。</p>
+<h2>最担心的是出错难查</h2>
+<p>但拆多了，我最担心的是出错难查。</p>
+<p>一个代理做错了，如果错就在它那一块，找到它就行。可很多时候，错不在任何一块里，在块和块之间：一个代理改了一个名字，另一个还在用旧的；一个以为另一个会处理某件事，另一个也这么以为。</p>
+<p>三四个同时跑的时候，这种事更容易发生。它们各自拿着任务开始，谁也不知道另一个此刻改到了哪。</p>
+<p>最后结果不对，回头去查，要一块块看。每一块单看都对，合在一起就是不对。</p>
+<p>文案模块那个退回重写的循环，也是一样的道理。转了几圈以后出来的文案如果有问题，要追是哪一轮开始走偏的，就得把每一轮的输入输出都翻出来。</p>
+<h2>真查过一次</h2>
+<p>块和块之间的问题，我真查过一次。</p>
+<p>那次结果不对，几个代理各自的部分看着都没问题。我顺着工具自带的记录往回翻，看每个代理改了什么、改之前是什么样，很快就找到了，问题果然出在两块接头的地方。</p>
+<p>找得快，是因为改动不大，记录也还在。如果改动多，或者记录没留，就是另一回事了。</p>
+<p>现在我也不专门要求每个代理留记录，靠的是工具自带的那一份。够用，但我知道它是工具替我留的，留什么、留多久，不由我定。这次经历让我对拆任务放心了一点，也警惕了一点。</p>
+<h2>框架没写的那一段</h2>
+<p>Symphony 把这件事推得更远：不只是写和审分开，每一件小事都是一个独立的代理。好处是互不干扰，一个坏了不影响别的；代价是出了问题，要从一堆独立的记录里拼出发生了什么。</p>
+<p>所以我看这类编排框架，关心的不是能开多少个代理，是出错了怎么查：每一步留下了什么，能不能顺着一条线追回去。框架没写这一段，得自己补。</p>
+<p>对文案模块，我们的做法是退回的时候说清楚退的是哪一句、为什么。这不只是为了下一轮改得准，也是为了出了问题以后，能顺着退回的理由往回找。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/one-agent-per-task-we-already-did-that" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

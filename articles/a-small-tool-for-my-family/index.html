@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>给伴侣做的小 App，只查天气、公交和限行 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>给伴侣做的小 App，只查天气、公交和限行</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.05.17</span><span>个人随想</span><span>2 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">用 Claude Code 花了几个晚上，给伴侣做了一个小 App，打开就是天气、公交、限行三样。伴侣第一反应是挺好用，打开的时间不固定，三样用得差不多。难的不是技术，是克制：空气质量我想加，最后忍住了。</p>
+<div class="prose">
+<p>给伴侣做了一个小 App。功能很少：查天气，查公交什么时候到，查今天限不限行。打开就是这三样，没有别的。</p>
+<h2>出门前那几分钟</h2>
+<p>起因是出门前的那几分钟。</p>
+<p>要出门的时候，要看的东西就那几样：今天冷不冷、下不下雨，车几分钟到，开车的话限不限行。每一样都在一个不同的 App 里。打开要等，有的还先弹出别的东西，关掉，再找。几样看下来，时间都花在找上了。</p>
+<p>这种烦每天都有，每天都不大，所以一直没人专门去解决它。</p>
+<h2>几个晚上，Claude Code</h2>
+<p>做这个东西花了几个晚上，用 Claude Code 写的。</p>
+<p>技术上没什么难的。天气、公交、限行都有现成的数据可以接，界面就是三块。难的是另一件事。</p>
+<h2>难的是只放三样</h2>
+<p>难的是克制：只放三样，不加第四样。</p>
+<p>做产品的习惯是往上加。做到一半，我想到好几个顺便也可以放进去的东西。最想加的是空气质量，和天气放在一起很自然，数据也现成，加上去几乎不费事。</p>
+<p>最后忍住了。</p>
+<p>每想到一个，我就提醒自己一次：伴侣要的不是多，是不用找。空气质量有用，但不是每次出门都要看的。多放一样，打开的时候就要多扫一眼，那个快就没了。</p>
+<p>这件事在工作里很少发生。工作里的需求往往是往上加的：有人提，有数据，有理由，很难说不。给伴侣做这个，没有人来提需求，加不加只有我自己决定，反而更需要给自己划一条线。</p>
+<h2>伴侣说挺好用</h2>
+<p>做好以后给伴侣用，第一反应是：挺好用。</p>
+<p>我听到的时候挺高兴，因为这句话来得很直接。没有问能不能再加点什么，也没有说哪里不方便，就是打开，看了，说挺好用。</p>
+<p>后来留意了一下，打开的时间不固定。没有一个准点。三样用得差不多，没有哪一样特别多，也没有哪一样没人碰。</p>
+<p>这个结果我挺满意。说明这三样选对了，都是出门前真要看的，没有一样是我以为有用、结果放在那里吃灰的。也说明当时没加空气质量是对的，至少到现在，没有人问起它。</p>
+<h2>最简单，也最稳</h2>
+<p>这大概是我做过最简单的东西，也是用得最稳的一个。它不需要增长，不需要留存，不需要版本计划，只需要下一次打开还能用。</p>
+<p>工作里做的东西，很难有这么干净的目标。做它的那几个晚上，让我想起最开始为什么想做产品：一个具体的人，一件具体的烦，做完以后，那个人说一句好用。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/a-small-tool-for-my-family" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

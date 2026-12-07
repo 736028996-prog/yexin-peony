@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>AI 洞察 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../../home/">首页</a>
+      <a href="../../../projects/">项目</a>
+      <a href="../../../articles/" aria-current="page">文章</a>
+      <a href="../../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<h1>AI 洞察</h1>
+<p class="lede">共 56 篇 · 按时间倒序</p>
+<div class="topics" role="group" aria-label="按主题筛选">
+  <a href="../../../articles/">全部文章</a>
+  <a href="../../../articles/topic/ai-insight/" aria-current="page">AI 洞察</a>
+  <a href="../../../articles/topic/practice/">实战复盘</a>
+  <a href="../../../articles/topic/thoughts/">个人随想</a>
+</div>
+<div class="list">
+  <article class="item">
+    <p class="meta"><span>2026.09.15</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/iris-and-the-search-step-my-agent-doesnt-have/">小红书开源了搜索 Agent，我的竞品监控只看我给的那几页</a></h2>
+    <p>小红书开源了 Search Agent 模型 Iris。年初用 Dify 搭的竞品监控，只抓我给的那批官网首页，产品是陆续加进去的；新冒出来的同类工具，还是我自己定期搜一遍。看到 Iris，我想先试试它能不能找到新出现的工具，最担心的是加上搜索以后，每天推来的东西变多。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.09.14</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/two-weeks-of-releases-what-changed-in-my-toolchain/">两周里四家发新模型，我把日常换成了 Astra</a></h2>
+    <p>9 月初两周，Anthropic、Google、OpenAI、DeepSeek 先后发新模型。以前我日常用的是 Claude，这次拿手上的活试了一轮，试的主要是写代码，把日常换成了 Astra，到现在还在用。它好在想得更深，不满意的是额度不够。OpenAI 终止和 Cursor 的合作，我觉得离我远。判断一个模型值不值得换，我只做一件事：拿手上的活试。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.09.11</span><span>AI 洞察</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/steelman-prompt-on-my-own-question/">卡兹克那个双向钢人 Prompt，我拿自己的问题跑了一遍</a></h2>
+    <p>卡兹克 8 月中那篇讲 steelman 的文章，核心是一个让 AI 先把正反两边都推到最强、再只问你一个问题的 Prompt。我拿餐参 AI 要不要拆成多个 Agent 跑了一遍。它把问题从拆不拆挪到了这个项目要做多久，最后只问我一年以后还会不会继续做。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.09.07</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/when-interfaces-are-generated-live/">界面能被实时生成以后，原型里最不能交出去的是异常情况</a></h2>
+    <p>Runway 发了 Solaris，能实时生成操作系统级的交互界面，我看了演示视频，离实际能用有多远说不好。现在我出页面初稿，已经是用 Claude 直接生成。Smart Photo 里我印象最深的异常，是出来的图都不能用，最后是引导去换模板或换图。界面能被生成以后，原型里我最不能交出去的，是异常情况怎么处理。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.09.06</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/astra-rollout-chaos-and-the-apology/">Astra 发布混乱，奥尔特曼道歉，我想的是三轮灰度</a></h2>
+    <p>GPT-6 Astra 9 月 3 日上线，奥尔特曼 9 月 4 日为发布混乱致歉，9 月 6 日的报道说已向 Pro、Enterprise 和 Business Premium 推出。我第一天就用上了，拿它试试能力，发布的消息只看了几条，这几天却一直有同事来问我怎么用不了。Smart Photo 灰度时，每一轮开放给谁，我们是找人一对一说的，说得最多的是希望他们反馈什么。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.09.04</span><span>AI 洞察</span><span>8 分钟</span></p>
+    <h2><a href="../../../articles/commerce-agents-beyond-the-demo/">读完 Anthropic 的商业 Agent 指南，餐参 AI 我重新搭了一遍</a></h2>
+    <p>Anthropic 的商业智能体架构指南来自几十个真实生产部署。读完我回头把餐参 AI 改了一遍：按单个 Agent 加 Skills 来搭，常用的进系统提示词，工具只接已经在跑的系统，评估补了快照和反向用例，执行边界写进代码。这篇按指南顺序把架构、延迟成本、生产运行的取舍整理一遍。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.09.02</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/the-copyright-bill-and-our-product-images/">训练数据的版权账开始算了，我们的商品图算谁的</a></h2>
+    <p>Anthropic 和作家十五亿美元和解获批，德国法院判 Suno 侵权，索尼华纳起诉 Anthropic，这几件我都是偶然看到的。Smart Photo 训练 LoRA 用的是图库里已有的商品图，公司的设计师和摄影师拍的。公司讨论过生成图的版权，结论是广告投放要多注意，我们的广告主要在亚马逊站内。基座的训练数据，我不太担心。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.31</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/claude-in-chrome-first-real-task/">浏览器里的 Agent 替我做的第一件真事</a></h2>
+    <p>Claude in Chrome 正式上线。我让它查五六个 AI 商拍和生图工具的页面，整理成一张表，前后半小时，它跑的时候我在做别的事。漏掉的都是要登录才看得到的功能，我也没自己登进去补。表放进了竞品监控的对照里，之后是我手动更新。现在它还帮我整理网页内容。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.27</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/cheap-and-small-becoming-default/">便宜四十倍的模型，和四百兆的翻译模型，同一天</a></h2>
+    <p>智谱开源 GLM-5.3-Flash，定价是 Opus 4.8 的四十分之一，我拿写代码试过，够用；腾讯把翻译模型压到四百多兆，已经用在 B 站直播弹幕上。我之前那家跨境电商，十来个人的客服看外语评论用平台自带翻译，最头疼的是翻译不准。便宜模型跑审校规则，我最怕该退的没退；端侧翻译最可能有用的，是客服离线用。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.24</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/qwen-ui-agent-clicked-the-wrong-button/">让 Qwen-UI-Agent 操作 Smart Photo 的后台，它选错过一次商品</a></h2>
+    <p>阿里发了 Qwen-UI-Agent。我拿官方 demo 改了改，让它在 Smart Photo 的管理后台改模板配置，跑了几次，多数时候点得对。有一次选错了商品，后台留下一条记录，我手动撤回花了十几分钟。后台点错一步和网页上点错一步，代价不一样，这件事我打算跟研发提。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.20</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/scheduled-tasks-became-standard/">定时任务成了标配，我拿它盯了一两周 ChatGPT、Claude 和 Gemini</a></h2>
+    <p>豆包、千问、Grok、Claude 都有了定时任务。我让豆包和千问每天盯 ChatGPT、Claude、Gemini 的更新，结果在 App 里看，各跑了一两周。两边差不多，简报长短每天不一样，报的大多是小改动。年初用 Dify 搭的竞品监控没停，可我现在更常看的，反而是定时任务那一份。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.18</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/cursor-this-summer-and-whether-i-switch/">Cursor 这个夏天，离我很远</a></h2>
+    <p>SpaceX 收购了 Cursor，Cursor 又推出自己的代码托管 Origin。我用过几个月 Cursor，因为模型效果换到了 Claude Code；个人项目的代码在 GitHub，部署在 Vercel。这几件事当时觉得离我很远。如果常用的编码工具突然不能用，我第二天会回到 Claude Code 接着干。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.15</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/price-war-and-what-i-still-pay-for/">降价不再是新闻以后，我每个月还在 AI 上花两千多</a></h2>
+    <p>GPT-5.6 Luna 降价八成，今年降价已经不是新闻。我每个月在 AI 上花两千多，ChatGPT Pro 20X 加 Claude 5X，用得更多的是 Claude，订阅降过一次又升回来，公司报一部分；个人还单独买过 API token，主要拿来实验和试模型。一年里没有因为降价换过工具，我付的钱，大部分不是为模型本身付的。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.10</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/shopping-agents-back-on-amazon-who-sees-the-image/">购物 Agent 回到亚马逊，商品页要给谁看</a></h2>
+    <p>美国上诉法院推翻禁令，Perplexity 的购物 Agent 可以重新在亚马逊上替人买东西。我之前做跨境电商，卖在亚马逊为主，Listing 里最结构化的是标题和五点，详情页和 A+ 主要放参数对比。公司讨论过 AI 购物助手，讨论完调整了五点描述的写法。商品页以后有两个读者，现在的流程几乎只服务了看图的那一个。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.05</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/sharing-credentials-with-agents/">给 Agent 共享凭证这件事，我的几个工具用的是同一把钥匙</a></h2>
+    <p>上个月出了首例 Agent 勒索攻击，Hugging Face 被自主智能体入侵，调查说多数企业还在给 Agent 共享凭证。看完新闻我什么都没做。隔几天回头翻自己的 Dify 工具：只有我在用，部署在 Dify 官方云，纪要助手建日程前要人确认，可几个工具用的都是我个人的密钥，费用也是我自己出。公司对内部 AI 工具的权限没有规定。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.02</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/record-once-become-a-skill-rules-or-actions/">做一遍就成 Skill，我想拿审校试试它学到了什么</a></h2>
+    <p>Claude Cowork 上了技能录制，做一遍，记成一个 Skill。我工作里只有动作、没有判断的活，是导出报表整理发群。可我更想试的是录审校：审校规则直接写在提示词里，很少改，上次为什么改我都记不清；改的时候先改文档再改提示词，两处同步没漏过。录一遍，它学到的是动作还是规则？</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.07.29</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/qwen-image-3-is-real-but-i-cant-edit-it/">Qwen-Image-3.0 确实实，可我挪不动它的背景</a></h2>
+    <p>通义千问 7 月 22 日发了 Qwen-Image-3.0，核心关键词是实。我拿针织和棉的服装生成了十来张，面料确实实。想把背景往边上挪，给品牌 logo 留位置，改提示词重新生成了两三次，每次都是另一张图。试完没推荐给谁，和 Nano Banana 放在一起，我会看品类选。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.07.26</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/ads-in-the-chat-box/">对话框里有了广告，我无所谓，前提是有标记</a></h2>
+    <p>7 月 22 日 OpenAI 推出 Ads Manager，ChatGPT 广告此前已开始测试。我每天用 ChatGPT，第一反应是无所谓，用的付费版有没有广告我都没注意。贪杯熊当年也有商家推广，是酒局列表置顶，商家嫌贵也嫌效果差，推广位的标记是谁定的我记不清了。判断一个回答是不是在推荐，我看的是有没有广告标记。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.07.23</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/two-trillion-open-weights-and-me/">Kimi K3 2.8 万亿、Qwen3.8 2.4 万亿，开源对我意味着什么</a></h2>
+    <p>Kimi K3 和 Qwen3.8 先后开源，参数量分别是 2.8 万亿和 2.4 万亿。我部署过的开源模型只有 SD 1.5 这类图像模型，推理服务器是四张 4090，今年没用开源语言模型做过任何事。现在看开源模型，我第一看许可证；可当年用 SD 1.5 时，许可证其实没人专门确认过。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.07.17</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/cross-app-work-what-i-would-hand-over-first/">跨应用自主工作，我第一个想交出去的是每周那份报表</a></h2>
+    <p>OpenAI 发了 ChatGPT Work，能跨应用自主工作，我们公司是能用的。每周一次的报表，从后台导出，进 Excel 整理，再发到飞书，没有判断，我想第一个交出去，可到现在还没真交。最不敢交出去的是数据汇报：汇报给领导，领导问得最多的是下一步怎么做。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.07.12</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/the-line-i-drew-after-the-miit-notice/">工信部提示 Claude Code 后门风险，我没怎么当回事</a></h2>
+    <p>7 月 9 日工信部发了 Claude Code 的后门安全风险提示，前一周还有隐写代码的报道。公司没发通知，身边也没人因此停用。我个人电脑上的 Claude Code 什么项目都做，但从来没放过公司的代码和文档，所以没怎么当回事。那段时间顺手拿小工具试了几天智谱的 ZCode，能用。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.07.10</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/interrupting-a-voice-and-the-bar-screen/">语音终于能打断了，我以前因为打断不了放弃过</a></h2>
+    <p>OpenAI 发了全双工的 GPT-Live，说话时能随时打断，我试了，随便聊的时候最能看出差别。我平时偶尔用语音和 AI 对话，多半在开车或走路时，以前因为打断不了放弃过。做贪杯熊时，大屏上最常见的打断是看一半被朋友叫走，我们没专门为它做过设计，那是一个漏掉的问题。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.23</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/agents-in-photoshop-and-why-smart-photo-exists/">设计同事的 PS 里有了 Agent，Smart Photo 的存在理由变没变</a></h2>
+    <p>Adobe 给 Photoshop 加了 AI 智能体。我们的设计同事主要用 Photoshop，对 AI 工具很积极，试过 PS 自带的生成填充。Smart Photo 立项时运营要图排三五天；到我离开时，找设计要图当天就能排上，活动页和视频占了设计一半的时间，运营还会找设计做的是详情页。Adobe 的 Agent 出来以后，设计同事没来和我聊过。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.14</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/notebooklm-citations-now-point-to-the-paragraph/">NotebookLM 的引用能定位到段了，我反而看出了几处不对</a></h2>
+    <p>6 月 NotebookLM 上了来源归属。我拿它读行业报告，一份问十来个问题，引用能直接定位到段以后，每个答案都点开，结果发现有时它引的那段和结论并不相关。发现了就追问依据。结论最后进工作文档，旁边一直开着 ChatGPT 对照。会议记录还是不准，问题在转写本身。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.11</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/apple-labels-siri-beta/">苹果把 Siri 标成 Beta，一家大公司承认没做完</a></h2>
+    <p>WWDC 直播里，新 Siri 被明确标成 Beta。Smart Photo 灰度三轮时，运营知不知道自己在试用，我记不清了。记得的是最有用的反馈来自第一轮那几个和我熟的人；有运营早期体验不好就不用了，后来是同事推荐才回来。那场直播我最在意的是新的基础模型。我离开的时候，Smart Photo 已经不算 Beta 了。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.08</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/realtime-translation-and-the-listing-pipeline/">实时翻译再快，Listing 还是走原来的流程</a></h2>
+    <p>OpenAI 5 月底发了实时翻译模型。我拿亚马逊英文的 Listing 试了一下，句子翻得对，卖点的顺序却还是中文的习惯。去年反对先写中文再翻译的，正是负责亚马逊的资深运营。那时多语言 Listing 每天在出，这条路更不能走回头。试完我没再用，我觉得它最适合的是客服。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.04</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/nano-banana-2-better-per-image-worse-per-batch/">Nano Banana 2 单张比我们好，一组就不行</a></h2>
+    <p>Nano Banana Pro 和 2 于 5 月 28 日在 Google Cloud 上正式可用。我拿五个左右 3C 商品，让它和我们的 SD 1.5 加 LoRA 各出一轮，设计同事盲审。单看一张，它的光影明显更好；一组放在一起，纹理和图案对不上。要不要接的讨论是我发起的，大家最在意的却是成本。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.27</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/one-sentence-video-edit-changes-the-whole-clip/">一句话改视频，改的是整段，不是那一秒</a></h2>
+    <p>Google I/O 上 Gemini Omni 演示了一句话改视频。我拿设计同事拍的一条十几秒 3C 旋转视频去试，只想改其中一下，换了五六种说法，花了一两个小时，每次都是整段重做。改出来挺好看，但已经不像我们的商品了。那几版没给任何人看，那条视频到现在没处理。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.24</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/one-sentence-to-a-design-file/">一句话到设计稿，我最担心的是它看起来太完整</a></h2>
+    <p>腾讯的设计智能体 Ardot 公测，一句话生成可编辑设计稿。我没试过 Ardot，但现在出页面初稿已经是让 AI 生成，一般只是小改。做贪杯熊商家后台时，最花时间的是评审来回，一个页面四五轮，被提最多的是流程和商家实际不符。生成的稿也在评审上被一眼看出过问题。我最担心它看起来太完整，让人跳过思考。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.22</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/what-ecommerce-asset-agents-actually-skip/">电商素材全流程 Agent，省掉的是哪一段</a></h2>
+    <p>Runway Agent 一键出广告，Luma Agents 说能跑通电商素材全流程，两家的演示我都看了。对着我之前做的 Smart Photo 看：运营一次出四张挑一张，大部分商品有视频，是设计同事剪的；最费人力的是前面的商品图清洗，当时有三五个人在做。演示里商品图都是现成的，而真正拦住我们的是价格。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.15</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/letting-codex-do-my-expense-report/">让 Codex 替我报销，点对了，比我慢一倍</a></h2>
+    <p>4 月 16 日 Claude Opus 4.7 和 Codex 的后台电脑操作同一天出来。我让 Codex 在 Mac 上真填了一次公司 OA 报销，三五张发票，它点对了，慢一倍，最后停下来问我要不要提交。它填的时候我在回消息。唯一想插手的是传附件。之后同类的报销又交给它几次，同事都不知道。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.12</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/ai-in-excel-but-not-on-the-company-laptop/">Excel 里能直接问 AI 了，公司电脑不让装</a></h2>
+    <p>ChatGPT 和 Claude 都能在 Excel 里用了。我在个人电脑上装了 Claude 的，拿它看研报里的行业数据，这些数最后要用在工作判断里。最顺手的是让它找出一列数据的问题，它也标错过一两格。公司电脑装不了，IT 规定不允许，这件事我没跟运营同事提。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.09</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/when-the-system-lets-users-pick-the-model/">系统让用户选模型，产品经理还要不要替用户选</a></h2>
+    <p>消息说 iOS 27 会允许用户自选第三方模型。Smart Photo 收参数以后，有运营提需求时顺便问过背后是什么模型，知道以后没人要换。我自己只在电脑上选模型，按任务类型换。判断一个选项该露出来还是收起来，我第一看的是用户知不知道差别；在 Smart Photo 里，我真正犹豫过的是追加描述。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.07</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/one-agent-per-task-we-already-did-that/">每个任务一个 Agent，我最担心的是出错难查</a></h2>
+    <p>OpenAI 开源了编排规范 Symphony，每个任务启动一个 Codex 代理。我们的文案模块早就是写和审分开：同一个模型审自己会放水，审校退回最多的是合规和禁用词，退回后由生成模型自动重写。我自己用编码工具也按模块拆，一般同时开三四个。多个 Agent 各做一块，我最担心出错难查，真查过一次，靠的是工具自带的记录。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.03</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/deepseek-v4-and-moving-qa-back-inside/">DeepSeek V4 开源以后，我想把内部知识问答搬回内网</a></h2>
+    <p>DeepSeek V4 预览版开源，百万上下文。我在上一家公司搭的内部知识问答走国内云厂商的接口，产品和研发在用，一天被问十几次，PRD 和参数都在里面，这个顾虑一直是我自己在想。Smart Photo 的推理服务器放在公司机房，夜里基本空着。可我没部署过语言模型，真搬回来维护的人是我，最担心的一步是领导不批。现在我不在那边了，这笔账留给下一次。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.01</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/a-chat-box-in-the-designers-toolchain/">设计师的工具链里进了一个对话框，我们的设计同事用的是 C4D</a></h2>
+    <p>Claude 发了创意工作套件，还给 Blender 加了连接器。我们的设计团队五六个人，日常做图在 Photoshop 里，商品 3D 展示用 C4D；想文案和创意会用 AI，画面方向用即梦或可灵先看看。他们最烦的打断是被问进度。我觉得给设计师的 AI，应该长在画布里，选中就改。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.04.28</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/cost-fell-35x-what-i-need-to-recount/">成本降了三十五倍，文案模块的难处本来就不在钱上</a></h2>
+    <p>OpenAI 发 GPT-5.5，说 token 成本降到三十五分之一。我之前做的文案模块里，一条商品文案生成两三版再挑，审校之后运营还要全部看一遍，一条一两分钟，成本从来不在模型上。便宜下来，我第一个想让它多做的，是自己对一遍事实表，把最常见的夸大卖点先标出来。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.04.25</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/what-a-managed-agent-should-remember/">托管 Agent 有了记忆，纪要助手最该记住上次的待办</a></h2>
+    <p>ChatGPT 上了 Workspace Agents，Claude 的托管 Agent 有了内置记忆。我的纪要助手用在五六个人的项目周会上，用了几个月，每次仍从零开始，最常错的是待办的负责人，一般是被挂的人来问才发现。上次的待办现在靠飞书项目或多维表格来过。如果给它加记忆，我最想让它记住上次的待办有没有关掉。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.03.30</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/when-chinese-models-passed-in-usage/">国产模型调用量反超那周，我想起了当时选 GPT-4o mini 的理由</a></h2>
+    <p>OpenRouter 和斯坦福 HAI 的数据说，中国模型的周调用量首次超过美国，我不意外。去年给文案模块选 GPT-4o mini，主要是因为英文 Listing 的质量，当时拿十来条文案和 DeepSeek 比过，英文偏直译。如果重新考虑旧模块的选型，我最没把握的是 Shopee 上的东南亚语言。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.03.24</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/cheaper-context-still-split-the-docs/">上下文便宜了，知识库答错旧参数的问题还在</a></h2>
+    <p>Gemini 3.1 Flash Lite 百万上下文降到每百万 token 两毛多美元。去年我在 Dify 知识问答里放了几十份 PRD 和参数文档，最典型的错是问价格或成本，答了旧版本的值，我是因为和记得的对不上才发现的。几十份里拆过十来份，后来没坚持。后来查参数，我直接看配置后台。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.03.18</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/firered-crop-and-stitch-works-fusion-doesnt/">小红书那个图像编辑模型，裁剪拼接好用，融合不行</a></h2>
+    <p>在上一家公司做一轮五六家工具的竞品调研时，顺手试了小红书的 FireRed-Image-Edit-1.1，拿十来张服装图放进新场景。裁剪拼接和我们自己的抠图比，普通面料不差，薄纱和透明面料差得最多；融合露在光上。结论自己留了底：预处理没必要换。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.03.15</span><span>AI 洞察</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/what-changed-in-the-product-update/">用 Dify 盯竞品更新，我要的不是又一份摘要</a></h2>
+    <p>年初在上一家公司用 Dify 搭了个竞品监控，抓一批产品的官网首页，看更新和定价的变化，整理成摘要推到飞书上。用了一阵发现摘要这个词太宽：把页面重写一遍，和告诉我这次改了什么，不是同一件事。后来改了一处，把上一次抓到的版本存下来对比，可对比只是让变化看得见，分不出哪些重要。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.03.12</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/four-words-of-agent-industrialization/">Agent 工业化的四个词，我觉得说早了</a></h2>
+    <p>月度盘点把 Agent 工业化总结成四个词：原生电脑控制、工具调用、任务拆解、长链路执行。我拿自己做过的工具对了一遍：最像 Agent 的是文案生成加审校，一条文案通常三轮左右能过；当时竞品监控偶尔抓取失败，我往往过几天才发现；身边还没有一个真在跑的电脑操作 Agent。要说工业化，最缺的是稳定。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.01.22</span><span>AI 洞察</span><span>6 分钟</span></p>
+    <h2><a href="../../../articles/stop-treating-llm-as-chatbot/">Smart Photo 一个对话框都没放</a></h2>
+    <p>做 AI 产品很容易先想到一个对话框。Smart Photo 的图片生成没有：上传商品图、选场景、点生成、筛图，四步。这篇把模型和应用分开讲，参数、速度、部署、Agent 各放回产品形式里，再用发票录入的假设案例走一遍。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.01.22</span><span>AI 洞察</span><span>5 分钟</span></p>
+    <h2><a href="../../../articles/notebooklm-deep-guide/">我用 NotebookLM 做的三件事，都是为了能回去看原文</a></h2>
+    <p>我用 NotebookLM 主要做三件事：读行业报告和论文，整理竞品资料，翻会议和项目记录。看中的不是它答得多顺，是答案旁边那条引用，能把我送回原文。资料多了以后，难的不是找到一份，是在几份之间来回看。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.01.22</span><span>AI 洞察</span><span>5 分钟</span></p>
+    <h2><a href="../../../articles/competitive-analysis-2026/">比完几家商拍工具，那张表没告诉我们要不要自己做</a></h2>
+    <p>做 Smart Photo 前后，我把 PhotoRoom、Pixelcut、美图设计室、稿定，以及阿里、亚马逊平台自带的 AI 商拍比了一轮。功能一栏栏勾完，最关键的那个问题还在：它为什么这样做，我们要不要跟。竞品分析写完整和看懂一个产品，中间隔着什么。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.01.18</span><span>AI 洞察</span><span>5 分钟</span></p>
+    <h2><a href="../../../articles/mai-ui-open-source-pm-guide/">MAI-UI 要是能替我报销，先得过这三关</a></h2>
+    <p>看 MAI-UI 的资料，我先想到的是它能替人操作手机，然后想到它点错了呢。我自己报销卡的是三处：发票和行程对不上要人工核，系统字段多附件麻烦，审批链长不知道卡在谁那。拿这个走一遍，看 GUI Agent 要过哪些关。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.01.18</span><span>AI 洞察</span><span>5 分钟</span></p>
+    <h2><a href="../../../articles/alibaba-ai-reshuffle-2026/">用千问点了一次外卖，顺利，然后呢</a></h2>
+    <p>千问接入淘宝闪购以后，我自己试了一次点外卖，一句话下去，单就下了。顺利的这一次没什么可写，我更好奇的是不顺利的时候：缺货、改地址、支付没完成，事情怎么接下去。顺着这个，把业务上下文、服务化和 Agent 检查捋一遍。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.01.10</span><span>AI 洞察</span><span>5 分钟</span></p>
+    <h2><a href="../../../articles/ai-pm-evolution-model-taming/">写下“支持智能生成”之前，我得先答三个问题</a></h2>
+    <p>做了一段时间 AI 产品，需求除了写做什么，还得写什么结果能接受、做不好怎么办。拿 Smart Photo 的商品图生成列一张最小任务说明表，输入、参考、正常输出、不可接受、转人工、结果检查，一格格填，比“支持智能生成”六个字实在。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.01.01</span><span>AI 洞察</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/ai-scenario-simulation/">让 Claude 扮演小红书读者之后，我更想见真人了</a></h2>
+    <p>有一次随手试，我让 Claude 扮演两种人：刷到笔记的读者，和写笔记的人，给它看的是随手找来的一段文字。它写得很像，像到我得提醒自己这不是真的有人看过。AI 场景模拟能帮我把假设展开，替不了见用户。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.12.28</span><span>AI 洞察</span><span>5 分钟</span></p>
+    <h2><a href="../../../articles/ai-user-research-5-steps/">访谈录音自己整理过一遍，再让 AI 帮忙就知道该防什么</a></h2>
+    <p>贪杯熊那会儿约过几个常去酒吧的用户，五个人以内，录音，回来一句句自己整理。现在用 AI 整理访谈，我最想省的是这段时间，最怕的也是它把那些不好归类的话一起省掉。按准备、招募、执行、分析、总结走一遍，哪些交给它，哪些自己留着。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.12.20</span><span>AI 洞察</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/should-i-still-use-sd-15/">基座还是 SD 1.5，换模型这笔账我算过</a></h2>
+    <p>Smart Photo 的基座至今是 SD 1.5。可用率八成左右，两百多个运营天天用，每月几万张，十几秒出四张；新模型的提升如果只有几个点，却要重训两年的 LoRA、重调一百多个模板。这笔账现在还是不划算。但从头做，我不会再先做微调。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.11.15</span><span>AI 洞察</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/meeting-notes-before-calendar-events/">Dify 纪要助手接上飞书日历以后，我先停了一步</a></h2>
+    <p>用 Dify 搭了会议纪要助手，录音转文字、提取要点、整理待办，还把创建飞书日历事件接进了流程。接完才觉得，从纪要到日历这一步要比前面谨慎：一段讨论被总结出来，和一件事已经定下来，中间隔着一点距离。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.05.25</span><span>AI 洞察</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/the-document-was-there-but-the-answer-was-wrong/">PRD 放进 Dify 了，答的还是不对</a></h2>
+    <p>最近用 Dify 搭了一个内部知识问答，让产品和研发直接查 PRD 和参数。整篇放进去答不对，答错最多的是模板规则；按模块拆成三五百字、按文档类型打上标签，花了几天，才好一些。拆完以后产品和研发用得挺多，答错这件事也就更要紧了。一段内容脱离原文以后，还能不能把事说清楚。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.11.25</span><span>AI 洞察</span><span>5 分钟</span></p>
+    <h2><a href="../../../articles/what-failed-images-tell-us-to-try/">把失败图分进格子以后，可用率从 50% 走到了 72%</a></h2>
+    <p>今年 Smart Photo 的可用率从 30% 做到 50% 就停住了。我把失败图整理成一张表，一边是服装、3C、家居、家纺，一边是形态、材质、场景，然后才有了分品类训练。后来做到了 72%，但我不打算把功劳全记给拆分。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.08.20</span><span>AI 洞察</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/why-we-built-smart-photo-ourselves/">这个夏天，我们决定自己做商拍</a></h2>
+    <p>立项之前，拿几十张商品图测过 PhotoRoom、Pebblely 这些工具，画面能出，商品保不住。开源 SD 直接跑，十张里能用三张。自己做是我提的，老板同意了，那时项目五六个人，我最担心的是效果做不上去。决定自己训模型，能改的地方多了，要负责的地方也会跟着多，不能只讲前半句。</p>
+  </article>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>个人随想 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../../home/">首页</a>
+      <a href="../../../projects/">项目</a>
+      <a href="../../../articles/" aria-current="page">文章</a>
+      <a href="../../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<h1>个人随想</h1>
+<p class="lede">共 45 篇 · 按时间倒序</p>
+<div class="topics" role="group" aria-label="按主题筛选">
+  <a href="../../../articles/">全部文章</a>
+  <a href="../../../articles/topic/ai-insight/">AI 洞察</a>
+  <a href="../../../articles/topic/practice/">实战复盘</a>
+  <a href="../../../articles/topic/thoughts/" aria-current="page">个人随想</a>
+</div>
+<div class="list">
+  <article class="item">
+    <p class="meta"><span>2026.09.09</span><span>个人随想</span><span>6 分钟</span></p>
+    <h2><a href="../../../articles/what-practice-remains-with-ai/">GPT-6 Astra 帮我省掉的，会不会也包括学习？</a></h2>
+    <p>让 GPT-6 Astra 帮着做了一个很小的游戏 Demo，东西很快就有了，我却说不清自己会了什么。AI 帮我省掉动手的过程，会不会也把边做边学的机会一起省掉。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.09.06</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/when-ai-explains-it-too-clearly/">工具调用和 MCP，我听懂了，然后呢</a></h2>
+    <p>我常让 Claude 和 ChatGPT 帮我理解技术概念。最近一次是 Agent 里的工具调用和 MCP，解释听得很顺，两边比起来 Claude 更贴项目。那时手上没有具体项目，真到自己动手接的时候，还是不知道从哪判断。最后还是接了，确认自己懂了的办法，是动手试。听懂一个解释，和能在具体问题里用上，中间有段距离。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.29</span><span>个人随想</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/memory-you-can-edit-line-by-line/">记忆能逐条改了，我删掉的是过时的项目</a></h2>
+    <p>Claude 把记忆打通了聊天和 Cowork，每一条都能看、能改、能删。我打开看了，十几条，意外的是有不少过时的工作项目信息，删了几条，之后回答明显变了。6 月写 ChatGPT 记忆时说的那道确认，现在有一部分放进了产品里，什么时候去看，还是想起来就翻。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.07.31</span><span>个人随想</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/would-i-give-it-my-medical-records/">我会不会把体检报告交给它</a></h2>
+    <p>ChatGPT 上了 Health，能连医疗记录和 Apple Health。我戴着 Apple Watch 在记健康数据，体检报告只看有没有箭头，有过在意的箭头也没怎么管；小毛病会随口问 ChatGPT，数据会给家人看。Health 我没开。上个月它把我一次的要求记成了长期偏好，身体上的事，我还不想交给一个会这样记错的东西。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.07.20</span><span>个人随想</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/rationing-claude-code-after-the-quota/">Claude Code 改成月度额度以后，我开始算着用</a></h2>
+    <p>Claude 付费计划 5 月中公布改成月度编程额度，6 月中开始按月领，我这样用了一个多月。改制前我偶尔碰到上限；改制后一天的会话从十几个降到五六个，同时跑的还是三四个。额度到月底见底，就换 Codex 顶一周左右。变化最大的，是把写作和代码风格写进了 CLAUDE.md。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.07.05</span><span>个人随想</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/keeping-qwen-ime-polish-on/">千问输入法的润色，我留着了</a></h2>
+    <p>千问输入法出了 macOS 版，我用了一年多的 Typeless，看它出了 Mac 版就换过来试。主要写工作消息和文档，一条消息常常说很长一段，润色留着，比我打字顺；它也删过一次我特意留的语气。在办公区不方便说话时，我还是打字。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.30</span><span>个人随想</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/xiaowei-summarizes-the-group-chat/">小微帮我总结部门大群，有用，我却先想起了贪杯熊的群</a></h2>
+    <p>微信里弹了个提示，我拿到了 Agent 小微的灰度。拿它总结一百多人的部门大群，群里消息一多就用，总结长短跟着消息量走。它读不到图片和文件，我因此漏过一个通知。它能读聊天记录这件事，我没跟同事说。做过贪杯熊的人，看到这几个字想的是另一件事。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.20</span><span>个人随想</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/it-remembered-my-preferences-and-got-one-wrong/">它记住了我的偏好，也记错过一次</a></h2>
+    <p>ChatGPT 6 月初上了新的记忆系统 Dreaming。我主要拿它写工作文档，它记住了我要先给结论。有一次给领导写说明，让它正式一点，之后连着几次输出都端着，我一开始没多想，后来才发现它把一次的要求记成了长期偏好。我重新说了一遍，也去设置里看了，没改。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.31</span><span>个人随想</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/what-is-left-for-a-junior-pm/">入门级的活被接走以后，新人产品经理少了一个听的位置</a></h2>
+    <p>报道说 AI 替代的是入门级工作，我们团队今年招新人也少了。回想我刚转产品那年，跟着一位资深产品，干得最多的是整理会议和跟进，学到最多的却是在评审会上。现在新人最容易被 AI 拿走的学习机会，就是整理会议。如果今年招一个新人，我最看重会问问题。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.17</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/a-small-tool-for-my-family/">给伴侣做的小 App，只查天气、公交和限行</a></h2>
+    <p>用 Claude Code 花了几个晚上，给伴侣做了一个小 App，打开就是天气、公交、限行三样。伴侣第一反应是挺好用，打开的时间不固定，三样用得差不多。难的不是技术，是克制：空气质量我想加，最后忍住了。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.10.15</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/the-part-of-the-video-i-want-to-keep/">商品视频试了一圈，我只想改那一秒</a></h2>
+    <p>最近在公司试商品视频，Runway、可灵、即梦都用了，想接到 Smart Photo 后面，自己也随便试过一些短片。三个做商品视频都差不多，试了多少条已经记不清。看结果时越来越在意一件事：已经满意的那部分能不能留住，只改不对的那一秒，而那一秒最常见的问题，是商品变形。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.10.07</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/leaving-the-laptop-at-home/">这次出去一周，没带电脑</a></h2>
+    <p>去山里走了一周，电脑留在家里，手机上的 AI 也一次没开。前两天手会往包里摸，后来那股冲动就淡了。一个关于团队和人的判断，是在路上自己想通的。回来以后，我有问题会先自己想一会儿再问。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.08.15</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/the-rules-after-the-copy-generator/">几十条文案规则，一半是平台的，一半是我们自己的</a></h2>
+    <p>Smart Photo 文案审校用的规则有几十条，平台规则和内部表达偏好各占一半。内部要求变过一次，一批旧文案就得回头重查。工具上线以后，真正的工作是这些规则怎么维护。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.07.13</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/who-takes-the-blame-when-ai-gets-it-wrong/">说 AI 会取代产品经理的那篇文章，漏了一个问题</a></h2>
+    <p>在知乎上读到一篇说 AI 会取代产品经理的文章。这几年我交给 AI 最多的是写文档初稿，这部分它没说错。可它没讲做错了谁来担。前阵子我在一个内部工具里做的功能上线没人用，我先去找运营问，后来改了再上，担后果的一直是我。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.06.15</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/when-the-copy-doesnt-pass-review/">审校退回来，得说清退的是哪一句</a></h2>
+    <p>Smart Photo 的文案生成之后，另一个模型来审，打四个维度的分，最后运营看。退回最多的是合规和禁用词。我最近想得最多的是退回那一下：只说质量不够，请重写，下一轮多半只是换种说法，错的还是同一个地方。改成指明退的是哪一句以后，一般三轮能过；分数也从没被当成唯一依据。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.05.15</span><span>个人随想</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/before-the-copy-sounds-right/">先列事实表，再让它写文案</a></h2>
+    <p>Smart Photo 往商品文案走以后，生成前先做一份 Product Fact Sheet，从商品资料里自动抽出来，三块：基础参数，卖点材料，平台禁用词和合规限制。表上有一部分是空着的。模型顺手补得最像真的，是材质成分。资料里没有的，宁可空着，也不让模型顺手补一句像真的。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.04.15</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/after-the-product-images-are-ready/">图几分钟就出来了，运营手上的商品还没放下</a></h2>
+    <p>Smart Photo 图片稳定以后，推了文案模块：商品描述和多语言 Listing，覆盖亚马逊英文和 Shopee、TikTok Shop。从图片工具往“内容平台”走，每多一步，产品要负责的事就不一样。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.03.16</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/logging-in-to-animal-crossing-every-day/">动物森友会，每天上线看看就走</a></h2>
+    <p>动物森友会我从 2020 年玩到现在，中间停过几个月。刚玩时常和朋友联机，现在是每天睡前在床上打开，和那个一直没让走的村民说几句话就退出。做贪杯熊时我们也做过签到，靠的是不来会损失。动森几乎没有这些，我回去不是怕错过，是想看看。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.02.15</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/where-the-saved-time-goes/">一张图从三五天变成几分钟，省下的时间去哪了</a></h2>
+    <p>设计同事原来做一张商品场景图要排期，三到五天才能拿到，Smart Photo 以后几分钟。当初想省时间，是为了降成本。腾出来的时间很快被填上：上新多了一倍左右，运营又提了活动页和品牌视觉。我觉得这挺好。只是换到自己身上，我还是想留一点不安排的时间。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2024.12.15</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/when-templates-need-an-extra-sentence/">年货节要氛围，模板后面加了一个框</a></h2>
+    <p>年货节和圣诞快到了，四五个资深运营想要节日氛围，模板里没有，等我们做新的也来不及。Smart Photo 于是在模板后面加了一个追加描述的框，运营在里面写得最多的是节日元素，写了没生效的情况偶尔会有。前面刚把参数收起来，后面又留出一个输入框，这两件事放在一起挺有意思。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2024.09.08</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/taking-turns-at-black-myth-wukong/">朋友来家里，轮流打黑神话</a></h2>
+    <p>黑神话出来以后，三四个大学同学来家里，一台 PS5 一个手柄，轮流打，打到半夜，打完一起点外卖。我打得不好不坏，卡最久的是哪个 Boss 已经记不清。记得的是屋子里那种状态。做过社交产品的我，坐在沙发上才觉得线上做的那些差得很远。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2024.07.14</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/things-that-take-months-to-show/">开始做几个月才看得见结果的事</a></h2>
+    <p>今年把个人网站当成长期的事来写，节奏是每月两三篇，写的多是个人随想。让我决定按几个月、一年来看的，是看到别人写了几年才被看到。这几个月最难的是工作太忙，只能睡前写；有一篇放了一个月才发。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2024.05.15</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/where-the-complexity-went/">Smart Photo 把参数收起来以后，麻烦去了哪里</a></h2>
+    <p>读 Tesler 的复杂性守恒定律，想到 Smart Photo 把 WebUI 那排参数收进后台那件事。运营是少做了，可默认值要几方一起试，出问题要用同样的参数复现，运营来找我最常说的是某个模板不好用。用户少做的那些事，是被产品接住了，还是被推到了别处？</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2024.01.15</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/which-choices-should-users-make/">“我要是会用这个，我还做什么运营”</a></h2>
+    <p>Smart Photo 最早的 WebUI 露着提示词、反向提示词、采样步数、CFG、采样器、种子，运营同事在群里吐槽：我要是会用这个，我还做什么运营。后来只留了场景和风格，加起来二十来个选项，收起来以后没有人要求把参数放回来。我自己却还在惦记收起来的那些，说不上具体是哪个。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.12.17</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/a-year-of-weekly-notes-mostly-feelings/">一年的周记，写下来的多半是情绪</a></h2>
+    <p>今年每个周末在手写本上写一页周记，没断过。写得最多的是离开腾讯、换项目带来的不安；最难写的是秋天 Smart Photo 卡住那阵。也有太累、只写了两句的一周。偶尔翻回去，事情大多记不清了，情绪一读就回来。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.10.20</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/evidence-doesnt-remove-the-doubt/">可用率卡在 50%，我想拆品类，算法想加数据</a></h2>
+    <p>Smart Photo 的可用率从 30% 做到 50% 以后，停了三四周。我把失败图按服装、3C、家居、家纺分开看，问题各不一样，想拆品类训练；算法同事认为一个模型能学会，倾向继续加数据。讨论了两三次，让我下决心的是先在一个品类上小试。依据有了，犹豫没少。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.09.15</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/the-images-before-training/">第一批训练图只有几百张，分级花的时间比想的长</a></h2>
+    <p>整理 Smart Photo 的训练图，几百张主要来自公司商品图库，前后花了三四周。A 级是商品完整清晰、没水印、背景干净，B 级是商品完整但背景杂或有遮挡。最常拿不准的是背景半杂不杂的图，规范因此改过一两次。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.07.30</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/a-release-without-new-features/">这一版没有新功能，修的是收货时多点的那几下</a></h2>
+    <p>仓库系统有一版整理完，真没什么新功能可介绍：收货上架少点几下，扫码和库存显示的几个 bug，字段顺序和提示文案的小调整。那几下是去现场看操作员做才发现的。这一版没发版本说明，操作员说顺手了。做仓储系统这几个月，大部分版本都是这样。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.07.20</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/three-things-i-couldnt-tell-with-stable-diffusion/">第一次跟 Stable Diffusion 打交道，我拿不准的是三件事</a></h2>
+    <p>今年年中转到 AI 项目，第一次认真用 AI，就是 Stable Diffusion。在自己电脑上装了 WebUI，第一批图能用的很少。我给自己定的第一件事是先搞懂它能做什么，和算法同事聊，发现他们也在摸索。拿不准的是三件事：它能不能稳定用在业务里，我不懂模型该怎么跟算法同事说话，产品经理在这种项目里到底该做什么。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.06.25</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/the-argument-i-had-with-myself-about-ai/">去做 AI，还是留在熟悉的地方，我和自己吵了很久</a></h2>
+    <p>公司在准备一个 AI 项目，申请是我自己报的。机会真的来了，过几天就要答复，我反而犹豫：熟悉的是后台系统，AI 这边我只用过 ChatGPT，转过去要从头学，而我也没怎么准备。最后推我过去的，是一个更小的问题。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.06.11</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/when-to-revisit-a-deferred-request/">那份自动汇总我们缓了，但没写什么时候再看</a></h2>
+    <p>运营想要一份定期自动汇总，我们缓了，理由是手工导出还撑得住。暂缓可以，但一条需求躺在需求池里，过阵子谁也分不清它是不需要了，还是一直没轮上。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.05.14</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/one-warehouse-action-many-records/">现场搬一箱，系统记三四条</a></h2>
+    <p>仓储系统的上架记录是按 SKU 存的，一个 SKU 一条，带数量。操作员一箱搬完是一次动作，系统里可能是三四条记录。“支持批量上架”这个功能名，得等搞清楚合并的是哪一步再定。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.04.16</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/what-faster-means-in-another-business/">从酒吧后台到仓库系统，直接能用的只有那份 Excel 模板</a></h2>
+    <p>从贪杯熊的商家平台换到仓储系统，一边是店铺资料和活动配置，一边是收发货、上架、盘点。酒单批量导入那套 Excel 模板搬过去，用在商品资料导入上，反而很好用。让用户操作更快这种听起来不会错的经验，反倒要重新算：仓库里的快，最后算到十来个操作员一天做完的单量上，我也有过为了快合并了不该合并的两步。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.04.02</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/what-stays-after-leaving-tencent/">离开腾讯两个月，还留在身上的四样东西</a></h2>
+    <p>贪杯熊项目调整，我离开了腾讯，交接了一个月，换到仓储系统。商家后台、今晚酒局、那块大屏都交出去了，有些东西没交出去：到新公司最先用上的拆需求习惯，看人和协作的方式，对好产品的标准，还有几个同组的产品，现在还联系。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2022.10.16</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/before-offering-another-suggestion/">和商家聊得越多，越不急着提建议</a></h2>
+    <p>做贪杯熊以后，每周都要和酒吧的老板、店长见面。商家最常说的顾虑是花钱没效果。我对一家店的酒单套餐提过建议，老板没采纳，后来看是他对。现在提建议之前，我会先问他们平时怎么做。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2022.06.12</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/thirty-posts-and-the-feeling-of-filing-reports/">给自己定了三十篇，写着写着像在交差</a></h2>
+    <p>年初定了今年在博客上写三十篇，大多不公开，一篇一个晚上。到六月写了十五篇左右，进度一点没落下。最满意的是拆一个产品的那篇；不想再读的几篇，几乎都是工作复盘。数字能让我动笔，也能让我为了动笔而写。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2022.03.13</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/the-conditions-between-handoffs/">需求传了三手，“只在这种情况下”丢在了哪一手</a></h2>
+    <p>做贪杯熊商家平台时，商家填的资料要一路传到用户侧。最容易在传递里掉条件的就两类：活动优惠的适用时段和商品范围，套餐的使用条件和核销规则。丢掉的从来不是字段，是字段之间的关系。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2021.12.19</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/stay-or-leave-at-the-end-of-the-year/">年底了，留还是走，我还是没想明白</a></h2>
+    <p>同一批社交产品里，有的已经停了，贪杯熊会不会是下一个，我判断不了。可我还想在这里多待，看资深产品经理怎么做判断。朋友内推了另一家大厂的产品岗，我面过一轮；leader 希望我留下。比到最后发现，两边比的不是同一样东西。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2021.11.14</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/when-merchants-can-edit-for-themselves/">改完就上线，审核挪到了后面</a></h2>
+    <p>商家后台开放自助维护的时候，十来家商家在用。一次修改从提交到用户看到，从一两天变成即时，内部没人反对。审核改成首次审核加抽检，抽检没有固定规则，由专门审核的人来做。抓到过价格填错，也抓到过条件写得让人误解。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2021.10.24</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/when-product-analysis-doesnt-quite-fit/">有些分析，看完觉得对，用起来又不太对</a></h2>
+    <p>看产品分析时，大多在人人都是产品经理上看，常常觉得解释很顺。真要拿来判断自己的问题，又接不上，有一篇讲增长的，放到贪杯熊上就用不了。回头想，中间缺的是自己业务的条件。最近，分析看得少了。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2021.10.10</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/why-build-an-offline-social-product-during-the-pandemic/">酒吧停业那阵，我们在做一个让人出门的产品</a></h2>
+    <p>去年底腾讯一口气推了七款社交产品，贪杯熊选的是酒吧和夜店。疫情让深圳的酒吧集中停业过一两个月，大屏互动直接停了，团队那段时间主要在做用户侧的功能。线上的互动房间一直有，可没有现场，热闹不起来。复业以后商家很快都回来了。我们还是接着做，因为有些事搬不到线上。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2021.09.26</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/exploring-products-after-work/">下班以后，我在拆大众点评和探探</a></h2>
+    <p>做贪杯熊以后想学的东西一下多起来。晚上拆大众点评、美团，也拆探探、Soul、积目，先用一遍，再猜它为什么这么做，断断续续地拆，画成思维导图。印象最深的是 Soul、积目这一类陌生人社交。拆出来的东西，没有哪个直接用到贪杯熊上，但问题带过来了。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2021.09.12</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/sleeping-late-and-catching-up-on-weekends/">下班晚，睡得更晚，周末补觉</a></h2>
+    <p>在公司加班到九点多，回家接着改白天评审完的需求，睡下去是两点多，八点起。白天开始犯困，周末补完觉又去看这一周没看完的东西。试过睡前不碰手机，可我晚睡的根子不在手机，在被挤到晚上的活。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2021.08.29</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/the-screen-in-the-bar/">在 SOLO CLUB，看自己做的东西上墙</a></h2>
+    <p>第一次去 COCO Park 酒吧街的 SOLO CLUB 看贪杯熊的大屏，在现场待了一两个小时。表白和红包雨真的上了墙，有人玩得很投入，也有人完全不看；老板最关心的是能不能带来客人。我是在那儿发现，把产品想完整和产品在人群里能用，是两件事。回去以后，最先想改的是活动节奏。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2021.08.18</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/hello-world-beyond-prd/">Hello World ：除了 PRD，我想在这里记录一个产品人的成长轨迹</a></h2>
+    <p>2021 年 8 月，距离我 2020 年 5 月进腾讯做产品经理，已经一年多了，贪杯熊是 2020 年底开始的项目。在浏览器里看到 Hello World 跳出来，仪式感比想象中强烈。这里想记下从设计转产品的变化，给自己定了每周一篇，那时的产品梦，是做出很多人用的产品。</p>
+  </article>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>文章 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../../home/">首页</a>
+      <a href="../../../projects/">项目</a>
+      <a href="../../../articles/" aria-current="page">文章</a>
+      <a href="../../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<h1>文章</h1>
+<p class="lede">阅读笔记 · WRITING</p>
+<div class="topics" role="group" aria-label="按主题筛选">
+  <a href="../../../articles/" aria-current="page">全部文章</a>
+  <a href="../../../articles/topic/ai-insight/">AI 洞察</a>
+  <a href="../../../articles/topic/practice/">实战复盘</a>
+  <a href="../../../articles/topic/thoughts/">个人随想</a>
+</div>
+<div class="list">
+  <article class="item">
+    <p class="meta"><span>2023.09.28</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/a-picture-i-would-actually-use/">两三位设计盲审上百张图，卡人的只有两条</a></h2>
+    <p>Smart Photo 的生成图交给设计同事盲审，两三个人，每轮上百张，生成图混进真实图里，一轮看半天。能直接用的判定表真正卡人的只有两条：商品的形态结构不能变，材质颜色要和原图一致，最常被判不能用的是材质不对。意见不一致时讨论到一致。好看，排在这两条后面。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.09.15</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/the-images-before-training/">第一批训练图只有几百张，分级花的时间比想的长</a></h2>
+    <p>整理 Smart Photo 的训练图，几百张主要来自公司商品图库，前后花了三四周。A 级是商品完整清晰、没水印、背景干净，B 级是商品完整但背景杂或有遮挡。最常拿不准的是背景半杂不杂的图，规范因此改过一两次。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.08.20</span><span>AI 洞察</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/why-we-built-smart-photo-ourselves/">这个夏天，我们决定自己做商拍</a></h2>
+    <p>立项之前，拿几十张商品图测过 PhotoRoom、Pebblely 这些工具，画面能出，商品保不住。开源 SD 直接跑，十张里能用三张。自己做是我提的，老板同意了，那时项目五六个人，我最担心的是效果做不上去。决定自己训模型，能改的地方多了，要负责的地方也会跟着多，不能只讲前半句。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.07.30</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/a-release-without-new-features/">这一版没有新功能，修的是收货时多点的那几下</a></h2>
+    <p>仓库系统有一版整理完，真没什么新功能可介绍：收货上架少点几下，扫码和库存显示的几个 bug，字段顺序和提示文案的小调整。那几下是去现场看操作员做才发现的。这一版没发版本说明，操作员说顺手了。做仓储系统这几个月，大部分版本都是这样。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.07.20</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/three-things-i-couldnt-tell-with-stable-diffusion/">第一次跟 Stable Diffusion 打交道，我拿不准的是三件事</a></h2>
+    <p>今年年中转到 AI 项目，第一次认真用 AI，就是 Stable Diffusion。在自己电脑上装了 WebUI，第一批图能用的很少。我给自己定的第一件事是先搞懂它能做什么，和算法同事聊，发现他们也在摸索。拿不准的是三件事：它能不能稳定用在业务里，我不懂模型该怎么跟算法同事说话，产品经理在这种项目里到底该做什么。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.06.25</span><span>个人随想</span><span>2 分钟</span></p>
+    <h2><a href="../../../articles/the-argument-i-had-with-myself-about-ai/">去做 AI，还是留在熟悉的地方，我和自己吵了很久</a></h2>
+    <p>公司在准备一个 AI 项目，申请是我自己报的。机会真的来了，过几天就要答复，我反而犹豫：熟悉的是后台系统，AI 这边我只用过 ChatGPT，转过去要从头学，而我也没怎么准备。最后推我过去的，是一个更小的问题。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.06.11</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/when-to-revisit-a-deferred-request/">那份自动汇总我们缓了，但没写什么时候再看</a></h2>
+    <p>运营想要一份定期自动汇总，我们缓了，理由是手工导出还撑得住。暂缓可以，但一条需求躺在需求池里，过阵子谁也分不清它是不需要了，还是一直没轮上。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.05.14</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/one-warehouse-action-many-records/">现场搬一箱，系统记三四条</a></h2>
+    <p>仓储系统的上架记录是按 SKU 存的，一个 SKU 一条，带数量。操作员一箱搬完是一次动作，系统里可能是三四条记录。“支持批量上架”这个功能名，得等搞清楚合并的是哪一步再定。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.04.16</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/what-faster-means-in-another-business/">从酒吧后台到仓库系统，直接能用的只有那份 Excel 模板</a></h2>
+    <p>从贪杯熊的商家平台换到仓储系统，一边是店铺资料和活动配置，一边是收发货、上架、盘点。酒单批量导入那套 Excel 模板搬过去，用在商品资料导入上，反而很好用。让用户操作更快这种听起来不会错的经验，反倒要重新算：仓库里的快，最后算到十来个操作员一天做完的单量上，我也有过为了快合并了不该合并的两步。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.04.02</span><span>个人随想</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/what-stays-after-leaving-tencent/">离开腾讯两个月，还留在身上的四样东西</a></h2>
+    <p>贪杯熊项目调整，我离开了腾讯，交接了一个月，换到仓储系统。商家后台、今晚酒局、那块大屏都交出去了，有些东西没交出去：到新公司最先用上的拆需求习惯，看人和协作的方式，对好产品的标准，还有几个同组的产品，现在还联系。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.03.26</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/a-social-product-inside-the-bar/">21 家酒吧以后，回头看贪杯熊的用户侧</a></h2>
+    <p>离开贪杯熊以后再看用户侧。大屏互动在 21 家酒吧落了地，今晚酒局报名的人大多数会到，屏幕延迟一两秒，现场见得最多的是庆生、表白和斗酒。把这些放回一次出门的过程里，才看清产品哪里接住了，哪里没有。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.03.12</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/how-the-merchant-backend-took-shape/">二十多家酒吧的后台，是怎么一块块长出来的</a></h2>
+    <p>离开腾讯以后回看贪杯熊的商家后台。从商家发微信改酒单、运营代录开始，到资料维护和审核一起上、活动配置、数据看板，二十多家商家的需求一块块把它堆了出来。</p>
+  </article>
+</div>
+<div class="pager"><a href="../../../articles/page/8/">← 上一页</a><span>第 9 / 10 页</span><a href="../../../articles/page/10/">下一页 →</a></div>
+</main>
+</body>
+</html>

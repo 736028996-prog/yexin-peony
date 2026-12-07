@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>小红书开源了搜索 Agent，我的竞品监控只看我给的那几页 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>小红书开源了搜索 Agent，我的竞品监控只看我给的那几页</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.09.15</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">小红书开源了 Search Agent 模型 Iris。年初用 Dify 搭的竞品监控，只抓我给的那批官网首页，产品是陆续加进去的；新冒出来的同类工具，还是我自己定期搜一遍。看到 Iris，我想先试试它能不能找到新出现的工具，最担心的是加上搜索以后，每天推来的东西变多。</p>
+<div class="prose">
+<p>今天小红书开源了一个 Search Agent 模型，叫 Iris，35B 和 397B 两个版本，同量级里成绩领先。</p>
+<p>看到它，我想到的是自己那个竞品监控：它到现在还没有搜索这一步。</p>
+<h2>监控只看我给的那几页</h2>
+<p>年初用 Dify 搭的竞品监控，每天跑一次：抓一批产品的官网首页，和上一次存下来的版本对比，有变化就整理成摘要，推到飞书上。</p>
+<p>它看的范围，就是我给的那张网址清单。清单上的产品，它盯得很牢，改一句口号、换一块横幅，都能对出来。清单之外发生了什么，它一无所知。一个竞品在别处开了新站、换了域名，或者冒出一个我还没听说过的对手，只要那张清单没变，它照样每天报一句没有变化。</p>
+<p>这不是它做得不好，是它本来就只被要求做这件事。可看竞品这件事，最麻烦的恰恰不是已经盯上的那几个。</p>
+<h2>那批产品是陆续加进去的</h2>
+<p>清单上的产品，不是一次挑好的，是陆续加进去的。</p>
+<p>想起一个，加一个；看到一个，加一个。加到现在，数量不少，可每一个进来的时间都不一样，进来的理由也不一样。</p>
+<p>陆续加，说明两件事。一是这张清单一直是手工维护的，维护的人是我。二是它永远慢一步：一个产品要先被我知道，才可能进清单；在被我知道之前，它做了什么，监控一概不管。</p>
+<h2>新冒出来的，我自己定期搜一遍</h2>
+<p>清单之外的怎么办？我自己定期搜一遍。</p>
+<p>隔一阵搜一次 AI 商拍、AI 生图这类关键词，翻几页结果，看看有没有没听过的名字。有的话，点进去看功能页和定价页，像样的就加进清单。</p>
+<p>这件事和上个月让 Claude in Chrome 查竞品那次很像：真正花时间的不是搜，是判断。结果里有真做产品的，有做聚合站的，还有一堆写着 AI 商拍的内容页。挑出值得盯的那几个，要一个个点开看。</p>
+<p>定期搜还有一个毛病：靠我记得。忙起来，两三个月想不起来搜一次，也不会有人提醒我。</p>
+<h2>想让它找的，是新出现的同类工具</h2>
+<p>所以如果监控自己会搜，我最想让它找的，是新出现的同类工具。</p>
+<p>不是已盯产品的新闻，也不是用户对竞品的评价。前者监控已经在做了，页面的变化就是最直接的新闻；后者我暂时不需要，评价散在各处，真要看，得另想办法。</p>
+<p>清单之外的那一块，才是它现在唯一的空白，也是我现在唯一还在手动做的一步。说白了，我想让它替我做的，是我每隔一阵手动做的那一件事，不是替我多看几个我已经在看的东西。</p>
+<h2>最担心的是每天推来的变多</h2>
+<p>可真要加，我最担心的是每天推来的东西变多。</p>
+<p>现在的监控能一直跑着，靠的是克制：盯固定的几页，有变化才推，没变化就安静。今年三月我写过，不是每一条变化都要推给我；到今天，这还是它最要紧的一条设计。</p>
+<p>加上搜索，等于让它自己决定去看什么。范围一宽，能报的东西就多了：今天冒出来一个新名字，明天又有一个换了名字的老产品。推来推去，我会开始跳着看；一旦跳着看，真正重要的那一条，也会被一起跳过去。</p>
+<p>它还有一个老毛病：偶尔抓取失败，我往往过几天才发现。范围越宽，越难看出它是不是还在正常工作。安静下来的时候，就更分不清是真没事，还是它坏了。</p>
+<h2>先单独试，不接进去</h2>
+<p>所以现在的决定是：Iris 先单独试，不接进监控。</p>
+<p>试法很简单：拿我最近自己搜过的几个方向给它，看它找回来的，和我自己翻出来的比，差在哪。</p>
+<p>比的不是找得多、找得快，要看的是三件事：找回来的是不是真的同类工具，是不是最近才出现的，值不值得进清单。这三件，恰恰是我自己搜的时候最花时间的部分。只找得多没有意义，找回来一堆，还得我一个个点开。</p>
+<h2>要加，也先加在提名那一步</h2>
+<p>真要加，我想好了加在哪一步：让它只负责提名。</p>
+<p>它去搜，把候选列出来，附上名字、网址、大概是做什么的。进不进清单，我来定。清单还是那张清单，每天推的，还是清单里的产品。</p>
+<p>提名这一步还有一个好处：错了也不贵。它提了一个不相关的，我看一眼就划掉；漏了一个，还有我自己定期搜那一遍兜着。</p>
+<p>这样一来，搜索扩大的是我的视野，不是它的推送量。范围还收在我手里，而收不收得住，是这个小工具能不能一直安静跑下去的前提。</p>
+<p>它只看我给的那几页，是限制，也是它到现在还没让我烦过的原因。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/iris-and-the-search-step-my-agent-doesnt-have" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

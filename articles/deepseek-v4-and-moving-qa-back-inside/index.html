@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>DeepSeek V4 开源以后，我想把内部知识问答搬回内网 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>DeepSeek V4 开源以后，我想把内部知识问答搬回内网</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.05.03</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">DeepSeek V4 预览版开源，百万上下文。我在上一家公司搭的内部知识问答走国内云厂商的接口，产品和研发在用，一天被问十几次，PRD 和参数都在里面，这个顾虑一直是我自己在想。Smart Photo 的推理服务器放在公司机房，夜里基本空着。可我没部署过语言模型，真搬回来维护的人是我，最担心的一步是领导不批。现在我不在那边了，这笔账留给下一次。</p>
+<div class="prose">
+<p>4 月 25 日 DeepSeek 开源了 V4 预览版，百万上下文；两天后又把输入缓存的价格降到原来的十分之一。热闹的是价格，我在意的是开源权重这四个字。</p>
+<h2>知识问答走的是外部接口</h2>
+<p>内部知识问答那个 Dify 应用，从去年做起就走外部接口，用的是国内一家云厂商的模型服务。PRD、模板配置、参数文档都在里面。</p>
+<p>没有人提过这有什么问题。文档是大家写的，问的是自己人，接口是云厂商的，每一环看着都正常，所以没人觉得要提。它是产品和研发在用，一天被问十几次，问的是内部文档，接口是正规云厂商的。</p>
+<p>在那边的时候，我自己一直在想这件事。</p>
+<h2>为什么是我自己在想</h2>
+<p>做 Smart Photo 的时候，商品图不走外部服务，理由之一是数据合规：未上市的 SKU 不能经过第三方的服务器。这条线当时是明确定下的。</p>
+<p>图片守住了，文档却一直在外面。PRD 里写的是还没做的功能，参数文档里是我们调了很久的东西。论敏感，它们不比商品图低。</p>
+<p>一天十几次的问答，每一次都带着内部文档的片段出去。单看一次不算什么，积少成多，等于一整套文档都在外面转过。</p>
+<p>以前想过数据出去的顾虑，却没有把部署和后续维护这笔账认真算完。</p>
+<h2>算力是现成的</h2>
+<p>这次开源让我又想起这个选择，只是轮不到我去做了。V4 本身太大，公司机房里那几张 4090 装不下；但权重开源，就会有人做出更小的版本，里面总有一个装得下、又够答内部文档的。一天十几次的问答，不需要最强的模型。</p>
+<p>算力也是现成的。Smart Photo 的推理服务器放在公司机房，白天跑生成任务，夜里基本空着。机房在公司里，数据不出公司，这一条比什么都直接。知识问答调用量不大，放上去不会挤占生成；需要提前处理的文档，也可以挪到夜里跑。</p>
+<h2>我没部署过语言模型</h2>
+<p>说是维护的人是我自己，我得先承认：开源语言模型，我没有部署过。</p>
+<p>部署过的是 SD 1.5 这类图像模型，那是团队一起弄的，有算法同事在。语言模型的部署，量化怎么选，推理框架用哪个，显存怎么分，我都只是看过，没动手做过。</p>
+<p>看过和做过之间的距离，我在 SD 上走过一次。第一次在自己电脑上装 WebUI，出来的图能用的很少，也是从那里一点点摸出来的。</p>
+<p>所以搬回来这件事，对我不只是多一个服务要管，是先要学会怎么把它搭起来。学是能学的，只是这部分时间要算进去。</p>
+<h2>小模型答内部文档，够不够</h2>
+<p>内部文档的问题，大多是查一个参数、找一段说明、问一个功能当初怎么定的。这类问题要的不是推理多强，是找得准、答得老实。</p>
+<p>一个小一些的模型，只要检索做好，大概够用。真正难的，还是前面那些老问题：文档的版本，段落怎么切，旧参数和新参数怎么分。这些问题搬到哪都跟着，换到内网也不会自己消失。</p>
+<h2>搬回来要有人管</h2>
+<p>搬回来有代价。</p>
+<p>外部接口不用管更新，内网的要自己维护版本。外部的模型会一直变好，内网的停在部署那一天。服务出了问题，没有人值班。公司机房的机器，硬件有人管；硬件之上跑的服务，是谁搭的谁管。</p>
+<p>真搬的话，维护的人是我自己。正因为清楚这一点，我才没有马上动手。多一个要自己管的服务，就多一件可能在夜里出问题的事。</p>
+<p>这和当年买服务器跑 SD 是同一笔账：省的是每次调用的钱，和数据出去的风险；付的是有人要一直管它。那次是团队在管，这次是我一个人。</p>
+<h2>最担心的，是领导不批</h2>
+<p>如果真要搬，我最担心的一步，不是技术，是领导不批。</p>
+<p>这件事站在我的角度，理由很清楚：数据不出去，算力是现成的。站在领导的角度，看到的可能是另一面：一个没人提过问题的服务，要花人力搬；搬完以后，维护压在一个没部署过语言模型的产品经理身上；出了问题，影响的是大家查文档。</p>
+<p>没人提过顾虑，就意味着没人觉得现在有问题。要让一件大家都觉得没问题的事，变成要花力气去改的事，光有我自己想过这一条，不够。</p>
+<p>真要去提，大概得先把账算清楚：外部接口一个月花多少，搬回来要占多少机器、多少人，数据出去的风险具体落在哪几份文档上。算不清，就不去提。</p>
+<h2>问题变了</h2>
+<p>我还没决定搬。</p>
+<p>搬回来值不值得、有没有人接着管，这笔账我当时没算完，现在也不用我算了。可下一次再碰到同样的问题，我会先算这笔账。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/deepseek-v4-and-moving-qa-back-inside" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

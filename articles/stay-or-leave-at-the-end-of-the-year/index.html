@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>年底了，留还是走，我还是没想明白 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>年底了，留还是走，我还是没想明白</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2021.12.19</span><span>个人随想</span><span>2 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">同一批社交产品里，有的已经停了，贪杯熊会不会是下一个，我判断不了。可我还想在这里多待，看资深产品经理怎么做判断。朋友内推了另一家大厂的产品岗，我面过一轮；leader 希望我留下。比到最后发现，两边比的不是同一样东西。</p>
+<div class="prose">
+<p>年底了，这件事还是没想明白：明年是留在这里，还是出去。</p>
+<h2>同一批里，有的已经停了</h2>
+<p>贪杯熊是去年那批社交产品里的一个。一年过去，同一批里有的已经停了。停的原因各不一样，放在一起看，意思很清楚：这批产品不是每一个都会留下来。</p>
+<p>贪杯熊还在做。酒吧和夜店受疫情影响大，哪天停业、哪天恢复，商家自己也不知道，数据跟着起伏。它会不会是下一个，我判断不了。这也不是我这个位置能判断的事。</p>
+<h2>想留下，是想看人怎么判断</h2>
+<p>可平台这边，我还想多待。</p>
+<p>最想学的，不是某个具体的方法，是看资深的产品经理怎么做判断。评审会上，同一个需求，他们问的问题和我不一样；一个数据出来，他们先看的地方也和我不一样。有时候一个需求讨论了很久，一句话就把方向定了，事后回头看，那一句是对的。</p>
+<p>这些东西不写在文档里，只能坐在旁边看。我转做产品一年多，这种机会在这里比在别处多。现在走，像是课上到一半。</p>
+<h2>内推，面过一轮</h2>
+<p>这个月，有朋友内推了一个机会：另一家大厂的产品岗。</p>
+<p>我去面了一轮。面完以后，这件事就从想想变成了真的可能发生。结果还没出来。</p>
+<p>和贪杯熊的不确定比，它确定得多：同样是大厂，岗位是明确的，也不用担心项目哪天停下来。</p>
+<p>但我把两边放在一起比的时候发现，比的不是同一样东西。那边给的是一个更稳的位置，这边给的是我还想学的东西。一个是去处，一个是过程，没法放在同一杆秤上称。</p>
+<p>如果面试的结果是好的，这个比较就不再是想想，而是要在一个具体的日子之前给出答复。我不太想等到那一天才开始想清楚，所以趁结果还没出来，先把这笔账摊开。</p>
+<h2>leader 希望我留下</h2>
+<p>这件事我也和 leader 聊过。leader 希望我留下。</p>
+<p>这让我更难答。留下的理由里，本来就有我自己想留的那部分；有人明确希望我留，这部分就显得更重。可我也清楚，一个希望你留下的人，看到的多半是留下来的那一面。</p>
+<p>同事那边也聊过，聊完没有得到答案，这是意料之中的。这种事，别人只能给参照，判断还得自己下。</p>
+<p>聊的过程让我把一件事说清楚了：我犹豫的主要不是项目会不会停，而是想学的那个东西，还没学到。</p>
+<h2>先不硬答</h2>
+<p>所以年底这道题，我先不硬答。</p>
+<p>能确定的有三件事。项目的前景不是我能左右的；我想在这里学的，还没学完；内推那边面过一轮，是真的，但它回答的是另一个问题。</p>
+<p>等哪天我觉得，看人判断这件事学得差不多了，这道题大概就好答了。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/stay-or-leave-at-the-end-of-the-year" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

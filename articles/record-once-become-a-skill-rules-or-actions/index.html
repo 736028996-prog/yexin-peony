@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>做一遍就成 Skill，我想拿审校试试它学到了什么 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>做一遍就成 Skill，我想拿审校试试它学到了什么</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.08.02</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">Claude Cowork 上了技能录制，做一遍，记成一个 Skill。我工作里只有动作、没有判断的活，是导出报表整理发群。可我更想试的是录审校：审校规则直接写在提示词里，很少改，上次为什么改我都记不清；改的时候先改文档再改提示词，两处同步没漏过。录一遍，它学到的是动作还是规则？</p>
+<div class="prose">
+<p>7 月下旬 Claude Cowork 上了技能录制功能：你做一遍，它记下来，下次自己做。</p>
+<p>我还没录过。看到这个功能，先想了想，我手上有哪些活可以录。</p>
+<h2>最该录的，是报表</h2>
+<p>最适合录的，是导出报表、整理、发群。</p>
+<p>这件事步骤固定：从后台导出，整理成运营要的格式，发到群里。没有任何判断，出错了也一眼看得出来。录一遍，让它下次照做，大概率没问题。</p>
+<p>这类活的特点是只有动作。动作是能录下来的。</p>
+<p>报表这件事，我之前也想过交给跨应用的工具去做。能用录制做，也能用别的做，说明它确实是一件纯动作的活，谁来做都一样。</p>
+<h2>可我更想试的，是审校</h2>
+<p>可我更想试的，是录审校。</p>
+<p>不是因为审校适合录，恰恰是因为我觉得它不适合。我想看看，录下来的到底是什么。</p>
+<p>文案审校的规则，现在直接写在提示词里，几十条，平台规则和内部表达偏好各占一半。规则改了的时候，我先改那份规则文档，再去改提示词，两处同步。规则改得很少，上一次是因为什么改的，我都记不清了。两处同步这件事，倒是还没漏过。</p>
+<p>审校这件事，最后都落在一个动作上：退回某一句，说清楚退的是哪一句、为什么退。</p>
+<h2>很少改，才更要写下来</h2>
+<p>规则改得很少，听起来是好事，说明它稳。可对录制来说，这恰恰是个麻烦。</p>
+<p>改得少，就意味着每次改的时候，都隔了很久。上一次为什么改、改了什么，我自己都记不清了。靠的是那份文档：打开一看，规则是什么，写得清清楚楚。</p>
+<p>如果规则藏在一次录制的操作里，隔了很久要改，我得先弄明白它当时学到了什么。我自己记不清，它又不会说，这件事就卡住了。</p>
+<p>所以越是很少改的东西，越要写下来。常改的东西，人自然记得；很少改的，只能靠文字替人记。</p>
+<h2>录下来的会是什么</h2>
+<p>如果我把审校录一遍，它看到的是：打开哪段文案，看了哪几句，退回了哪一句，填了什么理由。这些动作，它大概能学会。</p>
+<p>可退回的判断不在动作里。同一句话，在亚马逊要退，在 Shopee 不用退。内部要求改过一次，一批旧文案都得回头重查。这些是规则，而且是会变的规则。</p>
+<p>录一遍，录到的是那一天的规则在那几句文案上的一次应用。下次换一批文案、换一个平台，这一次应用未必套得上。</p>
+<h2>规则写在哪</h2>
+<p>这件事让我回头看了一眼，规则现在放在哪。</p>
+<p>写在提示词里，改的时候两处同步。这个做法有点笨，但有一个好处：规则是明明白白写着的，改了能看到，改成了什么，有据可查。写在提示词里的规则，每一条都能指着说，这一条是平台的，这一条是我们自己的。</p>
+<p>录制出来的 Skill，规则藏在一次操作里。改规则的时候，是重新录一遍，还是去改它记下来的东西，我不知道。</p>
+<h2>两处同步，没漏过</h2>
+<p>两处同步这个做法，我原来担心会漏。改了文档忘了改提示词，或者反过来，两边就对不上了。</p>
+<p>实际上没漏过。很大一个原因是改得少，每次改都是一件单独的事，不会顺手就过去了。</p>
+<p>笨办法有笨办法的好处：每一步都看得见。录制出来的 Skill 省掉了两处同步，也省掉了这份看得见。</p>
+<h2>先录哪个平台，还没想</h2>
+<p>真要录审校，先录哪个平台的，我还没想。</p>
+<p>这个问题本身就说明了难处。审校规则里，一半是平台的，每个平台不一样。录亚马逊的，学到的是亚马逊的规则；换到 Shopee，就得再录一遍。</p>
+<p>录一次，只对一个平台的一批文案有效。写下来的规则，换一个平台，至少知道是哪几条要换。</p>
+<h2>有没有为什么</h2>
+<p>所以我的猜测是，技能录制学得会怎么做，学不会什么时候该这么做。区别在于那件事里有没有为什么。没有为什么的，录；有为什么的，写。报表是前一种，审校是后一种。录下来的是一次，写下来的是一类。规则藏进操作里，改的时候就只能靠猜。</p>
+<p>我还是打算录一次审校试试。先录哪个平台还没想好，大概会挑一个规则少的，先看它学到了什么，再决定要不要往下录。如果它真能从一次操作里学到规则，那我对这个功能的判断就错了，我也愿意错。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/record-once-become-a-skill-rules-or-actions" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>说 AI 会取代产品经理的那篇文章，漏了一个问题 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>说 AI 会取代产品经理的那篇文章，漏了一个问题</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2025.07.13</span><span>个人随想</span><span>2 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">在知乎上读到一篇说 AI 会取代产品经理的文章。这几年我交给 AI 最多的是写文档初稿，这部分它没说错。可它没讲做错了谁来担。前阵子我在一个内部工具里做的功能上线没人用，我先去找运营问，后来改了再上，担后果的一直是我。</p>
+<div class="prose">
+<p>前几天在知乎上读到一篇文章，说 AI 会取代产品经理。论据不新：需求文档能生成，原型能生成，用户调研能模拟，剩下的只是拍板，拍板的人不需要叫产品经理。</p>
+<p>读完我没去评论，自己想了一阵。</p>
+<h2>文章没说错的部分</h2>
+<p>先说它没说错的部分。</p>
+<p>这几年我的工作确实变了。交给 AI 最多的，是写文档初稿。以前一份需求文档，从一句话需求到能拿去评审，要花我不少时间，大部分花在把想法变成格式规整的文字上。现在初稿交给 AI，我来改。改的时间比写的时间短得多。</p>
+<p>从这个角度看，文章说的那些活，确实在被接走。</p>
+<h2>文章漏掉的那个问题</h2>
+<p>可文章从头到尾没讲一件事：做错了，谁来担。</p>
+<p>前阵子我就担了一次。一个内部工具里的功能，上线以后没人用。需求是我提的，判断是我下的，评审的时候大家也觉得有道理。上线以后，数据摆在那里。</p>
+<h2>我先去找了运营</h2>
+<p>发现没人用以后，我做的第一件事，是去找运营问。</p>
+<p>没有先去翻数据分析，也没有先去改需求文档。数据只能告诉我没人用，告诉不了我为什么。为什么，只有用的人知道。</p>
+<p>问下来，问题不在这个功能本身有没有用，在它和运营原来的做法接不上。我设计的时候想的是功能该怎么做，没想清楚它要插进运营日常的哪一步。</p>
+<p>后来改了再上。改的不是功能的核心，是它接进运营日常的那几步。</p>
+<h2>担后果是什么</h2>
+<p>这个过程里，每一步都是我在担：去问用的人为什么不用，回头解释当初为什么觉得需要，决定是改、是留、还是下掉，改完再上，再看有没有人用。</p>
+<p>说清楚这些，本身挽回不了什么。但它必须有人做，而且做的人要为之前的判断负责。</p>
+<p>那份需求如果是 AI 生成的，文字大概不会比我写得差。但它生成完，功能没人用，它不会因此少一次机会，也不会去找运营问。产品经理会。</p>
+<h2>我做的东西里，都有这一段</h2>
+<p>我做的东西里，生成的图片七八成能用，剩下的两三成，要有人看出来，有人决定怎么处理，有人对运营解释为什么这批不行。文案生成之后审校退回来，要有人说清退的是哪一句。</p>
+<p>这些事不难，但得有人做，而且做的人要承担说错的后果。文章里的 AI 什么都能生成，就是不承担。</p>
+<h2>留下来的那部分</h2>
+<p>我不是说产品经理不会变。写文档这件事已经变了，以后还会变得更多。</p>
+<p>可留下来的那部分，恰好是文章没写的：判断哪里可能错，错了先扛住，然后改。找运营问、改了再上的那段时间，是我这几年学到东西最多的时候。这段时间，AI 替不了，因为它不在后果里。</p>
+<p>也许有一天，这部分也能被接过去。到那时再说取代，我会更信一点。现在这篇，说服不了我。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/who-takes-the-blame-when-ai-gets-it-wrong" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

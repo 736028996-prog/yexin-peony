@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>文章 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../../home/">首页</a>
+      <a href="../../../projects/">项目</a>
+      <a href="../../../articles/" aria-current="page">文章</a>
+      <a href="../../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<h1>文章</h1>
+<p class="lede">阅读笔记 · WRITING</p>
+<div class="topics" role="group" aria-label="按主题筛选">
+  <a href="../../../articles/" aria-current="page">全部文章</a>
+  <a href="../../../articles/topic/ai-insight/">AI 洞察</a>
+  <a href="../../../articles/topic/practice/">实战复盘</a>
+  <a href="../../../articles/topic/thoughts/">个人随想</a>
+</div>
+<div class="list">
+  <article class="item">
+    <p class="meta"><span>2026.06.23</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/agents-in-photoshop-and-why-smart-photo-exists/">设计同事的 PS 里有了 Agent，Smart Photo 的存在理由变没变</a></h2>
+    <p>Adobe 给 Photoshop 加了 AI 智能体。我们的设计同事主要用 Photoshop，对 AI 工具很积极，试过 PS 自带的生成填充。Smart Photo 立项时运营要图排三五天；到我离开时，找设计要图当天就能排上，活动页和视频占了设计一半的时间，运营还会找设计做的是详情页。Adobe 的 Agent 出来以后，设计同事没来和我聊过。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.20</span><span>个人随想</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/it-remembered-my-preferences-and-got-one-wrong/">它记住了我的偏好，也记错过一次</a></h2>
+    <p>ChatGPT 6 月初上了新的记忆系统 Dreaming。我主要拿它写工作文档，它记住了我要先给结论。有一次给领导写说明，让它正式一点，之后连着几次输出都端着，我一开始没多想，后来才发现它把一次的要求记成了长期偏好。我重新说了一遍，也去设置里看了，没改。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.14</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/notebooklm-citations-now-point-to-the-paragraph/">NotebookLM 的引用能定位到段了，我反而看出了几处不对</a></h2>
+    <p>6 月 NotebookLM 上了来源归属。我拿它读行业报告，一份问十来个问题，引用能直接定位到段以后，每个答案都点开，结果发现有时它引的那段和结论并不相关。发现了就追问依据。结论最后进工作文档，旁边一直开着 ChatGPT 对照。会议记录还是不准，问题在转写本身。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.11</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/apple-labels-siri-beta/">苹果把 Siri 标成 Beta，一家大公司承认没做完</a></h2>
+    <p>WWDC 直播里，新 Siri 被明确标成 Beta。Smart Photo 灰度三轮时，运营知不知道自己在试用，我记不清了。记得的是最有用的反馈来自第一轮那几个和我熟的人；有运营早期体验不好就不用了，后来是同事推荐才回来。那场直播我最在意的是新的基础模型。我离开的时候，Smart Photo 已经不算 Beta 了。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.08</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/realtime-translation-and-the-listing-pipeline/">实时翻译再快，Listing 还是走原来的流程</a></h2>
+    <p>OpenAI 5 月底发了实时翻译模型。我拿亚马逊英文的 Listing 试了一下，句子翻得对，卖点的顺序却还是中文的习惯。去年反对先写中文再翻译的，正是负责亚马逊的资深运营。那时多语言 Listing 每天在出，这条路更不能走回头。试完我没再用，我觉得它最适合的是客服。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.04</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/nano-banana-2-better-per-image-worse-per-batch/">Nano Banana 2 单张比我们好，一组就不行</a></h2>
+    <p>Nano Banana Pro 和 2 于 5 月 28 日在 Google Cloud 上正式可用。我拿五个左右 3C 商品，让它和我们的 SD 1.5 加 LoRA 各出一轮，设计同事盲审。单看一张，它的光影明显更好；一组放在一起，纹理和图案对不上。要不要接的讨论是我发起的，大家最在意的却是成本。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.31</span><span>个人随想</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/what-is-left-for-a-junior-pm/">入门级的活被接走以后，新人产品经理少了一个听的位置</a></h2>
+    <p>报道说 AI 替代的是入门级工作，我们团队今年招新人也少了。回想我刚转产品那年，跟着一位资深产品，干得最多的是整理会议和跟进，学到最多的却是在评审会上。现在新人最容易被 AI 拿走的学习机会，就是整理会议。如果今年招一个新人，我最看重会问问题。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.31</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/family-meal-constraints/">一家人吃同一顿饭，饮食限制却各不相同</a></h2>
+    <p>复盘家庭食养七天方案原型如何选择用餐成员、合并限制并保留来源，讨论共餐与个人加餐的边界，以及家庭成员查看健康信息的权限。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.27</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/one-sentence-video-edit-changes-the-whole-clip/">一句话改视频，改的是整段，不是那一秒</a></h2>
+    <p>Google I/O 上 Gemini Omni 演示了一句话改视频。我拿设计同事拍的一条十几秒 3C 旋转视频去试，只想改其中一下，换了五六种说法，花了一两个小时，每次都是整段重做。改出来挺好看，但已经不像我们的商品了。那几版没给任何人看，那条视频到现在没处理。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.24</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/one-sentence-to-a-design-file/">一句话到设计稿，我最担心的是它看起来太完整</a></h2>
+    <p>腾讯的设计智能体 Ardot 公测，一句话生成可编辑设计稿。我没试过 Ardot，但现在出页面初稿已经是让 AI 生成，一般只是小改。做贪杯熊商家后台时，最花时间的是评审来回，一个页面四五轮，被提最多的是流程和商家实际不符。生成的稿也在评审上被一眼看出过问题。我最担心它看起来太完整，让人跳过思考。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.22</span><span>AI 洞察</span><span>3 分钟</span></p>
+    <h2><a href="../../../articles/what-ecommerce-asset-agents-actually-skip/">电商素材全流程 Agent，省掉的是哪一段</a></h2>
+    <p>Runway Agent 一键出广告，Luma Agents 说能跑通电商素材全流程，两家的演示我都看了。对着我之前做的 Smart Photo 看：运营一次出四张挑一张，大部分商品有视频，是设计同事剪的；最费人力的是前面的商品图清洗，当时有三五个人在做。演示里商品图都是现成的，而真正拦住我们的是价格。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.20</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/ants-climb-a-tree-classification/">蚂蚁上树有肉，排饮食计划时却要先算碳水</a></h2>
+    <p>从蚂蚁上树的主碳水、辅蛋白归类出发，复盘饮食计划从荤素标签转向餐盘角色的设计，说明主食独立配置、换菜检查与 AI 候选过滤之间的关联。</p>
+  </article>
+</div>
+<div class="pager"><a href="../../../articles/page/3/">← 上一页</a><span>第 4 / 10 页</span><a href="../../../articles/page/5/">下一页 →</a></div>
+</main>
+</body>
+</html>

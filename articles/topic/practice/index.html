@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>实战复盘 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../../home/">首页</a>
+      <a href="../../../projects/">项目</a>
+      <a href="../../../articles/" aria-current="page">文章</a>
+      <a href="../../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<h1>实战复盘</h1>
+<p class="lede">共 19 篇 · 按时间倒序</p>
+<div class="topics" role="group" aria-label="按主题筛选">
+  <a href="../../../articles/">全部文章</a>
+  <a href="../../../articles/topic/ai-insight/">AI 洞察</a>
+  <a href="../../../articles/topic/practice/" aria-current="page">实战复盘</a>
+  <a href="../../../articles/topic/thoughts/">个人随想</a>
+</div>
+<div class="list">
+  <article class="item">
+    <p class="meta"><span>2026.09.23</span><span>实战复盘</span><span>5 分钟</span></p>
+    <h2><a href="../../../articles/prototype-versus-usable-product/">食养原型一路都能点通，离真正可用还差什么</a></h2>
+    <p>通过方案采用前复检、饮食记录删除和家庭成员变化，梳理食养规则已确认后，原型实现与测试验证仍需补齐的环节。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.09.23</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/nutritionist-service-delivery/">设计营养师服务，不能把下单当成交付</a></h2>
+    <p>沿餐参 AI 营养师服务原型梳理付款后的资料补充、专业审核、交付反馈与确认期，说明订单完成为何不能等同于用户采用饮食方案。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.09.03</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/when-ai-should-stay-quiet/">AI 要开口提醒前，得先承认自己不知道你吃没吃</a></h2>
+    <p>结合餐小参待评审的主动提醒规划与周报规则，区分未记录和未进餐，讨论提醒退场、健康资料授权及商业信息的表达边界。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.24</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/family-health-profile-ownership/">替家人建好健康档案，等本人加入时该归谁</a></h2>
+    <p>从代填档案到本人接手，拆解餐参 AI 如何区分档案归属、邀请与协作权限，以及两份资料冲突时由本人决定替换范围、保留历史记录的设计。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.08.16</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/membership-expiry-existing-meals/">食养会员到期，不该让已确认的共餐安排作废</a></h2>
+    <p>从家庭共餐安排看会员到期后旧结果与新服务的权限边界，并梳理两份会员文件对“已确认”与“已开始执行”的待核差异。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.07.29</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/from-seven-days-to-one-meal/">从七天到一顿：一起吃饭，不必共用整份饮食方案</a></h2>
+    <p>复盘餐参 AI 家庭共餐从七天共同计划改为按顿定制的原型调整，说明如何按参与者、日期和餐次组织一桌饭，同时保留个人计划与历史记录归属。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.06.29</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/nutritionist-edit-user-adoption/">AI 起草、营养师精修，都不能替用户说“就按这个吃”</a></h2>
+    <p>拆解餐参 AI 从营养师精修、全周校验到用户查看和采纳的原型流程，说明为何专业建议下发后，仍须用户确认同步才能覆盖正在执行的饮食方案。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.31</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/family-meal-constraints/">一家人吃同一顿饭，饮食限制却各不相同</a></h2>
+    <p>复盘家庭食养七天方案原型如何选择用餐成员、合并限制并保留来源，讨论共餐与个人加餐的边界，以及家庭成员查看健康信息的权限。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.05.20</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/ants-climb-a-tree-classification/">蚂蚁上树有肉，排饮食计划时却要先算碳水</a></h2>
+    <p>从蚂蚁上树的主碳水、辅蛋白归类出发，复盘饮食计划从荤素标签转向餐盘角色的设计，说明主食独立配置、换菜检查与 AI 候选过滤之间的关联。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.04.27</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/when-health-advice-conflicts/">体质建议和慢病限制打架，菜单不能让用户自己裁决</a></h2>
+    <p>以体质膳调原型为例，拆解过敏、慢病与体质建议冲突时的处理优先级、分层提醒及调整依据，区分可交互演示与经过专业核准的推荐规则。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2026.04.10</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/took-over-cancan-ai/">接手餐参 AI，功能不少，用户的路却没那么好认</a></h2>
+    <p>沿着建档、饮食方案、执行反馈与专家介入梳理餐参 AI，说明方案生成依据、健康数据授权和用户采纳调整这三处交接为什么需要明确规则。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.12.30</span><span>实战复盘</span><span>5 分钟</span></p>
+    <h2><a href="../../../articles/smart-photo-beyond-the-generated-image/">两年多的 Smart Photo，最费心的不是出图</a></h2>
+    <p>Smart Photo 跑了两年，两百多个运营每天在用，每月出几万张图。上传、选场景、点生成，三句话能讲完的流程，背后是判定标准、几百张训练图、拆品类、收参数、一轮轮试用和一张一直没对齐的结果表。这篇把它们接起来。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2025.11.08</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/why-smart-photo-stayed-internal/">Smart Photo 能卖，但我们没卖</a></h2>
+    <p>我们认真讨论过把 Smart Photo 对外做成 SaaS，我也做过可行性分析，定价、客群分层、冷启动都想过。最后没推，不是能力问题，是公司选择：跨境电商公司，AI 是服务主业的工具，赛道又卷。现在整理这段判断，内部有人用和外面有人愿意买，中间还有不少事情。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2024.04.20</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/how-long-should-generated-images-stay/">候选图留三十天，成品一直留</a></h2>
+    <p>Smart Photo 的存储方案定下来了：一次生成几张候选图，运营选一张，候选图保留三十天，选中的成品长期保留，两台推理服务器通过 NAS 共享。三十天是按存储空间算的，NAS 快满过一次。清理之前打算在群里先说一声。这个小规则背后，是找图、排查和重新使用的取舍。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2024.03.15</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/a-few-people-try-it-first/">从七八个人到二十多个人，每一轮卡的地方都不一样</a></h2>
+    <p>Smart Photo 的试用先给七八个各组派来的运营同事，第一轮就碰上香水和化妆品瓶的透明材质抠不干净，先加了手动调整，算法再专门优化；扩到二十多人，模板不够，排队最长要等十几分钟。每轮都有一个正在遇到的问题，这就是从能演示到日常能用的距离。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.09.28</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/a-picture-i-would-actually-use/">两三位设计盲审上百张图，卡人的只有两条</a></h2>
+    <p>Smart Photo 的生成图交给设计同事盲审，两三个人，每轮上百张，生成图混进真实图里，一轮看半天。能直接用的判定表真正卡人的只有两条：商品的形态结构不能变，材质颜色要和原图一致，最常被判不能用的是材质不对。意见不一致时讨论到一致。好看，排在这两条后面。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.03.26</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/a-social-product-inside-the-bar/">21 家酒吧以后，回头看贪杯熊的用户侧</a></h2>
+    <p>离开贪杯熊以后再看用户侧。大屏互动在 21 家酒吧落了地，今晚酒局报名的人大多数会到，屏幕延迟一两秒，现场见得最多的是庆生、表白和斗酒。把这些放回一次出门的过程里，才看清产品哪里接住了，哪里没有。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2023.03.12</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/how-the-merchant-backend-took-shape/">二十多家酒吧的后台，是怎么一块块长出来的</a></h2>
+    <p>离开腾讯以后回看贪杯熊的商家后台。从商家发微信改酒单、运营代录开始，到资料维护和审核一起上、活动配置、数据看板，二十多家商家的需求一块块把它堆了出来。</p>
+  </article>
+  <article class="item">
+    <p class="meta"><span>2022.02.13</span><span>实战复盘</span><span>4 分钟</span></p>
+    <h2><a href="../../../articles/a-form-is-not-an-activity-plan/">两三家商家内测，全说不知道怎么填</a></h2>
+    <p>把活动配置开放给商家自己做，内测只放了两三家，清吧和夜店都有，反馈一致：配置项太多，最卡的是优惠条件。少的不是说明，是一份能照着改的活动。这次我整理了十来个案例，加上用户侧预览，内测的几家已经能自己配出活动了。</p>
+  </article>
+</div>
+</main>
+</body>
+</html>

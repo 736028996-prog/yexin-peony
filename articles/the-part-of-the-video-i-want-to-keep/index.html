@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>商品视频试了一圈，我只想改那一秒 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>商品视频试了一圈，我只想改那一秒</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2025.10.15</span><span>个人随想</span><span>4 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">最近在公司试商品视频，Runway、可灵、即梦都用了，想接到 Smart Photo 后面，自己也随便试过一些短片。三个做商品视频都差不多，试了多少条已经记不清。看结果时越来越在意一件事：已经满意的那部分能不能留住，只改不对的那一秒，而那一秒最常见的问题，是商品变形。</p>
+<div class="prose">
+<p>最近在公司试商品视频，Runway、可灵、即梦都用了一圈，想看看能不能接到 Smart Photo 后面，图做完接着出视频。自己也拿它们随便试过一些短片。现在想起视频生成，除了能做出什么画面，还有一个问题挺在意：已经有一部分满意了，剩下那一点能不能单独改。</p>
+<p>标题里的一秒是举个例子，不是哪次测试的计时。最常见的，是商品在中间变了形。前后的画面都想留着，只想修掉那里。</p>
+<h2>最常想改的，是商品变形</h2>
+<p>我想改的那一秒，最常见的问题是商品变形。</p>
+<p>商品视频和普通的短片不一样。短片里一个杯子转着转着变了点形状，没人在意；商品视频里，杯子就是主角，它变了形，这条视频就不能用了。买家看的是这个杯子，不是这段画面。</p>
+<p>变形常常只发生在一瞬间。比如转到某个角度，手柄短了一截；镜头推近的那一下，瓶口的形状变了。前后都好好的，就那一秒不对。</p>
+<p>这一秒没法假装看不见。它不是瑕疵，是这条视频在说谎：它展示的，不是我们卖的那件东西。</p>
+<h2>生成以后，要求变得很小</h2>
+<p>生成的时候，我们会很认真地描述要什么。可得到结果以后，要求经常变得很小。这里别动，那里再调整一点。要是只能重新生成整段，就又回到一个没法确定结果的起点。改掉了原来的问题，也可能丢了已经喜欢的部分。</p>
+<h2>三个工具，都差不多</h2>
+<p>Runway、可灵、即梦，三个都试了一圈，做商品视频，都差不多。</p>
+<p>差不多，不是说它们一样好，是在我最在意的这件事上，它们一样难：商品能不能从头到尾保持不变。画面的风格、镜头的运动、光影的质感，各有各的长处；可商品变形这一条，谁也没有明显地好过谁。</p>
+<p>所以比来比去，最后比的不是谁生成得更好看，是谁更容易让我改掉那一秒。可这件事，恰恰是它们都还没做好的。三个都差不多，也让我少了一点换工具的冲动，换来换去，卡在同一个地方。</p>
+<h2>满意的部分，舍不得</h2>
+<p>我觉得这种不舍也算创作的一部分。不是所有满意的细节都能在开始前写出来。有些是看见结果以后才觉得好，既然已经出现，就会想留住它。再解释一次为什么喜欢，未必能把同样的东西找回来。尤其是那种前面十几秒刚好拍出了商品质感的片段，舍掉了，下一次不一定还有。</p>
+<p>这也是我对编辑能力感兴趣的原因。对商品视频来说，编辑能力比生成能力更靠近能用：生成决定能不能开始，编辑决定能不能结束。它不一定像第一次生成那样让人惊讶，但能让事情接着做下去。尤其一段画面里有前后关系，局部改了，还得和旁边接得上，不能只把一帧修得漂亮。</p>
+<p>我没有在这里比较这几个工具哪个局部修改最好，也没有足够完整的同条件结果来排顺序。这篇想记下的是自己看结果时的关注点，生成之外，能否继续改下去也很重要。</p>
+<h2>试了多少条，记不清了</h2>
+<p>那段时间一共试了多少条，我已经记不清了。</p>
+<p>记不清，说明试得不少，也说明试得很散。今天试一个工具，明天换一个；这条改一句提示词再生成，那条换一张参考图。每一次都在赌，这一次商品会不会保持住。记不清条数，但记得那种点下生成以后、盯着那一秒等结果的感觉。</p>
+<p>这样试下去，很难得出一个干净的结论。能留下来的，主要是一种感觉：不管哪个工具，只要有商品在画面里转、在镜头里动，那一秒迟早会来。</p>
+<p>自己随便试的那些短片，反而没这个问题。没有商品，变一点形没人在意，出来什么就是什么，挺好玩。同样的工具，放在商品上，就变成了另一件事。</p>
+<h2>我要的，是指着那一秒说</h2>
+<p>我想要的交互其实很简单：把进度条拖到那一秒，圈出变形的那一块，说一句，这里商品别变。</p>
+<p>它不需要理解整条视频，只需要知道，这一块、这一段，要和前后对得上，商品要和原图一样。</p>
+<p>说起来简单，难在后半句：改完这一秒，前后要接得上。改得太多，接缝就出来了；改得太少，变形还在。这个分寸，现在的工具还没给我。</p>
+<p>从产品上想，我希望能先说清楚哪些部分要保留，再表达想改什么。有参考画面就给参考，能指出位置就指出位置，不必把所有东西重新翻译成一大段描述。但怎么把这个要求传下去，怎样验证没有动到其他地方，还得靠具体产品去解决。</p>
+<p>一次结果不完美，我可以接受。更难接受的是已经接近了，每次继续又要把前面满意的部分一起押上。那会让人拿不准要不要再试，停在这里觉得可惜，继续又怕失去现有的东西。每一次继续，都是把满意的十几秒押上去，换那一秒的可能。</p>
+<h2>接到 Smart Photo 后面，卡在哪</h2>
+<p>想把视频接到 Smart Photo 后面，卡住的正是这一秒。</p>
+<p>Smart Photo 的图，是一张张判过能不能用的：商品形态不能变，材质颜色要一致。视频要接在后面，就得守同样的标准。可视频有很多帧，每一帧都要守住，比一张图难得多。</p>
+<p>一张图不行，重新生成一张；一条视频只有一秒不行，重新生成整条，前面满意的那十几秒也跟着没了。这就是为什么我这么在意局部修改：它决定的不是好不好用，是能不能接进流程。</p>
+<p>在局部修改做好之前，视频大概还只能是设计同事手上的活，没法像图一样，让运营自己出。</p>
+<p>以后再看一个生成视频的产品，我大概会多停留在结果出来之后。生成按钮前面的介绍可以先放一放，看看这一段还能怎么改。对商品视频，改得了那一秒，才算真的能用。三个工具下一次更新，我大概也会先看这一条。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/the-part-of-the-video-i-want-to-keep" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

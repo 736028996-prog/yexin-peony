@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>需求传了三手，“只在这种情况下”丢在了哪一手 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>需求传了三手，“只在这种情况下”丢在了哪一手</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2022.03.13</span><span>个人随想</span><span>4 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">做贪杯熊商家平台时，商家填的资料要一路传到用户侧。最容易在传递里掉条件的就两类：活动优惠的适用时段和商品范围，套餐的使用条件和核销规则。丢掉的从来不是字段，是字段之间的关系。</p>
+<div class="prose">
+<p>做贪杯熊商家平台，商家维护的资料要一路同步到用户侧，中间要经过不止一个人的手。我想多问一个比“大家有没有理解需求”更细的问题：同一个需求从一个人交到另一个人手里，哪些条件最容易被省掉？</p>
+<p>需求未必因为谁说错一句话才变样。有时候，每个人都把自己收到的东西整理得更清楚，最后却已经不是最初要解决的那个问题了。</p>
+<h2>最容易掉的两类</h2>
+<p>最容易在传递里掉条件的就两类：活动优惠的适用时段和商品范围，套餐的使用条件和核销规则。</p>
+<p>举个假设例子：有一个商家活动配置需求，某项优惠只在指定时段、针对部分商品生效。把它写成“支持活动时间和优惠商品配置”，功能名字没错，但“两个条件必须同时成立”这层关系，就不够醒目了。做配置页的人可以把时间和商品分别做成字段，做展示的人也可以把优惠标签摆出来。两边都有交付，用户却可能只看见优惠，没看见自己不适用的条件。</p>
+<p>丢掉的不是某个字段，是字段之间的关系。这比少写一行说明更难察觉。字段有无很容易核对，关系却需要把配置、展示和实际使用连起来看。页面上有时间，不等于优惠标签出现时一定带着时间；有商品范围，不等于用户能分清哪些商品不在范围内。</p>
+<p>这也是我不愿只用功能列表判断需求是否传完整的原因。列表擅长回答这一版做什么，不擅长保存为什么只做到这里。商家希望自己调整活动，可能是为了减少常规修改的等待，不意味着任何规则都该开放。传递以后只剩下“商家自助配置”，下一位接手的人就可能合理地继续扩展选项。那不一定是理解能力的问题，也可能是原来的范围没有一起交过去。</p>
+<h2>真丢过的一次</h2>
+<p>真丢过的一次，丢的是套餐的使用条件。</p>
+<p>那条需求从商家开始，经过运营、产品，到研发，正好是这几手。商家把套餐和它的使用条件交给运营，运营整理进资料，我写进需求，研发做出来。每一手都有交付，上线以后，是用户反馈过来，才知道使用条件没有跟着套餐一起到用户面前。</p>
+<p>回头找丢在哪一手，找不到一个明确的人。每一手都觉得自己把套餐传下去了，使用条件好像也在。大概是从套餐成立的前提，慢慢变成了附在后面的一行说明，再往后，就没人把它当成必须和套餐一起出现的东西。</p>
+<p>这件事以后，我在需求里多写一样东西：边界情形。不只写套餐怎么展示，也写不满足使用条件的时候，用户会看到什么。</p>
+<h2>“已确认”是谁确认的</h2>
+<p>还有一类条件，是某个角色能够成立的判断，换个人就不能直接用。“资料已经确认”尤其让我停一下。是商家确认内容无误，运营确认资料齐全，还是平台确认符合展示要求？这些确认各有用途，不能相互顶替。商家确认了活动价格，不能顺带证明用户侧已经展示了完整的使用限制。需求里只留下一个“已确认”的状态，后面的人很难知道还需要自己确认什么。</p>
+<p>当然，不可能把每个人知道的背景都抄进每一份文档。商家经营的细节、运营的全部沟通过程、研发讨论过的每种实现，都带过去反而让关键要求更难找。我更想保留的是那些会改变方案的条件：少了哪一句，下一位就可能作出不同决定？活动的适用范围值得紧贴着优惠展示写，至于活动文案曾经讨论过几种措辞，不需要占同样的位置。</p>
+<p>原话和整理后的意思也不能只留一个。只留原话，接手的人要重新猜；只留结论，又看不到中间做了哪些解释。可以让两者离得近一点，尤其是尚未确认的解释。“希望更快修改资料”是诉求，“允许所有修改立即生效”已经是方案。两句之间还隔着内容风险和检查方式，不能在整理时把这段选择悄悄省掉。</p>
+<p>传递中的变化也不都该阻止。研发可能发现一个状态不够表达，设计可能发现限制说明放在原位置很难被看到。这些新信息本来就该改变方案。我在意的是，改变以后大家是否知道原来的哪项前提被调整了。如果只是各自在自己负责的部分补得更合理，最后合起来，仍可能有一条条件没人负责。</p>
+<p>沿着这个活动继续想，展示空间确实放不下所有说明，就得讨论哪些限制必须在用户作决定之前出现，哪些可以展开查看。没有一种排版天然正确，也不能简单要求所有文字都同样显眼。关键是不能把空间不足直接处理成删条件，更不能让“点开详情就有”自动等于已经告知。</p>
+<h2>拿一个边界情形核对</h2>
+<p>我也不想因此把需求沟通变成反复复述。每交一次都要求别人原样讲一遍，工作会很重，而且复述正确不等于能用。相比再问一次“理解了吗”，拿一个边界情形来讨论更有意义：活动时间到了但商品不符合，用户会看见什么？答案一不同，大家讨论的就是同一处缺口，而不是谁听得不认真。</p>
+<p>这类核对不需要写很长。一个适用条件、一种不适用的情形，加上尚未确认的地方，有时比一页“各端保持一致”有用。它也能让后续的修改有依据。以后决定扩大活动范围，可以明确知道改的是哪条规则，不用重新从一个模糊的功能名字开始猜。</p>
+<p>那次丢掉的使用条件，如果上线前有人问一句，不满足条件的时候用户会看到什么，大概就能被发现。</p>
+<p>资料从商家手里到用户面前，本来就要经过不同人的处理。现在我更关心的不是尽量减少所有转述，而是让必要的转述有迹可循。尤其那些“只对谁”“在什么时候”“还要经过哪一步”的话，读起来像补充说明，却可能正是下一位作决定时最需要的部分。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/the-conditions-between-handoffs" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>小微帮我总结部门大群，有用，我却先想起了贪杯熊的群 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>小微帮我总结部门大群，有用，我却先想起了贪杯熊的群</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.06.30</span><span>个人随想</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">微信里弹了个提示，我拿到了 Agent 小微的灰度。拿它总结一百多人的部门大群，群里消息一多就用，总结长短跟着消息量走。它读不到图片和文件，我因此漏过一个通知。它能读聊天记录这件事，我没跟同事说。做过贪杯熊的人，看到这几个字想的是另一件事。</p>
+<div class="prose">
+<p>6 月下旬微信的 Agent 小微在灰度。我拿到它，是微信里直接弹了一个提示，点进去就能用。主入口是发消息、发红包，子入口能读聊天记录，帮你总结。</p>
+<p>我基本只用后一个。</p>
+<h2>一百多人的部门大群</h2>
+<p>总结的主要是部门大群。群里一百多人，消息杂：通知、讨论、转发的文章、各种接龙。开个会回来往上翻，要翻很久，大部分和我无关，偏偏中间夹着几条和我有关的。</p>
+<p>以前我的办法是往上翻，翻到上次看过的地方，一条条扫。扫得快了会漏，扫得慢了，半小时就没了。</p>
+<p>所以我没有固定时间用它，群里消息一多，就让它来。</p>
+<h2>它给的是什么</h2>
+<p>它给出来的是：谁提了什么问题，有没有人回，哪几条和我有关，哪些是通知。</p>
+<p>总结的长短，跟着消息量走。消息少的时候就几行，一眼看完；一下午积了几百条，它也会写得长一些，分成几块。这一点我挺满意，它没有为了显得简洁，把一下午的事硬压成三句话。</p>
+<p>比我自己翻快，也比我自己翻全。我自己翻，常常会漏掉中间被刷上去的那几条，它不会。</p>
+<p>发消息、发红包那部分，顺，但我不太用。发红包这件事，自己点比说一句话还快。</p>
+<h2>图片和文件里的，它读不到</h2>
+<p>用了一段时间，发现一个固定的漏洞：图片和文件里的内容，它读不到。</p>
+<p>部门群里，很多重要的东西恰恰是图片和文件。比如排期是一张截图，制度更新是一个文档，数据是一张表。它总结的时候，这些只会变成某人发了一张图片、某人发了一个文件，里面写了什么，它不知道。</p>
+<h2>我因此漏过一个通知</h2>
+<p>我因此漏过一件事。</p>
+<p>有一次群里发了一个文件，里面是一个通知。它的总结里只写了有人发了文件，我扫过去，没点开。过了几天，才从别人那里知道那个通知的内容。</p>
+<p>事情不大，没有造成什么后果。但这一次让我改了用法：它的总结照看，看完以后，群里的图片和文件一定自己翻一遍。它替我省了一大半，剩下的那一小半，偏偏常常是最要紧的。</p>
+<p>这也让我想明白一件事。它读得准的，是聊天；群里真正要紧的，常常不在聊天里，在附件里。越正式的信息，越倾向于做成一个文件发出来。一个只读聊天的总结，天然会把最正式的那部分漏掉。</p>
+<h2>如果它能读文件</h2>
+<p>我对它的要求其实不高。不需要它把每个文件读完、总结出来，只要在总结里把文件和图片单独拎出来，放在最前面：谁发的，前后有人怎么说，下面有没有人回了收到。</p>
+<p>那次漏掉的通知，如果总结里单独有这么一块，我扫到就会点开，不至于几天后才从别人那里知道。</p>
+<p>这对大群尤其要紧。群越大，发文件的越可能是负责通知的人，文件越可能是要所有人都看的东西。现在它把文件和图片压成一句某人发了文件，混在聊天的总结里，最该提醒我的地方，被写成了最不起眼的一行。</p>
+<p>一个总结工具读不懂附件，可以接受。可它得知道自己读不懂，把读不懂的东西标出来，交给人去看。</p>
+<h2>我先想起了运营代录的那几年</h2>
+<p>用着用着，我想起做贪杯熊的时候。</p>
+<p>那时候商家的酒单、套餐、活动，很多是商家把信息给运营，运营一条条录进后台。信息从人嘴里到系统里，中间全靠人搬。后来我们把维护入口开给商家，为的就是少搬一次。</p>
+<p>现在有东西能替人读了。可小微这一轮让我看到的是，它能读的是聊天，读不了附件；越正式的信息，越容易被做成一个文件发出来。当年那些要被搬进系统的东西，多半也是文件。</p>
+<p>所以就算当年有它，能省下的也只是其中一半。</p>
+<h2>没跟同事说</h2>
+<p>它能读聊天记录这件事，我没跟同事说。</p>
+<p>没说的原因，我自己想过。群里的消息是大家发给群的，不是发给一个 AI 的。我让它读，本质上还是我在读，规则上没有问题，但同事知道了，感受未必一样。一百多人的群，每个人对这件事的看法都可能不同。我自己是做产品的，知道它在读什么、读完做了什么，都用了一阵才习惯。</p>
+<p>读聊天记录，用户答不答应是另一回事。有用和放心，是两件事。当年做贪杯熊，我们卡在第一件，没人能替用户把那些群读完。现在第一件有人做了，第二件，轮到微信去答。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/xiaowei-summarizes-the-group-chat" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

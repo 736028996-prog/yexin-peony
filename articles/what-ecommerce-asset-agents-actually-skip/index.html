@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>电商素材全流程 Agent，省掉的是哪一段 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>电商素材全流程 Agent，省掉的是哪一段</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.05.22</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">Runway Agent 一键出广告，Luma Agents 说能跑通电商素材全流程，两家的演示我都看了。对着我之前做的 Smart Photo 看：运营一次出四张挑一张，大部分商品有视频，是设计同事剪的；最费人力的是前面的商品图清洗，当时有三五个人在做。演示里商品图都是现成的，而真正拦住我们的是价格。</p>
+<div class="prose">
+<p>这周两家视频公司都发了 Agent。Runway Agent 一句话生成一条完整的广告，Luma Agents 说能从情绪板做到成片，还专门演示了电商素材的全流程。</p>
+<p>我没有拿商品去跑，两家的演示和说明都看了。对着 Smart Photo 的流程，一段一段比。</p>
+<h2>那边的流程</h2>
+<p>Smart Photo 的流程大致是四段：准备商品图，生成场景图，运营筛图，出文案和视频。</p>
+<p>筛图是一次出四张，运营挑一张。视频是设计同事在剪。这两段都要人，但都不是最费人的。</p>
+<p>最费人力的是第一段，准备商品图。商品图进来要清洗，去水印、统一尺寸、清背景。这一段做不好，后面生成出来的都是废图。Smart Photo 最早那一年，可用率从三成做到七成多，有一部分功夫就花在这一段上。</p>
+<h2>清洗这一段，三五个人</h2>
+<p>准备商品图最费的，是清洗。当时做这一段的，有三五个人。</p>
+<p>清洗听起来简单，去水印、统一尺寸、清背景，每一步都说得清楚。难在量和例外：每天进来的商品图很多，每一张的问题都不太一样。有的水印压在商品上，有的背景和商品颜色接近，有的尺寸差得太多，一裁就不完整了。</p>
+<p>这些例外，靠规则处理不完，最后都要人一张张看。这一段之所以要三五个人，多半就是因为这些例外。</p>
+<p>而这一段，恰恰是生成效果的起点。清洗做得不干净，后面换再好的场景、再好的模型，出来的图也用不了。</p>
+<h2>全流程 Agent 接的是哪一段</h2>
+<p>全流程 Agent 演示的，主要是后面几段：给它素材和要求，它自己配场景，剪节奏，加字幕，出几个版本。这些在那边，对应的是运营筛图和设计同事剪视频，确实都能省。</p>
+<p>它们没碰的是第一段。演示里的商品图都是现成的、干净的、拍好的。全流程 Agent 默认这一段已经解决了。</p>
+<p>所以全流程这个词，对不同的人指的不是同一段。对已经有好素材的品牌，它接的是从素材到成片，确实是全流程。对我们这种上新快、商品图要自己准备的跨境卖家，它接的是后一半，而我们最费人的恰恰在前一半。</p>
+<h2>视频大部分有，是剪出来的</h2>
+<p>视频这块，那时候大部分商品都有。</p>
+<p>这些视频是设计同事剪的。拿商品素材，配节奏，加字幕，一条条出。量一大，这就是设计同事手上很重的一块活。视频做得出来，不等于做得轻松。</p>
+<p>全流程 Agent 在这里最能帮上忙。演示里从素材到成片那一段，就是设计同事每天在做的事。如果它能接住，省下的是设计的时间，设计可以回去做更需要人判断的东西。</p>
+<p>所以看演示的时候，我对后半段其实是心动的。心动归心动，算完账又冷静下来。</p>
+<h2>真正拦住的是价格</h2>
+<p>不过看完演示，让我觉得最不适用的，其实不是这一点，是价格。</p>
+<p>这类工具是按生成量计费的。一条广告、一段视频，单看价格不贵。放到那边的量上就不一样了。Smart Photo 每月出几万张图，如果商品页上的视频也按这个量去做，按条计费加起来是一笔很大的钱。</p>
+<p>这和当初 Smart Photo 选自建是同一笔账。外部工具的成本是线性的，用多少花多少；自建前期投入大，量上来以后越用越划算。电商素材的特点就是量大、单条价值低，按条计费的工具，天然不太适合。</p>
+<h2>先接哪一段</h2>
+<p>如果真要接，我会先接视频，不接清洗。</p>
+<p>视频是全流程 Agent 最擅长的那一段，素材现成，要求也清楚，设计同事可以在旁边看着结果调。清洗不在它的演示里，交给它，等于让它做一件它没准备做的事。</p>
+<p>先接最擅长的，再看价格和效果，比一上来就接全流程稳妥。清洗那一段，如果哪天真有工具能接，大概不会叫全流程 Agent，而是一个专门做预处理的东西。</p>
+<h2>能接，但不是现在</h2>
+<p>这不是说它们没用。后一半做得不算差，大部分商品都有视频，只是这些视频是设计同事一条条剪出来的，花的是设计的时间。如果有一天价格降到按那样的量也划得来，把这部分交给一个成熟的 Agent，比一直占着设计划算。</p>
+<p>但在那之前，前一半没人替，后一半又太贵。全流程 Agent 对我们来说，暂时还是一个演示。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/what-ecommerce-asset-agents-actually-skip" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

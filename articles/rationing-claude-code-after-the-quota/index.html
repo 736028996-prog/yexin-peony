@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>Claude Code 改成月度额度以后，我开始算着用 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>Claude Code 改成月度额度以后，我开始算着用</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.07.20</span><span>个人随想</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">Claude 付费计划 5 月中公布改成月度编程额度，6 月中开始按月领，我这样用了一个多月。改制前我偶尔碰到上限；改制后一天的会话从十几个降到五六个，同时跑的还是三四个。额度到月底见底，就换 Codex 顶一周左右。变化最大的，是把写作和代码风格写进了 CLAUDE.md。</p>
+<div class="prose">
+<p>5 月 12 日，Claude Code 先加了 Agent View，可以把多个任务并排管；5 月 14 日，Claude 付费计划公布了月度编程额度的调整，6 月 15 日起按月领编程额度。我从那天开始按月度额度用，到现在一个多月。</p>
+<p>我天天用 Claude Code，用得最多的是给自己写小工具。以前是想到就开，改一个字也开，让它跑一遍看看也开。额度制以后，开之前得先想一下。</p>
+<h2>改制之前，偶尔碰到过上限</h2>
+<p>改制之前，我偶尔会碰到用量上限。碰到了，等一阵就好，不太影响节奏。</p>
+<p>所以额度这件事，不是突然冒出来的。只是以前的限制是一阵一阵的，碰到了停一会儿；现在是一个月一个总数，用掉了就是用掉了。前一种让人等，后一种让人算。</p>
+<p>等，是被动的，等完接着用，用法不用变。算，是主动的，每开一个会话，都在花一个月里的一份。</p>
+<h2>会话从十几个变成五六个</h2>
+<p>最直接的变化是会话少了。以前一天开十几个，现在五六个。</p>
+<p>少掉的那些，回头看大多是不必要的。一行的修改，自己改更快，还不用等。问题问到一半发现自己没想清楚，关掉重开。一个任务做到一半，换个思路再开一个。这些以前不心疼，现在每一个都在花额度。</p>
+<p>小工具的活，尤其容易这样。需求在脑子里，边做边想，想到一点开一个会话，做着做着又改主意。以前这么做没成本，现在得先把要什么想清楚。</p>
+<h2>同时跑的没少</h2>
+<p>有意思的是，同时跑的任务没有少，还是三四个。</p>
+<p>会话少了，并行没少，看起来矛盾，其实是用法变了。以前的十几个会话是一个接一个开的，很多只是试探，开了很快就关。现在的五六个，每个都是想清楚了才开，开了就让它跑得长一点。所以同一时间挂着的，还是三四个。</p>
+<p>Agent View 在这里帮上了忙。三四个任务并排放着，哪个在等我确认，哪个跑完了，一眼能看到，不用在几个窗口之间来回切。</p>
+<h2>规则写进了 CLAUDE.md</h2>
+<p>变化最大的一件事，是我把规则写进了 CLAUDE.md。</p>
+<p>以前每开一个会话，开头都要交代一遍，交代得最多的是风格：代码按什么习惯写，文字要写成什么样。说一遍就要花掉一轮来回，而且每次说得不完全一样，它做出来的东西也就不完全一样。</p>
+<p>额度制以后，这一轮来回开始让人心疼。于是把这些写成一份 CLAUDE.md 放在项目里，它每次开会话自己去读。</p>
+<p>写得最多的，还是写作和代码风格。这类要求有个特点：单拿出一条都不复杂，但每一次都要，少说一次就会走样。正适合写下来。</p>
+<p>写下来以后，会话开头的交代省了，做出来的东西也更一致了。会话能从五六个里挤出三四个并行，这份文件是前提之一。</p>
+<h2>月底换 Codex，顶一周左右</h2>
+<p>算着用，还是会有不够的时候。第一个额度月快到头时，额度见底了，我就换 Codex 顶上，顶了一周左右。</p>
+<p>一周不算短，等于一个月的额度，我大概用三个星期。</p>
+<p>对我手上这些小工具来说，两个都能做。所以额度用完不是停工，是换一个工具接着干。</p>
+<p>规则写成文件，在这里又帮了一次。风格要求已经写下来了，换到 Codex，照着给它就行，不用凭记忆重新说一遍。</p>
+<p>这件事让我意识到一个以前没想过的问题：我的工作流里，编码工具其实已经是可以替换的了。以前只用一个，是习惯，不是非它不可。能替换的前提，是那些要求不在我脑子里，而在文件里。</p>
+<h2>换过去的那一周</h2>
+<p>换到 Codex 的那一周，活没停，但做法会跟着变一点。</p>
+<p>两个工具各有各的习惯，同一件事，给的说法、做出来的样子，总有些差别。这时候规则文件的用处更明显：差别落在它们各自的发挥上，不落在我要的风格上。</p>
+<p>一个月里三个星期用这个、一个星期用那个，时间长了，两边各自适合什么活，大概会慢慢看出来。这是额度逼出来的比较，以前只用一个，没机会比。</p>
+<h2>心疼一下，用法反而对了</h2>
+<p>额度让我心疼了一下。心疼的结果是：不必要的会话少了，想清楚再开，规则写下来，额度见底有备用。</p>
+<p>这几件事，本来就是用这类工具该有的方式。以前不这么做也能用，是因为不用算。现在要算了，反而把该做的事做了。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/rationing-claude-code-after-the-quota" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

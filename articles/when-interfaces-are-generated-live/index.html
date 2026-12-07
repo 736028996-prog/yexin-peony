@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>界面能被实时生成以后，原型里最不能交出去的是异常情况 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>界面能被实时生成以后，原型里最不能交出去的是异常情况</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.09.07</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">Runway 发了 Solaris，能实时生成操作系统级的交互界面，我看了演示视频，离实际能用有多远说不好。现在我出页面初稿，已经是用 Claude 直接生成。Smart Photo 里我印象最深的异常，是出来的图都不能用，最后是引导去换模板或换图。界面能被生成以后，原型里我最不能交出去的，是异常情况怎么处理。</p>
+<div class="prose">
+<p>9 月 1 日 Runway 发了 Solaris，说是第一个界面世界模型，能实时生成操作系统级的交互界面。演示视频我看了：你在用的时候，界面在被生成。</p>
+<h2>我出页面初稿，已经是让 AI 生成</h2>
+<p>其实在我自己的工作里，页面已经在被生成了。</p>
+<p>现在出一个页面的初稿，我让 AI 直接生成，一般用 Claude：说清楚这个页面要做什么，有哪些信息，主要操作是什么，它出一版能点的页面，我在上面改。以前这一步是画原型，现在是改生成出来的页面。用 Claude 生成页面，最省事的是正常流程那一段，说清楚要什么，页面基本就出来了；花时间的，是我在生成出来的页面上，一个个补异常状态。</p>
+<p>所以 Solaris 让我意外的，不是界面能被生成，是它能实时生成：不是先生成一版再用，而是用的时候在生成。</p>
+<h2>收参数那次，原型改了很多版</h2>
+<p>回想 Smart Photo 收参数那次，原型改了很多版。</p>
+<p>一开始参数全露着，后来收进后台，只留场景和风格。中间来来回回，有的版本收得太多，有的收得太少。每一版都要画，要评审，要找运营看。</p>
+<p>那些版本里，花力气的不只是页面长什么样，还有每一种情况下页面该怎么反应。</p>
+<h2>离能用有多远，说不好</h2>
+<p>看完 Solaris 的演示，要说它离实际能用有多远，我说不好。</p>
+<p>演示里的界面很流畅，生成得很快，看起来已经能用了。可演示走的都是顺的路。它离能用多远，要看它在不顺的路上怎么表现，而这正是演示里看不到的部分。</p>
+<p>我说不好，不是客气，是真没有依据。这也不是在唱衰它，只是一个做过内部工具的人的习惯：先问出错的时候怎么办。</p>
+<h2>最不能交出去的，是异常情况</h2>
+<p>所以如果界面能被实时生成，原型里我最不能交出去的，是异常情况怎么处理。</p>
+<p>正常流程，生成得出来。上传一张图，选一个场景，点生成，出结果，这条路很好生成，演示里走的也几乎都是这条路。</p>
+<p>异常情况不一样。图片格式不对怎么办，生成失败怎么提示，排队太久要不要让人先去做别的，出来的几张都不能用，下一步引导去哪。每一种都是一个判断，而且和业务、和用户的习惯绑在一起。生成模型不知道我们的运营在失败以后最想看到什么。</p>
+<p>Smart Photo 那很多版原型里，有不少改动就是在改这些。</p>
+<h2>印象最深的异常：出来的图都不能用</h2>
+<p>Smart Photo 的界面里，我印象最深的一个异常，是出来的图都不能用。</p>
+<p>不是报错，不是失败，生成成功了，几张图都出来了，可一张都不能用。商品变了形，或者场景完全不对。</p>
+<p>这种情况最难设计。系统觉得自己做完了，用户却什么都没拿到。页面上如果只有一个重新生成的按钮，用户会一直点，一直失望。</p>
+<p>我们最后的处理，是引导用户去换模板或者换图。出来的都不能用，多半不是运气不好，是这张图和这个模板合不来。与其让人一遍遍重试，不如告诉用户换一个起点。</p>
+<p>这个引导看起来很小，只是一句话和两个按钮。但它背后，是我们对哪些图和哪些模板合不来的理解，攒了很久。</p>
+<h2>这个异常，生成模型不知道怎么处理</h2>
+<p>出来的图都不能用，这个异常为什么不能交给生成？</p>
+<p>因为判断图能不能用的，不是系统，是运营。系统只知道任务成功了；运营看了一眼，知道这批不行。界面要在这个时刻给出引导，就得先知道运营心里那个不行是什么意思，再知道不行的时候，换什么最可能行。</p>
+<p>这两层知识，都在我们做 Smart Photo 的过程里，不在任何一个通用的界面模型里。它能生成一个出错提示，生成不出去换模板或者换图这个判断。界面可以被生成，经验不行。</p>
+<h2>原型会变成什么</h2>
+<p>所以界面被生成以后，我觉得产品经理的原型会变成一份清单：正常的路交给生成，异常的每一种情况怎么处理，写清楚。清单里第一条，大概就是出来的都不能用的时候，页面告诉用户什么、引导去哪。</p>
+<p>长什么样可以交出去。出了问题以后怎么办，还是我们的，至少现在是。这一点，演示里看不出来，做过的人才知道。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/when-interfaces-are-generated-live" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

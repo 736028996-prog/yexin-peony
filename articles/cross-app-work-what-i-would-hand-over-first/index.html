@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>跨应用自主工作，我第一个想交出去的是每周那份报表 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>跨应用自主工作，我第一个想交出去的是每周那份报表</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.07.17</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">OpenAI 发了 ChatGPT Work，能跨应用自主工作，我们公司是能用的。每周一次的报表，从后台导出，进 Excel 整理，再发到飞书，没有判断，我想第一个交出去，可到现在还没真交。最不敢交出去的是数据汇报：汇报给领导，领导问得最多的是下一步怎么做。</p>
+<div class="prose">
+<p>7 月 10 日 OpenAI 发了 ChatGPT Work，说能跨应用自主工作，不只是在一个软件里，而是在几个软件之间来回。这周又暂时取消了 Plus、Business 和 Pro 计划的五小时使用限制，Codex 的周活过了七百万。</p>
+<p>这类工具，我们公司是能用的。所以这次不只是看新闻，是真的可以想一想：先交出去哪件事。</p>
+<h2>第一个交出去的，是每周的报表</h2>
+<p>想来想去，第一个交出去的，是每周那份报表。</p>
+<p>每周一次：从后台导出数据，放进 Excel 整理成运营要的格式，再发到飞书群里。三个软件，每周都是同样的几步，没有判断。</p>
+<p>这条链交出去，我不会心疼，出错了也看得出来。数字不对，格式不对，群里马上会有人说。</p>
+<h2>一次花多久，我说不清</h2>
+<p>这份报表每周整理一次要多久，我其实说不清。</p>
+<p>说不清，是因为它从来不是一整块时间。导出一下，放着；有空了整理一下，又被打断；想起来了，发到群里。它散在一周里，每次几分钟，加起来多少，没算过。我也没打算为了交出去，先去算清楚它花了多少，算清楚本身，又是一件要花工夫的事。</p>
+<p>这种散着的活，最容易被低估。它不占一整块时间，所以不觉得累；可它占着一个念头，一周里总有一件事记着没做完。</p>
+<p>交出去省下的，也许不是多少分钟，是那个念头。</p>
+<h2>为什么是它</h2>
+<p>选它，不是因为它最花时间，是因为它最合适。</p>
+<p>跨应用自主工作，听起来难在几个软件之间来回。其实对我来说，来回不难，难的是来回的时候每一步要不要判断。</p>
+<p>报表这条链，每一步都不用判断。导出哪个表是固定的，整理成什么格式是固定的，发到哪个群也是固定的。它是一条纯粹的动作链，正好是这类工具最该做的事。</p>
+<h2>最不敢交出去的，是数据汇报</h2>
+<p>最不敢交出去的，是数据汇报。</p>
+<p>看起来它和报表很像：都是数据，都跨软件，都要整理。可汇报不一样。汇报是把数据讲给人听，讲的时候要解释：这周为什么涨了，那个数为什么和上周对不上，这个异常要不要管。</p>
+<p>解释需要知道数据背后发生了什么：哪个活动上线了，哪个平台改了规则，哪个品类在清库存。这些不在数据里，在人脑子里。交出去，它能把数字排整齐，讲不出为什么。</p>
+<p>而汇报的时候，领导问得最多的，还不是为什么，是下一步怎么做。数字是背景，判断才是内容。</p>
+<h2>领导问的，是下一步</h2>
+<p>数据汇报是汇报给领导的。领导问得最多的，是下一步怎么做。</p>
+<p>这个问题，比为什么还难交出去。为什么，至少可以从数据里找线索；下一步怎么做，数据里没有，是要人拿主意的。拿主意的人得清楚手上有多少资源、哪件事更急、哪个判断出了错要谁来担。</p>
+<p>AI 可以把数据排整齐，甚至可以列出几种可能的下一步。可在领导面前说出下一步怎么做的，得是我。说出来，就意味着要为它负责。这件事交不出去，不是因为 AI 想得不够好，是因为它担不了。</p>
+<p>我能交出去的，是做汇报之前的准备：把数据理一遍，把异常标出来，把可能的原因列几个。这部分交给它，我在想下一步的时候，手上的材料会更齐。</p>
+<h2>还没真交出去</h2>
+<p>说是第一个交出去，到现在还没真交。</p>
+<p>公司能用 ChatGPT Work，报表这条链也想好了，可一直没动手。没动手的原因，我自己想了一下，大概是它每周也就那几分钟，交出去要先把导出、整理、发群这几步交代清楚，交代一次的工夫，看起来比自己做一次还多。</p>
+<p>这大概是很多小活的共同处境：值得交出去，但交出去的门槛，比每次自己做还高一点。于是一直放着。</p>
+<p>公司能用，这件事本身已经比很多人幸运。很多公司里，这类工具连门都进不来。门开着没进去，原因就只在我自己身上了。</p>
+<h2>标准是有没有判断</h2>
+<p>所以跨应用自主工作对我来说，标准不是跨了几个应用，是那条链上有没有判断。没有判断的，越长越该交；有判断的，再短也留着。</p>
+<p>报表先交。它做稳了，我再考虑下一件。等哪天领导问下一步，我能说出 AI 帮我想到了什么、我为什么没选它，汇报里才算有了 AI 的位置。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/cross-app-work-what-i-would-hand-over-first" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

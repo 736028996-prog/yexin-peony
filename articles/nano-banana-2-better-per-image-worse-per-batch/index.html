@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>Nano Banana 2 单张比我们好，一组就不行 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>Nano Banana 2 单张比我们好，一组就不行</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.06.04</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">Nano Banana Pro 和 2 于 5 月 28 日在 Google Cloud 上正式可用。我拿五个左右 3C 商品，让它和我们的 SD 1.5 加 LoRA 各出一轮，设计同事盲审。单看一张，它的光影明显更好；一组放在一起，纹理和图案对不上。要不要接的讨论是我发起的，大家最在意的却是成本。</p>
+<div class="prose">
+<p>5 月 28 日，Nano Banana Pro 和 Nano Banana 2 在 Google Cloud 上正式可用。这不是两款模型第一次发布：Pro 是 2025 年 11 月 20 日发布的，2 是 2026 年 2 月 26 日发布的。看到这次开放的消息，我想起自己拿它和 Smart Photo 做的那轮比较。</p>
+<h2>怎么比的</h2>
+<p>拿的是 3C 商品，五个左右，让它和我们的 SD 1.5 加品类 LoRA 各出一轮。每个商品出四五张，这是商品页上一组图的数量：主图，加几张不同角度和场景的。</p>
+<p>看图的是设计同事，盲审。两边的图混在一起，不告诉哪张是谁出的，按 Smart Photo 一直用的标准来判：单张能不能直接上架。另外我自己再加一层，一组看，放在同一个商品页上合不合适。</p>
+<p>盲审是 Smart Photo 做可用率时就定下的办法。人一旦知道哪张是新模型出的，眼睛就会不自觉地偏，要么偏向新的，要么偏向熟的。</p>
+<h2>单张，它的光影更好</h2>
+<p>单张看，它好，而且好得很明显，主要在光影。</p>
+<p>光打在外壳上的过渡是自然的，高光的位置和场景里的光源对得上，阴影的软硬也对。盲审挑出来的好图里，它的占了多数。</p>
+<p>我们自己那套跑了两年多，可用率八成左右，但单张的上限比它低。我们的图是能用，它的图是像拍出来的。这一点我认。</p>
+<p>我们的基座是 SD 1.5，三年多前的模型，光影一直不是它的强项。我们靠模板把场景收在一个范围里，让光别出大错，而不是让光出彩。</p>
+<h2>一组，纹理和图案对不上</h2>
+<p>一组看，它就不行了。</p>
+<p>同一个商品出四五张，放在一起，商品表面的纹理和图案对不上。有的细一点，有的粗一点；有图案的地方，位置和形状每张略有不同。单看每张都没问题，排在一个商品页上，往下一滑就能看出来：这几张好像不是同一件东西。</p>
+<p>一开始我以为是提示词没写好，试了几种写法，把商品描述写得更细，好一点，还是对不上。后来想明白了：它是通用模型，每次生成都在重新理解这件商品。我们的 LoRA 是拿几百张真实商品图训出来的，它认识这类东西，出几张都是同一件。</p>
+<h2>一组对不上，为什么是大问题</h2>
+<p>单看这件事，好像只是几张图有点细微差别。放到商品页上，它是一个大问题。</p>
+<p>商品页上的几张图，是在一起回答同一个问题：这件东西到底长什么样。主图给个整体，其他几张给角度、给细节、给使用场景。买家往下翻，是在一张张确认。如果几张图里商品表面的纹理和图案不一样，买家确认到的，是一件说不清楚的东西。</p>
+<p>说不清楚的后果，轻的是犹豫不买，重的是买了收到货发现和某一张不一样，退回来。对跨境卖家来说，退货的成本比一张图的成本高得多。</p>
+<h2>两个指标</h2>
+<p>所以单张好，和一组对，在我们这里是两个指标。</p>
+<p>以前只看可用率，是因为一直在和单张的问题斗争。单张能不能用都成问题的时候，没人顾得上一组。现在单张有人做得比我们好了，一组对不对，反而成了我们的长处。</p>
+<p>这个长处能保多久，我不知道。通用模型哪天加上多图参考、锁住商品的能力，也许就追上了。</p>
+<h2>讨论是我发起的，大家最在意成本</h2>
+<p>比完以后，我在内部发起了一次讨论：要不要把它接进来。</p>
+<p>我原本想讨论的是效果。单张好、一组不齐，能不能分开用：主图用它，一组图用我们自己的。可讨论下来，大家最在意的是成本。</p>
+<p>这一点我一开始没往那边想，后来想想是对的。Smart Photo 选自建，一个很重要的理由就是成本：用自己的服务器，量上来以后越用越便宜，每月几万张图，单张算下来很低。外部模型是按次付费的，单张看不贵，放到我们的量上，就是一笔持续的、跟着用量往上涨的支出。</p>
+<p>效果好一截，值不值这笔钱，要看好在哪。它好在单张的光影，而商品页上真正决定能不能上架的，是一组图是不是同一件商品。为了单张的光影，付一笔按量涨的钱，这笔账在讨论里没算过来。</p>
+<h2>先放在参考那一栏</h2>
+<p>讨论到现在没有结论。它先放在参考那一栏：做单张海报、做活动主视觉这类只要一张图的时候，可以试；商品页那一组，还是我们自己的。</p>
+<p>外部模型每隔几个月就更新一次，这种比较以后大概会成为常事。这一次我是先比效果、再谈成本，结果效果比完了，讨论却卡在成本上。下一次再比，我会一开始就把成本放进那张表里，和盲审结果放在一起看。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/nano-banana-2-better-per-image-worse-per-batch" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>它记住了我的偏好，也记错过一次 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>它记住了我的偏好，也记错过一次</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.06.20</span><span>个人随想</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">ChatGPT 6 月初上了新的记忆系统 Dreaming。我主要拿它写工作文档，它记住了我要先给结论。有一次给领导写说明，让它正式一点，之后连着几次输出都端着，我一开始没多想，后来才发现它把一次的要求记成了长期偏好。我重新说了一遍，也去设置里看了，没改。</p>
+<div class="prose">
+<p>ChatGPT 6 月初上了新的记忆系统，叫 Dreaming，说是能更好地记住用户偏好。以前它也有记忆，更像一张便签，记几条事实。这次的说法是，它会消化对话，形成对你的理解。</p>
+<p>用了两周。</p>
+<h2>我主要拿它写工作文档</h2>
+<p>我平时用 ChatGPT，最多的是写工作文档：需求说明，评审意见，周报，给领导的汇报。</p>
+<p>这类东西有一个共同点：格式不复杂，但要合对方的习惯。一份给研发的说明，和一份给领导的汇报，同一件事，写法完全不同。以前每次开口，都要先交代一遍：写给谁，要多长，先说什么。</p>
+<p>记忆这个功能，对我来说，最有用的就是少交代这一遍。</p>
+<h2>它记住了先给结论</h2>
+<p>它记住了一件我在意的事：先给结论，再说理由。</p>
+<p>这是我工作里的习惯。写评审意见、回复同事、做汇报，先说判断，再说为什么。对方想看细节可以往下看，不想看的，看第一句就够了。ChatGPT 以前回答问题喜欢先铺背景，铺完几段才到结论，我跟它说过好几次。</p>
+<p>现在不用再说了。开一个新对话，第一句就是结论。省下的不是时间，是每次开口前那点得先交代规矩的烦。</p>
+<h2>记错的那一次</h2>
+<p>也记错过一次。</p>
+<p>有一回我要写一段说明给领导，让它写得正式一点。那是一次性的要求，因为是给领导看的，场合需要。</p>
+<p>之后连着几次，输出都不对劲。让它帮忙改一条普通的工作消息，出来的东西端着；让它整理一份给研发的说明，用词也很正式，像在打报告。</p>
+<p>一开始我没多想。输出的风格偶尔飘一下，是常有的事，我以为是那几个问题本身的原因，改一改就用了。连着几次都这样，才反应过来：它把那一次的正式，当成了我长期的偏好。</p>
+<h2>重新说了一遍，也去设置里看了</h2>
+<p>发现以后，我在对话里把偏好重新说了一遍：平时不需要正式，写得像人说话就行，先给结论。</p>
+<p>说完它就恢复了。</p>
+<p>后来我也去设置里看了一眼它记了什么。看了，没改。输出已经恢复正常，我就没再去动它。</p>
+<p>回头想，没改也说明了一件事：我对这份记忆的信任，建立在输出上，而不是建立在那一页设置上。输出对了，我就不太关心它具体记成了什么。这其实有点危险，因为下一次它记错的，未必会这么快在输出上露出来。</p>
+<h2>我希望它记住的，其实是场合</h2>
+<p>回头看这件事，问题不在它记住了我，而在它没记住场合。</p>
+<p>我给领导写东西正式，给研发写东西直接，给运营写东西要把步骤说清楚。这些都是我的习惯，但每一个习惯都带着一个对象。它记住的是一个没有对象的偏好：正式一点。于是这个偏好被带到了所有对象身上。</p>
+<p>如果它能记住的是，写给领导的时候正式一点，这件事就不会发生。可要做到这一点，它得知道每一次对话是写给谁的，而这件事我大部分时候没有说，是默认的。</p>
+<p>我默认的东西，它记不住；我明说的一次，它记成了永远。</p>
+<h2>这次和一直</h2>
+<p>这件事让我想了一会儿。</p>
+<p>人记住别人的偏好，也会犯同样的错，把一次的要求当成习惯。区别是，人会看你的反应，你皱一下眉，对方就调整了。它不会看，它只看你有没有再说一遍。</p>
+<p>我连着几次觉得不对劲，这几次的不对劲，它是不知道的。而我自己一开始也没多想，于是这个错在两边都多待了几轮。</p>
+<p>写工作文档，风格错一点不是大事。可如果它记错的是更重要的东西，比如我在做什么项目、某件事的结论是什么，这几轮的延迟就不是小事了。</p>
+<h2>我修好的是输出</h2>
+<p>重新说一遍，比去设置里找一条、改一条省事，输出也确实恢复了。</p>
+<p>设置里我看过，没改。所以它现在记着的，是那条正式的旧记忆加上我后来说的一遍，还是后来那一遍把旧的盖掉了，我没有深究。平时它听的是后说的那一遍。下一次真遇到给领导写东西的场合，它会怎样，我不知道。</p>
+<p>我修好的是输出，不一定是记忆。</p>
+<h2>从记住到默认，中间该有一道</h2>
+<p>所以记忆好不好，不只看它记住了多少，还看它怎么区分这一次和一直。</p>
+<p>去年做纪要助手，从纪要到日历那一步，我停下来想的也是这个：从记录到动作之间，要不要多一道确认。记忆也一样，从记住到默认之间，也该有一道。比如一次明显带着场合的要求，它可以问一句：以后都这样吗。</p>
+<p>现在这一道在我这边，靠我发现，靠我纠正。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/it-remembered-my-preferences-and-got-one-wrong" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

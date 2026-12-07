@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>托管 Agent 有了记忆，纪要助手最该记住上次的待办 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>托管 Agent 有了记忆，纪要助手最该记住上次的待办</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.04.25</span><span>AI 洞察</span><span>3 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">ChatGPT 上了 Workspace Agents，Claude 的托管 Agent 有了内置记忆。我的纪要助手用在五六个人的项目周会上，用了几个月，每次仍从零开始，最常错的是待办的负责人，一般是被挂的人来问才发现。上次的待办现在靠飞书项目或多维表格来过。如果给它加记忆，我最想让它记住上次的待办有没有关掉。</p>
+<div class="prose">
+<p>这周两家都在做同一件事。ChatGPT 上了 Workspace Agents，Claude 的托管 Agent 加了内置记忆。托管的 Agent，开始能记住上次做过什么。</p>
+<p>我做的纪要助手没有记忆。</p>
+<h2>用在项目周会</h2>
+<p>它主要用在项目周会上。每周一次，五六个人，差不多的议题，接着上周往下聊。纪要助手用了几个月，基本都是在这个会上跑。</p>
+<p>流程是：录音，转文字，提要点，整理待办，要建日程的，确认以后接进飞书日历。一场会一份纪要，做完就完。下一周开会，它不知道上一周说过什么。</p>
+<h2>最常错的，是负责人</h2>
+<p>它整理出来的东西里，最常错的是待办的负责人。</p>
+<p>会上说这件事谁来跟，往往是一句带过，有时是点个头，有时是旁边的人替对方应了一声。录音里听得出来，转成文字就模糊了。它按文字去猜，猜错的时候，一件事就挂到了不相干的人名下。</p>
+<p>在周会上，这个错最麻烦。下周过进度，被挂上名字的人不知道怎么回事，真正在做的人又没被问到。</p>
+<h2>挂错了，是被挂的人来问</h2>
+<p>负责人挂错，一般是怎么发现的？被挂的人来问。</p>
+<p>纪要发出去，有人看到自己名下多了一件事，过来问一句：这个是我的吗？这时候才知道挂错了。</p>
+<p>这个发现方式说明两件事。一是纪要确实有人在看，至少看自己名下的那几条。二是错了以后，纠正的成本落在了被挂错的人身上。他本来没这件事，却要先花时间确认，再来问，再等人改。</p>
+<p>五六个人的会，偶尔错一次，问一句就过去了。人再多一点，被挂错的人可能就不来问了，默认不是自己的，放着，那件事就真没人做了。</p>
+<h2>上次的待办，靠项目管理工具来过</h2>
+<p>每周开会的第一件事，是过上次的待办。这件事现在靠项目管理工具，飞书项目或者多维表格：待办录进去，有负责人，有状态，开会时打开，一条条过。</p>
+<p>纪要助手在这一步是缺席的。它整理出的待办，要人再录进项目管理工具，录的时候顺手把负责人改对。这些待办后来怎么样了，它不知道。</p>
+<h2>用了几个月，它每周都从零开始</h2>
+<p>纪要助手用了几个月，每一周它都从零开始。</p>
+<p>几个月里，周会上的人大体没变，谁负责哪一块，其实已经比较稳定。人记得住：这类事一般是谁跟，那个模块是谁的。它记不住，每一次都要从录音里重新猜。</p>
+<p>负责人挂错，有一部分就是因为这个。会上一句这个你来跟，指的是谁，人靠上下文一听就知道；它没有上下文，只能猜。</p>
+<p>如果它能记住这几个月里谁一直负责什么，猜错的次数大概会少很多。</p>
+<h2>如果给它记忆</h2>
+<p>所以看到托管 Agent 有了记忆，我先想的是：给纪要助手记忆，最该让它记什么。</p>
+<p>最想让它记住的，是上次的待办有没有关掉。下一次开会，它能先把没关的列出来，谁的事拖了一周，一眼就能看到。</p>
+<p>记在哪也要想。待办已经在飞书项目或多维表格里了，它不需要自己再存一份，只要开会前去那里看一眼，哪些关了、哪些没关。与其让它记住，不如让它会查。</p>
+<p>不该记的，我也想过：会上的情绪话，没定的方案，和会议无关的闲聊。尤其是没定的方案，记住了，它可能下一周就当成定了的来写。这正是去年我在从纪要到日历那一步停下来的原因。</p>
+<h2>五六个人的周会，要的是什么</h2>
+<p>五六个人的周会，大体是这几件事：过上周的待办，说这周的进展，定下周要做的。里面最机械、也最容易拖的，是过待办。</p>
+<p>一条条问，做完了吗，没做完卡在哪。问的人有点像在催，被问的人也不太舒服。</p>
+<p>如果纪要助手能把这一段先准备好，没关的待办列出来，开会的时候直接看列表，这一段会快很多，也少一点当面催人的尴尬。</p>
+<p>这一段交给它，我不担心它催得太狠，只担心它列出来的准不准。列错一条，就又回到被挂的人来问的那一步，而且这次问的人会更多。</p>
+<h2>先记准，再记多</h2>
+<p>列完发现，该记的都是事实，谁在做什么、做完没有；不该记的，都是判断和情绪。</p>
+<p>记忆对纪要助手来说，价值不在记得多，在记得准。连负责人都还会挂错的时候，先把这件事做准，比让它记住更多东西重要。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/what-a-managed-agent-should-remember" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

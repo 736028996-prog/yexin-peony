@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>改完就上线，审核挪到了后面 — 叶馨</title>
+<style>
+  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
+  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
+  .intro-link:hover{opacity:1}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
+  main{flex:1;width:min(760px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(40px,7vw,76px) 0 clamp(56px,8vw,96px)}
+  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;margin:0 0 10px;line-height:1.3}
+  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(28px,5vw,44px)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .topics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 clamp(34px,6vw,52px)}
+  .topics a{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fbfaf7}
+  .topics a:hover{background:#efece4}
+  .topics a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .list{display:flex;flex-direction:column;gap:0}
+  .item{padding:26px 0;border-top:1px solid var(--line)}
+  .item:hover h2 a{opacity:.72}
+  .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager a{color:var(--ink);opacity:.8}
+  .pager a:hover{opacity:1}
+  .pager .off{opacity:.3}
+  footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
+
+  .prose{font-size:16px;line-height:1.95;color:#3f3b35}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.5;letter-spacing:.03em;margin:52px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .prose h3{font-weight:600;font-size:17px;letter-spacing:.02em;margin:34px 0 12px}
+  .prose ul,.prose ol{margin:0 0 20px;padding-left:1.35em}
+  .prose li{margin:6px 0}
+  .prose blockquote{margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--line);color:#5e5a52}
+  .prose figure{margin:30px 0}
+  .prose img{max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto}
+  .prose figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.04em}
+  .prose table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14px}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .prose th{background:#efece4;font-weight:600}
+  .prose a{text-decoration:underline;text-underline-offset:3px;border:0}
+  .prose strong{font-weight:600}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
+  .origin{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .origin a{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="intro-link" href="../../">← 返回开场</a>
+  <nav aria-label="网站导航">
+      <a href="../../home/">首页</a>
+      <a href="../../projects/">项目</a>
+      <a href="../../articles/" aria-current="page">文章</a>
+      <a href="../../about/">关于我</a>
+  </nav>
+</header>
+<main>
+<a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<h1>改完就上线，审核挪到了后面</h1>
+<p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2021.11.14</span><span>个人随想</span><span>4 分钟</span></p>
+<p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">商家后台开放自助维护的时候，十来家商家在用。一次修改从提交到用户看到，从一两天变成即时，内部没人反对。审核改成首次审核加抽检，抽检没有固定规则，由专门审核的人来做。抓到过价格填错，也抓到过条件写得让人误解。</p>
+<div class="prose">
+<p>做贪杯熊的商家后台，最近一直在想审核。维护入口给商家了，酒单、套餐、门店资料都能自己改，改完要不要等我们看过？</p>
+<p>每次都等，就绕回去了。以前找运营代录，现在自己填，最后还是卡在同一个地方。直接生效我又不放心，信息是放在我们平台上给用户看的。</p>
+<p>开放自助维护的时候，在用的商家有十来家。我们最后用的是首次审核、后续抽检。新入驻先确认基础资料，之后的日常修改不再排队等人。一次修改从提交到用户看到，从原来的一两天变成即时。代价是先更新再检查，有问题可能已经被用户看见了。这是选这个方式时得接受的，不能装作没有。</p>
+<h2>十来家商家</h2>
+<p>十来家，是一个很适合试新规则的数。少到每一家的情况，我们大概都有数；多到又不能每一次修改都让人盯着看。十来家里，每一家后面，都是一个真实在营业的店。</p>
+<p>如果只有两三家，每次修改都审一遍也忙得过来；如果是几百家，首次审核加抽检，抽检的比例和规则就得认真定。十来家夹在中间，正好可以先把这套安排跑起来，看看哪里不顺。</p>
+<h2>修改变成即时以后</h2>
+<p>一次修改从一两天变成即时，对商家来说，变化最大的可能不是快，是敢改了。</p>
+<p>等一两天的时候，商家很可能会攒着改，攒到几处一起提。攒着改，每次改的东西多，出错的机会也多，改完要核对的也多。</p>
+<p>即时生效以后，商家可以想到就改，一次改一处。改得多了，每一次都小，出了问题也好找。从这个角度看，先上线不只是换了一个审核顺序，也改变了商家改资料的方式。</p>
+<h2>旧信息也在被人看</h2>
+<p>做审核很容易想，多看一遍总归稳一点。新资料没确认清楚就先不展示，听起来没错，我以前也这么想。可等着审核的时候，旧资料并没有消失。</p>
+<p>假设酒单价格改了，商家已经提交，平台还挂着原来的。我们知道它在等处理，准备去店里的用户不知道。他看着这个价格安排消费，新信息被拦住了，旧信息还在影响人。这是我不想每次修改都重审的原因。不能只算放出去可能出什么问题，不算一直没更新会怎样。商家还愿不愿意继续维护，也跟这个有关。改一项不复杂的东西总要等，做久了难免嫌麻烦。</p>
+<p>当然也不能因此觉得让商家自己负责就行。他传的东西展示在贪杯熊里，用户遇到问题，不会先替我们分清是谁填错的。</p>
+<h2>内部没有反对意见</h2>
+<p>改成先上线、后抽检，内部没有人反对。</p>
+<p>先上线，意味着有问题的资料可能先被用户看到，按理说总会有人担心。可大家都见过每次修改都要等一两天的样子，商家嫌慢，对接的同事也难做。</p>
+<p>没人反对，不等于这个安排没有风险，只是大家都觉得，这个风险比一直让人等更值得承担。</p>
+<p>也正因为没人反对，我更得自己把风险想清楚。没有人唱反调的时候，最容易漏掉的，就是反方会提的那几个问题。没人反对的安排，更要自己给它找几个反对的理由。</p>
+<h2>先上线，出错的资料谁先看到</h2>
+<p>先上线、后抽检，意味着有问题的资料，可能先被用户看到。</p>
+<p>这件事要说清楚，不能含糊。用户看到一个填错的价格，按这个价格去店里，发现不对，损失的是用户的一次信任，也是商家的一次口碑。平台夹在中间，两边都不好交代。</p>
+<p>我想做的，是把这个窗口尽量缩短：抽检尽量靠近修改的时间，价格和套餐条件这类容易出事的地方，优先看。窗口缩不到零，但可以缩得很短。</p>
+<p>这也是我觉得抽检比每次审核更难做的地方。每次审核，规则简单，全看就行；抽检要决定看什么、什么时候看，每一个决定都在分配风险。</p>
+<h2>抽检抓到了什么</h2>
+<p>抽检现在没有固定规则，由专门审核的人来做。抓到过的，多是价格或套餐内容填错，还有套餐有效期、使用条件写得让人误解。前一种是填错，后一种更麻烦，每一项单看都对，合起来读会让人会错意。</p>
+<p>抽检由专门审核的人来做。专门的人看得细，知道平台上什么样的资料容易出问题，这是顺手看一眼比不了的。可专门的人手也有限，十来家商家的日常修改，不可能一条条都看，抽哪些、多久抽一次，还得定。</p>
+<p>第一次审核过，只说明那批资料看过了。老店之后也可能传错，可能换人维护，或者没理解填写方式。不能因为合作过，就默认之后一直可靠。</p>
+<p>抽检发现问题以后怎么处理，我还想再看。只给商家一个退回状态，他不知道哪里不对，还是得找运营。前面省了录入，后面又多一轮解释，事情未必少了。运营参与没关系，套餐条件怎么说才清楚，有时确实要一起确认。我们想省掉的是反复传资料、等别人录进去，不是让商家从此遇到什么都自己解决。</p>
+<p>同一个问题反复出现，得弄清原因。原因弄清楚了，下一次改的是页面，不是商家。商家没注意到提醒，和页面本来就容易让人误解，要改的地方不一样。不能每次退回去，然后当成对方的问题。</p>
+<p>现在还不能说这套安排就对了。商家更新是不是快了，用户看到的资料有没有跟上，抽检后还要来回几次，都得接着看。只看提交成功，很多麻烦不在那里。提交成功是开始，用户看到对的资料，才算结束。</p>
+<p>十来家商家、专门审核的人、没人反对的决定，这些条件放在一起，先上线、后抽检才能在这里跑起来。换一个条件，比如商家多到几百家，或者没有专门审核的人，这套安排就得重新想。</p>
+<p>我想改掉一个习惯：一拿不准，就先让人等着。等待看起来什么都没决定，其实也选了一种结果，只是以前容易忽略谁在承担它。</p></div>
+<div class="origin"><span>原文：李康 · kangkangpm.com</span><a href="https://www.kangkangpm.com/articles/when-merchants-can-edit-for-themselves" target="_blank" rel="noopener">查看原站 ↗</a></div>
+</main>
+</body>
+</html>

@@ -9,6 +9,15 @@
     ['vscode', 'VS Code', '#cdeee9', '写代码、看差异和调试的编辑器。'],
     ['opencode', 'OpenCode', '#efbdce', '在终端里用不同模型协作写代码。'],
     ['deepseek', 'DeepSeek', '#d4e6ff', '用来拆解复杂问题和检查推理。'],
+    ['openbot', 'OpenBot', '#dce9fc', '管理 AI 助手，分配任务并跟进执行。', 'openbot.png'],
+    ['doubao', '豆包', '#f9dcea', '中文问答、文字改写和快速查资料。'],
+    ['muse', 'Muse', '#eadeff', '拆解任务、推演想法和整理思路。'],
+    ['chatbox', 'Chatbox', '#ffecd2', '在一个聊天客户端里切换不同 AI 模型。', 'chatbox.png'],
+    ['chatgpt', 'ChatGPT', '#d4f0e1', '讨论产品方案、写初稿和梳理问题。'],
+    ['gemini', 'Gemini', '#dce5ff', '结合文本、图片和文件做分析。'],
+    ['notebooklm', 'NotebookLM', '#e5e4f6', '围绕导入的资料提问，并回看引用原文。'],
+    ['cursor', 'Cursor', '#d8ecec', '用代码库上下文快速做原型、改实现。'],
+    ['figma', 'Figma', '#ffe1dc', '画交互原型，和团队协作评审。'],
   ];
   const arena = document.getElementById('toolArena');
   const hint = document.getElementById('toolHint');
@@ -21,7 +30,7 @@
     hint.setAttribute('aria-expanded', 'true');
   }
 
-  const chips = tools.map(([id, name, color], index) => {
+  const chips = tools.map(([id, name, color, , iconFile = `${id}.svg`], index) => {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = index % 3 === 1 ? 'pill alt' : 'pill';
@@ -30,7 +39,7 @@
     const icon = document.createElement('span');
     icon.className = 'pill-icon';
     const image = document.createElement('img');
-    image.src = `/home/tool-icons/${id}.svg`;
+    image.src = `/home/tool-icons/${iconFile}`;
     image.alt = '';
     image.draggable = false;
     icon.append(image);
@@ -112,8 +121,8 @@
       pieces = chips.map((chip, index) => {
         const w = chip.offsetWidth;
         const h = chip.offsetHeight;
-        const x = w / 2 + (width - w) * lanes[index];
-        const y = -h / 2 - 20 - index * 52;
+        const x = w / 2 + (width - w) * lanes[index % lanes.length];
+        const y = -h / 2 - 20 - index * 42;
         const body = Bodies.rectangle(x, y, w, h, {
           chamfer: { radius: h * .46 },
           angle: (index % 3 - 1) * .16,

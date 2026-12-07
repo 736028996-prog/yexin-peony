@@ -131,7 +131,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     if(!preferImages)setMedia('video');else reportAssets();
   });
   el.video.addEventListener('error',()=>{clearTimeout(videoTimeout);videoFailed=true;videoReady=false;setMedia('images');});
-  const film = "";
+  const film = "/assets/bloom-intro.mp4";
   if (film) { el.video.src = film; el.video.load(); }
   else { clearTimeout(videoTimeout); videoFailed = true; reportAssets(); }
   $('modeButton').onclick=()=>{

@@ -87,12 +87,20 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   .lens{inset:0;z-index:49;background:radial-gradient(46% 30% at 28% 14%,rgba(255,255,255,.075),transparent),radial-gradient(120% 95% at 50% 46%,transparent 58%,rgb(0 0 18/.34) 100%),linear-gradient(118deg,rgba(255,255,255,.03),transparent 34%)}
   .grain{inset:0;z-index:50;mix-blend-mode:overlay;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   @media print{.crt{display:none}}
+.track{height:400vh;position:relative}
+  .track .home{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+  .hero-content,.home .bar{transition:opacity .7s,transform .7s,filter .7s}
+  .out .hero-content,.out .home .bar{opacity:0;transform:translateY(-14px);filter:blur(12px);pointer-events:none}
+  .film{transform-origin:50% 55%}
+  .hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:#f7f3e6;opacity:.75;animation:bob 1.8s ease-in-out infinite;transition:opacity .5s}
+  .out .hint{opacity:0}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
 </style>
 </head>
 <body>
-<div class="home">
+<div class="track"><div class="home">
   <img class="film" src="/home/hero-poster.webp" alt="" aria-hidden="true">
-  <video class="film" src="/home/hero-film.mp4" poster="/home/hero-poster.webp" muted autoplay loop playsinline aria-hidden="true" onplaying="this.style.opacity=1"></video>
+  <video class="film" src="/home/hero-film.mp4" poster="/home/hero-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="dim" aria-hidden="true"></div>
   
   <header class="bar">
@@ -114,6 +122,23 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </div>
   </main>
 </div>
+<div class="hint" aria-hidden="true">向下滚动 ↓</div></div></div>
 <div class="crt glass" aria-hidden="true"></div><div class="crt lens" aria-hidden="true"></div><div class="crt grain" aria-hidden="true"></div>
+<script>
+(()=>{const v=document.querySelector('video.film'),track=document.querySelector('.track'),home=track.querySelector('.home'),FPS=24,LAST=120;
+const pts=[[0,0],[.75,29],[1.1,36],[1.75,78],[2.25,120]];
+const curve=x=>{if(x<=0)return 0;if(x>=2.25)return LAST;for(let i=0;i<pts.length-1;i++){const[a,fa]=pts[i],[b,fb]=pts[i+1];if(x<=b){const t=(x-a)/(b-a),e=t*t*(3-2*t);return fa+(fb-fa)*e}}return LAST};
+let story=0,vel=0,target=0,want=0,seeking=false,last=performance.now();
+fetch(v.currentSrc||v.src).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);v.addEventListener('loadeddata',()=>{v.style.opacity=1;seek()},{once:true})}).catch(()=>{});
+const seek=()=>{if(seeking||v.readyState<1)return;const t=(Math.round(want)+.5)/FPS;if(Math.abs(v.currentTime-t)<.02)return;seeking=true;v.currentTime=t};
+v.addEventListener('seeked',()=>{seeking=false;seek()});
+const H=()=>home.clientHeight;
+addEventListener('scroll',()=>{target=Math.min(3,Math.max(0,scrollY/H()));document.body.classList.toggle('out',scrollY/H()>.05)},{passive:true});
+const loop=now=>{let dt=Math.min(.25,(now-last)/1000);last=now;while(dt>0){const h=Math.min(dt,1/240);vel+=(26*(target-story)-10*vel)*h;story+=vel*h;dt-=h}
+story=Math.max(target-.55,Math.min(target+.55,story));want=curve(story);seek();
+const p=Math.min(1,Math.max(0,(story-2.25)/.6)),sc=1+.045*p*p*(3-2*p);v.style.transform=v.previousElementSibling.style.transform=`scale(${sc})`;requestAnimationFrame(loop)};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>

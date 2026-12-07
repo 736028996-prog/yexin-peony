@@ -22,6 +22,7 @@
 @media(prefers-reduced-motion:reduce){.stills img{will-change:auto}}
 .entry-link{display:inline-block;margin-top:17px;padding:9px 19px;border:1px solid var(--line);border-radius:99px;color:var(--ink);font-size:11px;letter-spacing:.12em;text-decoration:none}
 .entry-link:hover{background:#ebe6dc}
+.project-actions{display:flex;align-items:center;gap:12px}.project-actions .entry-link{margin-top:0;white-space:nowrap}
 #cameraButton{padding:3px 0;border-bottom:1px solid var(--line);font-size:10px;color:var(--muted)}
 @media(max-width:850px){.tools,.camera{bottom:139px}}
 </style>
@@ -82,6 +83,16 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   <p id="trackingInfo">21 LANDMARKS · 等待摄像头</p>
 </details>
 <script>
+if (new URLSearchParams(location.search).get('demo') === 'peony-gesture') {
+  const back = document.querySelector('.entry-link');
+  back.href = '/projects/';
+  back.firstChild.textContent = '返回项目 ';
+  const toggle = document.getElementById('debugToggle');
+  const actions = document.createElement('div');
+  actions.className = 'project-actions';
+  toggle.before(actions);
+  actions.append(toggle, back);
+}
 /* 手势模型只下载一次：/hands/ 下约 5.5 MB 组件由 Service Worker 缓存，后续打开直接命中本机缓存。 */
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(() => {});
@@ -218,7 +229,27 @@ if ('serviceWorker' in navigator) {
     ctx.fillStyle='#ac7e7d';for(const v of p){ctx.beginPath();ctx.arc(v.x*640,v.y*480,3,0,Math.PI*2);ctx.fill();}
   }
   const HANDS_BASE='/hands/';
-  const HANDS_TIMEOUT=45000;
+  const HANDS_TIMEOUT=90000;
+  // Match the SIMD probe used by the bundled MediaPipe runtime.
+  const simdProbe = new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,9,1,7,0,65,0,253,15,26,11]);
+  async function compactHandsRuntime() {
+    if (!window.DecompressionStream || !window.WebAssembly) return null;
+    const name = WebAssembly.validate(simdProbe)
+      ? 'hands_solution_simd_wasm_bin.wasm'
+      : 'hands_solution_wasm_bin.wasm';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 55000);
+    try {
+      const response = await fetch(HANDS_BASE + name + '.gz', { signal: controller.signal });
+      if (!response.ok || !response.body) return null;
+      const bytes = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      return { name, url: URL.createObjectURL(new Blob([bytes], { type: 'application/wasm' })) };
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
   function loadHands(){
     if(window.Hands)return Promise.resolve();
     return new Promise((resolve,reject)=>{
@@ -238,17 +269,21 @@ if ('serviceWorker' in navigator) {
   let modelRequest;
   function warmHands(){
     if(!modelRequest){
-      const request=loadHands().then(async()=>{
+      const request=Promise.all([loadHands(),compactHandsRuntime()]).then(async([,runtime])=>{
         const candidate=new window.Hands({
-          locateFile:file=>HANDS_BASE+(file==='hands_solution_packed_assets_loader.js'?'hands_lite_assets_loader.js':file)
+          locateFile:file=>runtime?.name===file
+            ? runtime.url
+            : HANDS_BASE+(file==='hands_solution_packed_assets_loader.js'?'hands_lite_assets_loader.js':file)
         });
         candidate.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.65,minTrackingConfidence:.6});
         try{
           await candidate.initialize();
           return candidate;
         }catch(error){
-          await candidate.close();
+          Promise.resolve(candidate.close()).catch(()=>{});
           throw error;
+        }finally{
+          if(runtime)URL.revokeObjectURL(runtime.url);
         }
       }).catch(error=>{
         if(modelRequest===request)modelRequest=null;
@@ -276,7 +311,7 @@ if ('serviceWorker' in navigator) {
     const showLoading=()=>{
       if(generation!==cameraGeneration)return;
       const elapsed=Math.floor((performance.now()-started)/1000);
-      status('手势模型加载中 · 已 '+elapsed+' 秒（首次打开需下载约 5 MB，之后免下载）');
+      status('正在准备手势识别 · 已等 '+elapsed+' 秒，也可以直接拖动滑块');
     };
     $('trackingInfo').textContent='摄像头已获授权 · 正在加载手势模型';
     showLoading();

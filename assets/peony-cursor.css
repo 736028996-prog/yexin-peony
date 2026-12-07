@@ -1,12 +1,22 @@
-@media (any-pointer: fine) {
-  :root {
-    --peony-cursor: url("/assets/peony-cursor.png?v=transparent") 14 14;
-    cursor: var(--peony-cursor), auto;
+.peony-pointer {
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0 auto auto 0;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+@media (any-pointer: fine) and (forced-colors: none) {
+  html.peony-pointer-active,
+  html.peony-pointer-active body,
+  html.peony-pointer-active body * {
+    cursor: none !important;
   }
-  :is(canvas, .flower, .t-strip, a, button, label, summary, select, [role="button"], input[type="button"], input[type="submit"], input[type="range"]) {
-    cursor: var(--peony-cursor), pointer !important;
-  }
-  body {
-    cursor: var(--peony-cursor), auto !important;
+
+  html.peony-pointer-active .peony-pointer {
+    visibility: visible;
   }
 }

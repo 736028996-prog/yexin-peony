@@ -95,6 +95,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   const clamp = (n,a=0,b=1) => Math.max(a,Math.min(b,n));
   const smoothstep = n => n*n*(3-2*n);
   let target=0, filtered=0, progress=0, lastFrame=0, lastSeen=0;
+  let handIsOpen=false;
   const reduceMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   let autoBloom = !reduceMotionQuery.matches;
   const autoStart = performance.now();
@@ -180,18 +181,27 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     const center={x:(p[0].x+p[5].x+p[9].x+p[13].x+p[17].x)/5,y:(p[0].y+p[5].y+p[9].y+p[13].y+p[17].y)/5};
     const palm=Math.max(1,distance(p[5],p[17]));
     const tips=[4,8,12,16,20],closed=[.65,.7,.7,.65,.6],open=[1.35,1.8,1.95,1.85,1.5];
-    return tips.reduce((sum,tip,i)=>sum+clamp((distance(p[tip],center)/palm-closed[i])/(open[i]-closed[i])),0)/5;
+    const spread=tips.reduce((sum,tip,i)=>sum+clamp((distance(p[tip],center)/palm-closed[i])/(open[i]-closed[i])),0)/5;
+    // Check finger extension as well as spread so an open hand can trigger at an angle.
+    const extended=[5,9,13,17].filter(base=>{
+      const fingerLength=distance(p[base],p[base+1])+distance(p[base+1],p[base+2])+distance(p[base+2],p[base+3]);
+      return fingerLength>0 && distance(p[base],p[base+3])>=fingerLength*.82 &&
+        distance(p[0],p[base+3])>distance(p[0],p[base+1]);
+    }).length;
+    return {spread,extended};
   }
   const connections=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
   function results(result){
     if(inputMode!=='camera')return;
     ctx.clearRect(0,0,640,480);
     const p=result.multiHandLandmarks?.[0];
-    if(!p){target=0;$('trackingInfo').textContent='未检测到手 · 自动收合';return;}
-    const handOpenness=openness(p);
+    if(!p){$('trackingInfo').textContent='未检测到手';return;}
+    const {spread,extended}=openness(p);
     lastSeen=performance.now();
-    target=clamp((handOpenness-.12)/(.85-.12));
-    $('trackingInfo').textContent='21 LANDMARKS · 张开 '+Math.round(handOpenness*100)+'%';
+    if(spread>=.65||extended>=3) handIsOpen=true;
+    else if(spread<=.35&&extended<=1) handIsOpen=false;
+    target=handIsOpen?1:0;
+    $('trackingInfo').textContent=handIsOpen?'已识别张手 · 盛放':'握拳收合 · 张开手掌可盛放';
     if(!$('cameraPanel').open||document.body.classList.contains('debug-off'))return;
     ctx.strokeStyle='rgba(105,90,72,.7)';ctx.lineWidth=1.5;
     for(const [a,b] of connections){ctx.beginPath();ctx.moveTo(p[a].x*640,p[a].y*480);ctx.lineTo(p[b].x*640,p[b].y*480);ctx.stroke();}
@@ -255,7 +265,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       hands=await prepareHands(generation);
       if(generation!==cameraGeneration)return;
       if(generation!==cameraGeneration)return;
-      inputMode='camera';target=0;filtered=0;lastSeen=performance.now();lastCameraFrame=-1;
+      inputMode='camera';handIsOpen=false;target=0;filtered=0;lastSeen=performance.now();lastCameraFrame=-1;
       $('cameraButton').textContent='关闭摄像头';status('张开手以盛放 · 握拳或移开以收合');
     }catch(error){
       if(generation!==cameraGeneration)return;
@@ -269,7 +279,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   function tick(now){
     const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):1/60;lastFrame=now;
     if(autoBloom&&inputMode==='manual')target=(1-Math.cos((now-autoStart)/1000*(Math.PI*2/11)))/2;
-    if(inputMode==='camera'&&now-lastSeen>400)target=0;
+    if(inputMode==='camera'&&now-lastSeen>750){handIsOpen=false;target=0;}
     filtered+=(target-filtered)*(1-Math.exp(-dt/.1));
     progress+=(filtered-progress)*(1-Math.exp(-dt/.2));
     if(Math.abs(progress-target)<.0003)progress=target;
@@ -282,10 +292,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     el.start.style.transform=`scale(${1+progress*.16})`;
     el.end.style.transform=`scale(${.83+progress*.17})`;
     // 手势模式直接绘制已解码的视频帧，避免摄像头推理时频繁跳转视频。
-    const useGestureFrames = inputMode==='camera' && !preferImages &&
-      (mediaMode==='video' || videoFailed) && gestureContext &&
+    const useGestureFrames = inputMode==='camera' && !preferImages && gestureContext &&
       gestureFrames.complete && gestureFrames.naturalWidth > 0;
     gestureBloom.hidden = !useGestureFrames;
+    el.stills.hidden = mediaMode==='video' || useGestureFrames;
     el.video.hidden = mediaMode!=='video' || useGestureFrames;
     if (useGestureFrames) {
       const frame = Math.round(progress * (gestureFrameCount - 1));

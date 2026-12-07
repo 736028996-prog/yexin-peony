@@ -265,8 +265,7 @@ window.PROJECTS = [
     const restingPosition = new THREE.Vector3();
     const screenUp = new THREE.Vector3();
 
-    // Measure the rotated box in the camera's plane so neighbouring cover edges
-    // are evenly spaced even when the books have different heights.
+    // Measure the projected covers so their overlap stays consistent on resize.
     geometry.computeBoundingBox();
     const projectedBox = geometry.boundingBox.clone();
     camera.updateMatrixWorld(true);
@@ -279,21 +278,22 @@ window.PROJECTS = [
 
     function placeBooks(){
       const width = camera.right - camera.left;
-      const gap = Math.min(width * .023, .20);
-      const heights = books.map((_,i) => viewHeight * (.46 - .041 * i));
-      const totalWidth = heights.reduce((sum,height) => sum + height * bookWidth / bookHeight, 0);
-      const gaps = gap * (books.length - 1);
-      const fit = Math.min(1, (width * .88 - gaps) / totalWidth);
-      // The largest book sits on the right, as in the original bookshelf.
-      let edge = (totalWidth * fit + gaps) / 2;
+      const heights = books.map((_,i) => viewHeight * (.49 - .043 * i));
+      const widths = heights.map(height => height * bookWidth / bookHeight);
+      const overlap = widths.at(-1) * .18;
+      const rowWidth = widths.reduce((sum,coverWidth) => sum + coverWidth, 0) - overlap * (books.length - 1);
+      const fit = Math.min(1, width * .88 / rowWidth);
+      const depthStep = (projectedBox.max.z - projectedBox.min.z) * heights[0] * fit / bookHeight;
+      // The tallest book on the right covers the edge of the next book.
+      let edge = rowWidth * fit / 2;
       const bottom = -viewHeight * (window.innerWidth <= 760 ? .23 : .43);
       books.forEach((book,i) => {
         const scale = heights[i] * fit / bookHeight;
         const offsetX = edge - projectedBox.max.x * scale;
-        const offsetY = bottom + i * .018 - projectedBox.min.y * scale;
+        const offsetY = bottom + i * .035 - projectedBox.min.y * scale;
         book.mesh.scale.setScalar(scale);
-        book.rest.copy(camera.localToWorld(restingPosition.set(offsetX, offsetY, -9)));
-        edge -= bookWidth * scale + gap;
+        book.rest.copy(camera.localToWorld(restingPosition.set(offsetX, offsetY, -9 - i * depthStep)));
+        edge -= (widths[i] - overlap) * fit;
       });
     }
     list.forEach((project, i) => {
@@ -402,8 +402,7 @@ window.PROJECTS = [
     focusBook(0);
 
     function open(project){
-      if (project.demo.startsWith('http')) window.open(project.demo, '_blank', 'noopener');
-      else window.location.href = project.demo;
+      window.location.href = project.demo;
     }
 
     // click / tap on a book

@@ -345,14 +345,22 @@ if ('serviceWorker' in navigator) {
       return bytes.buffer;
     }finally{clearTimeout(watchdog);}
   }
+  // 任何一个源失败（网络短暂中断、被拦截）就换另一个源重试，两个都不行才算失败。
   async function readHandsBytes(name){
-    try{
-      return await downloadHandsFile(name);
-    }catch(error){
-      if(handsBase===HANDS_BASE)throw error;
-      handsBase=HANDS_BASE;
-      return downloadHandsFile(name);
+    const order=handsBase===HANDS_MIRROR&&HANDS_MIRROR?[HANDS_MIRROR,HANDS_BASE]:[HANDS_BASE,HANDS_MIRROR];
+    let lastError;
+    for(const base of order){
+      if(!base)continue;
+      for(let attempt=0;attempt<2;attempt++){
+        try{
+          handsBase=base;
+          return await downloadHandsFile(name);
+        }catch(error){
+          lastError=error;
+        }
+      }
     }
+    throw lastError||Error('模型组件下载失败：'+name);
   }
   async function prepareHandsFiles(){
     if(!window.indexedDB)throw Error('浏览器不支持本地模型存储');

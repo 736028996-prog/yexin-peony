@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script defer src="/assets/music.js?v=continuity"></script>
 <link rel="stylesheet" href="/assets/peony-cursor.css?v=flower-only">
 <script defer src="/assets/peony-pointer.js?v=flower-navigation"></script>
 <meta charset="utf-8">
@@ -17,7 +18,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .serif{font-family:"Libre Caslon Display",LibreCaslonDisplay,"Songti SC",SimSun,serif;font-weight:400}
 
 /* nav */
-.nav{position:fixed;z-index:6;left:6vw;right:6vw;top:3.4vh;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:max(11px,.78vw);letter-spacing:.02em;opacity:0;transform:translateY(-1.2vh);animation:navIn 900ms cubic-bezier(.2,.8,.2,1) 700ms forwards}
+.nav{position:fixed;z-index:6;left:6vw;right:6vw;top:3.4vh;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:max(11px,.78vw);letter-spacing:.02em}
 .brand{display:flex;align-items:center;gap:.7vw}
 .mark{width:2.1vw;height:2.4vw;min-width:24px;min-height:27px;border-radius:3px;background:var(--accent);position:relative;display:block}
 .mark::after{content:"";position:absolute;left:32%;top:18%;width:24%;height:64%;background:#16120d;border-radius:1px}
@@ -29,14 +30,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .links a:hover,.links button:hover,.links a[aria-current]{opacity:1}
 
 /* wordmark */
-.wordmark{position:fixed;z-index:1;left:0;right:0;top:0;height:100%;display:flex;align-items:flex-start;justify-content:center;pointer-events:none;opacity:0}
+.wordmark{position:fixed;z-index:1;left:0;right:0;top:0;height:100%;display:flex;align-items:flex-start;justify-content:center;pointer-events:none}
 .wordmark span{display:block;font-size:min(36vh,17vw);line-height:.85;letter-spacing:-.025em;margin-top:calc(40vh - min(36vh,17vw)*.8);color:#fff;white-space:nowrap}
 
 /* project name row */
-.row{position:fixed;z-index:3;left:0;right:0;top:45vh;display:flex;justify-content:center;align-items:center;gap:2.1vw;flex-wrap:wrap;padding:0 8vw;font-size:max(10px,.74vw);letter-spacing:.06em;opacity:0;transform:translateY(1.2vh);animation:rowIn 900ms cubic-bezier(.2,.8,.2,1) 850ms forwards}
-.row button{opacity:.55;transition:opacity .25s,transform .25s;padding:4px 2px}
-.row button:hover,.row button[aria-current]{opacity:1}
-.row button i{font-style:normal;color:#ffffff59;margin-right:.55em;font-size:.86em}
+.row{position:fixed;z-index:3;left:0;right:0;top:45vh;display:flex;justify-content:center;align-items:center;gap:2.1vw;flex-wrap:wrap;padding:0 8vw;font-size:max(10px,.74vw);letter-spacing:.06em}
+.row a{opacity:.55;transition:opacity .25s,transform .25s;padding:4px 2px}
+.row a:hover,.row a[aria-current]{opacity:1}
+.row a i{font-style:normal;color:#ffffff59;margin-right:.55em;font-size:.86em}
 
 /* canvas */
 canvas#scene{position:fixed;inset:0;z-index:2;display:block;width:100%;height:100%;touch-action:pan-y}
@@ -47,33 +48,35 @@ canvas#scene{position:fixed;inset:0;z-index:2;display:block;width:100%;height:10
 .current b{display:block;font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:max(17px,1.35vw);letter-spacing:.04em}
 .current span{font-size:max(9px,.62vw);color:#ffffff7a;letter-spacing:.12em}
 
-/* static fallback */
-.fallback{position:fixed;inset:0;z-index:9;display:none;place-content:center;padding:12vw;background:#000;text-align:center}
-.fallback h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:26px;margin:0 0 18px}
-.fallback ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px}
-.fallback .off{display:none}
-body.no-webgl .fallback{display:grid}
-body.no-webgl .row,body.no-webgl .hint{display:none}
-
-@keyframes navIn{to{opacity:1;transform:none}}
-@keyframes rowIn{to{opacity:1;transform:none}}
+/* Clickable shelf while 3D is still loading or unavailable. */
+.shelf-preview{position:fixed;z-index:2;left:50%;bottom:8vh;transform:translateX(-50%);width:min(86vw,131vh);display:flex;flex-direction:row-reverse;align-items:flex-end;justify-content:center;isolation:isolate}
+.shelf-preview[hidden]{display:none}
+.shelf-book{position:relative;z-index:var(--stack);width:calc(var(--size)*.255%);flex:none;aspect-ratio:2/3;background:var(--spine);color:var(--book-ink);padding:7% 3% 4%;margin-left:-2.8%;border-top:clamp(2px,.65vw,8px) solid #eee4d4;border-right:clamp(2px,.65vw,8px) solid #c9bdad;transform:skewY(2deg);transition:translate .2s;overflow:hidden}
+.shelf-book:last-child{margin-left:0}
+.shelf-book:is(:hover,:focus-visible){translate:0 -12px}
+.shelf-book small,.shelf-book strong,.shelf-book span{display:block}
+.shelf-book small{font-size:clamp(5px,.68vw,12px)}
+.shelf-book img{width:100%;aspect-ratio:16/10;object-fit:contain;margin:13% 0;display:block}
+.shelf-book strong{font:600 clamp(7px,1.5vw,24px)/1.15 "Songti SC",serif}
+.shelf-book span{font-size:clamp(5px,.75vw,13px);margin-top:.45em}
+canvas#scene{visibility:hidden}
+canvas#scene.ready{visibility:visible}
+.bgm-toggle{margin-bottom:35px}
 
 @media (max-width:760px){
   .nav{left:5vw;right:5vw;top:2.5vh}
   .links{display:none}
   .wordmark span{font-size:17vw;margin-top:19vh}
   .row{top:40vh;gap:16px;font-size:12px;padding:0 7vw}
+  .shelf-preview{bottom:28vh}
   .hint{left:5vw;bottom:14vh;max-width:70vw;line-height:1.7}
   .current{right:5vw;bottom:3.4vh}
 }
 @media (prefers-reduced-motion:reduce){
-  .nav,.row{animation-duration:1ms;animation-delay:0ms}
-  .links a,.links button,.row button{transition:none}
+  .shelf-book{transition:none}
+  .links a,.links button,.row a{transition:none}
 }
 </style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-</script>
 </head>
 <body>
 <nav class="nav" aria-label="网站导航">
@@ -91,42 +94,62 @@ body.no-webgl .row,body.no-webgl .hint{display:none}
 
 <h1 class="wordmark" aria-label="个人 Vibecoding 项目"><span class="serif">vibe coding</span></h1>
 
-<div class="row" id="row" role="group" aria-label="按项目名称选择"></div>
+<div class="row" id="row" role="group" aria-label="按项目名称选择">
+  <a href="/projects/baida-clip/" aria-current="true"><i>01</i>百搭剪辑</a>
+  <a href="/?demo=peony-gesture"><i>02</i>In full bloom</a>
+  <a href="https://736028996-prog.github.io/litigation-workbench/web.html"><i>03</i>证目</a>
+  <a href="/projects/kaka/"><i>04</i>咔卡</a>
+  <a href="https://736028996-prog.github.io/pally-hr/"><i>05</i>Pally</a>
+</div>
+
+<div class="shelf-preview" id="shelfPreview" aria-label="项目书架">
+  <a class="shelf-book" href="/projects/baida-clip/" style="--spine:#2c3f52;--book-ink:#f4efe4;--size:100.0;--stack:5" data-category="AI 剪辑工作台">
+    <small>AI 剪辑工作台</small><img src="/assets/projects/baida-clip-shelf.webp" alt="" decoding="async">
+    <strong>百搭剪辑</strong><span>AI 视频剪辑工作流</span>
+  </a>
+  <a class="shelf-book" href="/?demo=peony-gesture" style="--spine:#6d2b3d;--book-ink:#f7ece9;--size:91.2;--stack:4" data-category="交互实验">
+    <small>交互实验</small><img src="/assets/projects/peony-gesture-shelf.webp" alt="" decoding="async">
+    <strong>In full bloom</strong><span>牡丹手势交互</span>
+  </a>
+  <a class="shelf-book" href="https://736028996-prog.github.io/litigation-workbench/web.html" style="--spine:#1f3f4d;--book-ink:#eef2f4;--size:82.4;--stack:3" data-category="诉讼工作台">
+    <small>诉讼工作台</small><img src="/assets/projects/litigation-workbench-shelf.webp" alt="" decoding="async">
+    <strong>证目</strong><span>律所诉讼证据与策略工作台</span>
+  </a>
+  <a class="shelf-book" href="/projects/kaka/" style="--spine:#59632f;--book-ink:#f6f4e6;--size:73.6;--stack:2" data-category="饮食陪伴概念">
+    <small>饮食陪伴概念</small><img src="/assets/projects/kaka-shelf.webp" alt="" decoding="async">
+    <strong>咔卡</strong><span>像素农场饮食陪伴</span>
+  </a>
+  <a class="shelf-book" href="https://736028996-prog.github.io/pally-hr/" style="--spine:#463955;--book-ink:#f1eaf7;--size:64.8;--stack:1" data-category="AI 人事工作台">
+    <small>AI 人事工作台</small><img src="/assets/projects/pally-hr-shelf.webp" alt="" decoding="async">
+    <strong>Pally</strong><span>AI 人事工作台</span>
+  </a>
+</div>
 
 <canvas id="scene"></canvas>
 
 <p class="hint" id="hint">移动指针，让书本升起 · 点击书本打开项目</p>
 <div class="current"><b id="curName">百搭剪辑</b><span id="curCat">AI 剪辑工作台</span></div>
 
-<div class="fallback">
-  <h2>项目</h2>
-  <ul id="fallbackList"></ul>
-  <p style="margin-top:22px;font-size:12px;color:#8d8a85">当前浏览器无法加载 3D 展示，以上为项目入口。</p>
-</div>
-
-<script>
-window.PROJECTS = [
-  {id:"baida-clip", name:"百搭剪辑", full:"AI 视频剪辑工作流", category:"AI 剪辑工作台", cover:"/assets/projects/baida-clip.png", demo:"/projects/baida-clip/", spine:"#2c3f52", ink:"#f4efe4"},
-  {id:"peony-gesture", name:"In full bloom", full:"牡丹手势交互", category:"交互实验", cover:"/assets/projects/peony-gesture.png", demo:"/?demo=peony-gesture", spine:"#6d2b3d", ink:"#f7ece9"},
-  {id:"litigation-workbench", name:"证目", full:"律所诉讼证据与策略工作台", category:"诉讼工作台", cover:"/assets/projects/litigation-workbench.png", demo:"https://736028996-prog.github.io/litigation-workbench/web.html", spine:"#1f3f4d", ink:"#eef2f4"},
-  {id:"kaka", name:"咔卡", full:"像素农场饮食陪伴", category:"饮食陪伴概念", cover:"/assets/projects/kaka.png", demo:"/projects/kaka/", spine:"#59632f", ink:"#f6f4e6"},
-  {id:"pally-hr", name:"Pally", full:"AI 人事工作台", category:"AI 人事工作台", cover:"/assets/projects/pally-hr.png", demo:"https://736028996-prog.github.io/pally-hr/", spine:"#463955", ink:"#f1eaf7"}
-];
-</script>
 <script>
 (function(){
-  const list = window.PROJECTS.filter(p => p && p.name);
-  const fb = document.getElementById('fallbackList');
-  list.forEach(p => {
-    const li = document.createElement('li');
-    li.innerHTML = '<a href="'+p.demo+'">'+p.name+' · '+p.full+' ↗</a>';
-    fb.appendChild(li);
-  });
-
-  const row = document.getElementById('row');
+  const preview = document.getElementById('shelfPreview');
+  const list = [...preview.querySelectorAll('.shelf-book')].map(book => ({
+    name: book.querySelector('strong').textContent,
+    full: book.querySelector('span').textContent,
+    category: book.dataset.category,
+    demo: book.href,
+    spine: book.style.getPropertyValue('--spine'),
+    ink: book.style.getPropertyValue('--book-ink'),
+    image: book.querySelector('img')
+  }));
+  const rowButtons = [...document.querySelectorAll('#row a')];
   const curName = document.getElementById('curName');
   const curCat = document.getElementById('curCat');
   const canvas = document.getElementById('scene');
+  canvas.addEventListener('webglcontextlost', () => {
+    preview.hidden = false;
+    canvas.classList.remove('ready');
+  });
 
   if (window.innerWidth <= 760) {
     document.getElementById('hint').textContent = '轻触书本或项目名称打开项目';
@@ -138,25 +161,21 @@ window.PROJECTS = [
       return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
     } catch(e){ return false; }
   }
-  if (!supported()) { document.body.classList.add('no-webgl'); return; }
+  if (!supported()) return;
 
-  import('three').then(async (THREE) => {
-    const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  import('/assets/vendor/three.module.min.js').then((THREE) => {
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-    scene.environmentIntensity = .55;
 
     const key = new THREE.DirectionalLight(0xfff3e4, 2.4); key.position.set(-4, 6, 6); scene.add(key);
     const rim = new THREE.DirectionalLight(0xbfd2ff, 1.1); rim.position.set(6, 3, -4); scene.add(rim);
-    scene.add(new THREE.AmbientLight(0xffffff, .12));
+    scene.add(new THREE.AmbientLight(0xffffff, .55));
 
     const camera = new THREE.OrthographicCamera(-2, 2, 2, -2, .1, 100);
     camera.position.set(3.6, 2.15, 7.4);
@@ -181,14 +200,11 @@ window.PROJECTS = [
     const springs = [];
     const books = [];
 
-    function loadImage(src){
-      return new Promise((res) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
-    }
-
     function coverTexture(project, shot){
       const W = 640, H = 960;
-      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const c = document.createElement('canvas'); c.width = W * .75; c.height = H * .75;
       const g = c.getContext('2d');
+      g.scale(.75,.75);
       g.fillStyle = project.spine; g.fillRect(0,0,W,H);
       // subtle vertical sheen
       const grad = g.createLinearGradient(0,0,W,H);
@@ -197,7 +213,7 @@ window.PROJECTS = [
 
       const pad = 54, shotH = 372;
       if (shot){
-        const ar = shot.width / shot.height;
+        const ar = shot.naturalWidth / shot.naturalHeight;
         let dw = W - pad*2, dh = dw / ar;
         if (dh > shotH) { dh = shotH; dw = dh * ar; }
         const dx = (W - dw)/2, dy = 130 + (shotH - dh)/2;
@@ -242,11 +258,6 @@ window.PROJECTS = [
       if (line) g.fillText(line, x, yy);
     }
 
-    const covers = await Promise.all(list.map(async (p) => {
-      const shot = await loadImage(p.cover);
-      return coverTexture(p, shot);
-    }));
-
     const viewHeight = 4;
     const bookAngle = .32;
     const restingPosition = new THREE.Vector3();
@@ -289,7 +300,14 @@ window.PROJECTS = [
       const backMat = new THREE.MeshPhysicalMaterial({ color: col.clone().multiplyScalar(.62), roughness:.6 });
       const edgeMat = new THREE.MeshStandardMaterial({ map: pageTex, roughness:.9 });
       const topMat = new THREE.MeshStandardMaterial({ map: pageTexV, roughness:.9 });
-      const coverMat = new THREE.MeshPhysicalMaterial({ map: covers[i], roughness:.42, clearcoat:.55, clearcoatRoughness:.35 });
+      const coverMat = new THREE.MeshPhysicalMaterial({ map: coverTexture(project, null), roughness:.42, clearcoat:.55, clearcoatRoughness:.35 });
+      project.image.decode().then(() => {
+        if (!project.image.naturalWidth) return;
+        const old = coverMat.map;
+        coverMat.map = coverTexture(project, project.image);
+        coverMat.needsUpdate = true;
+        old.dispose();
+      }).catch(() => {});
 
       const mesh = new THREE.Mesh(geometry, [edgeMat, spineMat, topMat, topMat, coverMat, backMat]);
       const group = new THREE.Group();
@@ -300,15 +318,10 @@ window.PROJECTS = [
       mesh.userData.index = i;
       scene.add(group);
 
-      const spring = { y: -3, v: 0, index: i };
+      const spring = { y: 0, v: 0, index: i };
       springs.push(spring);
       books.push({ mesh, group, rest: new THREE.Vector3() });
     });
-
-    // wordmark + row fade, then books rise
-    const start = performance.now();
-    const wordmark = document.querySelector('.wordmark');
-    wordmark.animate([{opacity:0, transform:'translateY(4vh)', filter:'blur(14px)'},{opacity:1, transform:'none', filter:'blur(0)'}], {duration:1400, delay:150, easing:'cubic-bezier(.2,.8,.2,1)', fill:'forwards'});
 
     let pointer = { x:0, y:0, active:false };
     const coarse = window.matchMedia('(pointer: coarse)').matches;
@@ -368,16 +381,7 @@ window.PROJECTS = [
       return out;
     }
 
-    // name row
-    const rowButtons = list.map((p, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.innerHTML = '<i>0'+(i+1)+'</i>'+p.name;
-      b.addEventListener('click', () => open(p));
-      b.addEventListener('pointerenter', () => { focusBook(i); });
-      row.appendChild(b);
-      return b;
-    });
+    rowButtons.forEach((button,i) => button.addEventListener('pointerenter', () => focusBook(i)));
 
     let focused = 0;
     function focusBook(i){
@@ -422,6 +426,7 @@ window.PROJECTS = [
     let t = 0, last = performance.now();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let rendered = false;
     function frame(now){
       const dt = Math.min((now - last) / 1000, .05);
       last = now;
@@ -436,8 +441,7 @@ window.PROJECTS = [
         const i = s.index;
         const liftTarget = reduce ? 0 : waveTarget(books[i], t) * .24;
         if (!reduce){
-          const ready = t > .25 + (books.length - i) * .12;
-          const targetY = ready ? liftTarget : -3;
+          const targetY = liftTarget;
           const h = dt / 4;
           for (let k = 0; k < 4; k++){
             s.v += ((targetY - s.y) * 70 - s.v * 12.5) * h;
@@ -456,10 +460,21 @@ window.PROJECTS = [
       if (nearest !== focused && !reduce) focusBook(nearest);
 
       renderer.render(scene, camera);
+      if (!rendered) {
+        rendered = true;
+        Promise.race([
+          Promise.allSettled(list.map(project => project.image.decode())),
+          new Promise(resolve => setTimeout(resolve, 1200))
+        ]).then(() => {
+          if (renderer.getContext().isContextLost()) return;
+          preview.hidden = true;
+          canvas.classList.add('ready');
+        });
+      }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-  }).catch(() => { document.body.classList.add('no-webgl'); });
+  }).catch(() => {});
 })();
 </script>
 </body>

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script defer src="/assets/music.js?v=continuity"></script>
 <link rel="stylesheet" href="/assets/peony-cursor.css?v=flower-only">
 <script defer src="/assets/peony-pointer.js?v=flower-navigation"></script>
 <meta charset="utf-8">
@@ -37,6 +38,7 @@
   .list{display:grid;gap:24px;margin:clamp(28px,4vw,52px) 0 0;padding:0;list-style:none}
   .row{position:relative;display:grid;grid-template-columns:200px 90px minmax(0,1fr) minmax(140px,287px) 18px;align-items:center;gap:24px;width:100%;min-height:104px;padding:20px 42px;border:1px solid rgba(245,239,226,.16);border-radius:16px;background:rgba(8,14,10,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream);text-align:left;font:inherit;cursor:pointer;transition:background .4s ease,color .4s ease,border-color .3s ease}
   .row:hover{border-color:rgba(245,239,226,.42)}
+  @media (hover:hover){ .row:hover{border-color:transparent} }
   .row .num{font-size:12px;letter-spacing:.06em;color:rgba(245,239,226,.5);transition:color .4s}
   .row .thumb{width:90px;height:62px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.07)}
   .row .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -45,13 +47,13 @@
   .row .meta{font-size:12px;letter-spacing:.05em;color:rgba(245,239,226,.55);transition:color .4s}
   .row .arrow{width:18px;height:18px;justify-self:end;opacity:.7;transition:opacity .3s,transform .3s}
   .row:hover .arrow{opacity:1;transform:translate(2px,-2px)}
-  .row .bigcover{position:absolute;right:clamp(16px,11%,150px);top:-266px;width:clamp(180px,25vw,300px);aspect-ratio:361/411;border-radius:5px;overflow:hidden;opacity:0;transform:rotate(-8deg) scale(.86) translateY(16px);transform-origin:50% 82%;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.75,.2,1);pointer-events:none;box-shadow:0 32px 70px rgba(0,0,0,.6);z-index:6}
+  .row .bigcover{position:absolute;right:clamp(12px,4.5%,64px);bottom:calc(100% - 12px);width:clamp(180px,25vw,300px);aspect-ratio:361/411;border-radius:5px;overflow:hidden;opacity:0;transform:rotate(-8deg) scale(.86) translateY(16px);transform-origin:50% 82%;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.75,.2,1);pointer-events:none;box-shadow:0 32px 70px rgba(0,0,0,.6);z-index:6}
   .row .bigcover img{width:100%;height:100%;object-fit:cover;display:block}
-  .row.on{background:var(--cream);color:#0d0d0c;border-color:transparent;box-shadow:0 20px 54px rgba(0,0,0,.5)}
-  .row.on,.row.on *{text-shadow:none}
-  .row.on .num,.row.on .meta,.row.on .txt small{color:rgba(13,13,12,.56)}
-  .row.on .arrow{opacity:.9}
-  .row.on .bigcover{opacity:1;transform:rotate(-8deg) scale(1) translateY(0)}
+  .row.on,.row:hover{background:var(--cream);color:#0d0d0c;border-color:transparent;box-shadow:0 20px 54px rgba(0,0,0,.5)}
+  .row.on,.row.on *,.row:hover,.row:hover *{text-shadow:none}
+  .row.on .num,.row.on .meta,.row.on .txt small,.row:hover .num,.row:hover .meta,.row:hover .txt small{color:rgba(13,13,12,.56)}
+  .row.on .arrow,.row:hover .arrow{opacity:.9}
+  .row.on .bigcover,.row:hover .bigcover{opacity:1;transform:rotate(-8deg) scale(1) translateY(0)}
 
   /* —— 联系 —— */
   .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,7vw,106px);padding-top:clamp(40px,7vw,120px);border-top:1px solid rgba(245,239,226,.2);margin-top:clamp(64px,10vw,132px)}
@@ -83,8 +85,8 @@
     .row .thumb{width:72px;height:52px}
     .row .txt strong{font-size:17px}
     .row .txt small{font-size:12.5px}
-    .row .bigcover{width:150px;top:-182px;right:50%;transform:translateX(50%) rotate(-6deg) scale(.9);transform-origin:50% 100%}
-    .row.on .bigcover{transform:translateX(50%) rotate(-6deg) scale(1)}
+    .row .bigcover{width:150px;bottom:calc(100% - 8px);right:50%;transform:translateX(50%) rotate(-6deg) scale(.9);transform-origin:50% 100%}
+    .row.on .bigcover,.row:hover .bigcover{transform:translateX(50%) rotate(-6deg) scale(1)}
     .contact{grid-template-columns:1fr;gap:clamp(26px,6vw,44px)}
     .cline{font-size:16px;padding:18px 0}
   }
@@ -177,6 +179,13 @@
 (function(){
   var rows=[].slice.call(document.querySelectorAll('.row'));
   rows.forEach(function(row){
+    row.addEventListener('mouseenter',function(){
+      rows.forEach(function(r){r.classList.remove('on');r.setAttribute('aria-expanded','false')});
+      row.setAttribute('aria-expanded','true');
+    });
+    row.addEventListener('mouseleave',function(){
+      rows.forEach(function(r){r.classList.remove('on');r.setAttribute('aria-expanded','false')});
+    });
     row.addEventListener('click',function(){
       var wasOn=row.classList.contains('on');
       rows.forEach(function(r){r.classList.remove('on');r.setAttribute('aria-expanded','false')});

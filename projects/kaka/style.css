@@ -167,3 +167,12 @@ h1{font-size:52px;line-height:1.15;margin:0 0 18px;letter-spacing:2px;text-shado
   .nav nav a:not(.btn){display:none}
   .phone{width:100%;max-width:390px}
 }
+
+/* 个人项目声明 */
+.work-notice{flex:1;margin:0 16px;color:var(--paper);font-size:12px;line-height:1.5}
+.navin>.logo,.navin>nav{flex:none}
+@media(max-width:760px){
+  .navin:has(.work-notice){height:auto;min-height:64px;flex-wrap:wrap;padding-block:8px;row-gap:5px}
+  .work-notice{order:3;flex-basis:100%;margin:0}
+  .navin:has(.work-notice) nav{gap:10px}
+}

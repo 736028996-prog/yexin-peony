@@ -22,7 +22,7 @@ function updateActive(){const next=mod(Math.round(goal));if(next===active&&$('ga
 function select(i){let delta=mod(i)-mod(Math.round(goal));if(delta>N/2)delta-=N;if(delta<-N/2)delta+=N;goal=Math.round(goal)+delta;updateActive();wake();}
 function step(n){goal=Math.round(goal)+n;updateActive();wake();}
 function size(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;phone=innerWidth<=809;bw=phone?Math.min(W*.95,(H-30)*1.28):Math.min(W*.57,(H-45)*1.34,780);bw=Math.max(175,bw);bh=bw*.625+(phone?56:68);dragPx=Math.max(phone?90:120,W*.3);models.forEach(({model})=>{model.style.width=bw+'px';});wake();}
-function layout(){const rows=phone?2:Math.ceil(N/2),cols=2;models.forEach(({model},i)=>{
+function layout(){const rows=Math.ceil(N/2),cols=2;models.forEach(({model},i)=>{
  let x,y,scale,blur=0;
  if(grid){const cw=W/cols,rh=H/rows;scale=Math.min((cw-18)/bw,(rh-20)/bh);x=cw*(i%cols+.5);y=rh*(Math.floor(i/cols)+.5);model.style.zIndex=String(10+i);}
  else{let a=(i-pos)*2*Math.PI/N;a=Math.atan2(Math.sin(a),Math.cos(a));const R=W*(phone?.83:.44),P=W*(phone?1.1:.8),k=P/(P+R*(1-Math.cos(a))),dist=Math.abs(a)/(2*Math.PI/N),near=clamp(1-dist,0,1);scale=k*(1+(phone?.015:.04)*near);x=W/2+R*Math.sin(a)*k;y=H*.49-(1-k)*H*.33;blur=reduced.matches?0:Math.min(dist*1.8,4);model.style.zIndex=String(Math.round(scale*1000));}

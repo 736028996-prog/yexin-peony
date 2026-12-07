@@ -238,13 +238,26 @@ if ('serviceWorker' in navigator) {
   // 手势模型全部组件约 5 MB。GitHub Pages 的 HTTP 缓存只有 10 分钟，所以下载完存进 IndexedDB，
   // 之后每次打开直接读本机硬盘，完全不走网络。
   const HANDS_DB='yexinai-hands-files-v2';
+  // 备用镜像：同一份文件的 jsDelivr 地址（国内多数网络比 GitHub Pages 快）。
+  // 固定到具体 commit，保证字节不变；改了 hands/ 里的文件就要同步改这里。
+  const HANDS_MIRROR='https://cdn.jsdelivr.net/gh/736028996-prog/yexin-peony@91380427560681a88aff11de16ab624b3ecfca49/hands/';
   const handsFiles=[
     handsSIMD?'hands_solution_simd_wasm_bin.js':'hands_solution_wasm_bin.js',
     handsSIMD?'hands_solution_simd_wasm_bin.wasm':'hands_solution_wasm_bin.wasm',
     'hands_lite_assets_loader.js','hands_lite_assets.data','hands.binarypb','hand_landmark_lite.tflite'
   ];
+  const handsSizes={
+    'hands_solution_simd_wasm_bin.js':276479,'hands_solution_simd_wasm_bin.wasm':6026259,
+    'hands_solution_wasm_bin.js':276474,'hands_solution_wasm_bin.wasm':5917209,
+    'hands_lite_assets_loader.js':8192,'hands_lite_assets.data':1985451,
+    'hands.binarypb':550,'hand_landmark_lite.tflite':2071408
+  };
+  const HANDS_TOTAL=handsFiles.reduce((sum,name)=>sum+(handsSizes[name]||0),0);
   const handsBlobs=new Map();
-  let handsSaved=0;
+  let handsBase=HANDS_BASE, handsBytes=0, handsDone=0;
+  function handsMegabytes(){
+    return (handsBytes/1048576).toFixed(1)+' / '+(HANDS_TOTAL/1048576).toFixed(1)+' MB';
+  }
   function openHandsDB(){
     return new Promise((resolve,reject)=>{
       const open=indexedDB.open(HANDS_DB,1);
@@ -274,22 +287,72 @@ if ('serviceWorker' in navigator) {
     }catch{}
   }
   const handsMime=name=>name.endsWith('.wasm')?'application/wasm':name.endsWith('.js')?'text/javascript':'application/octet-stream';
-  async function readHandsBytes(name){
-    const stored=await idbRead(name);
-    if(stored)return stored;
-    const response=await fetch(HANDS_BASE+name);
+  // 两个源各取一个小文件试速度，选快的那个下全部。
+  async function sourceSpeed(base){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),4000);
+    const started=performance.now();
+    try{
+      const response=await fetch(base+'hands.binarypb',{signal:controller.signal});
+      if(!response.ok)return Infinity;
+      await response.arrayBuffer();
+      return performance.now()-started;
+    }catch{return Infinity;}
+    finally{clearTimeout(timer);}
+  }
+  async function pickHandsSource(){
+    if(!HANDS_MIRROR)return;
+    const [local,remote]=await Promise.all([sourceSpeed(HANDS_BASE),sourceSpeed(HANDS_MIRROR)]);
+    handsBase=remote<local?HANDS_MIRROR:HANDS_BASE;
+  }
+  async function downloadHandsFile(name){
+    const response=await fetch(handsBase+name);
     if(!response.ok)throw Error('模型组件下载失败：'+name);
-    const bytes=await response.arrayBuffer();
-    idbWrite(name,bytes);
-    return bytes;
+    const expected=handsSizes[name];
+    if(!response.body){
+      const bytes=await response.arrayBuffer();
+      if(expected&&bytes.byteLength!==expected)throw Error('模型组件长度不符：'+name);
+      handsBytes+=bytes.byteLength;handsDone++;
+      return bytes;
+    }
+    const reader=response.body.getReader();
+    const chunks=[];
+    let received=0;
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      chunks.push(value);received+=value.length;handsBytes+=value.length;
+    }
+    const bytes=new Uint8Array(received);
+    let offset=0;
+    for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
+    if(expected&&received!==expected)throw Error('模型组件长度不符：'+name);
+    handsDone++;
+    return bytes.buffer;
+  }
+  async function readHandsBytes(name){
+    try{
+      return await downloadHandsFile(name);
+    }catch(error){
+      if(handsBase===HANDS_BASE)throw error;
+      handsBase=HANDS_BASE;
+      return downloadHandsFile(name);
+    }
   }
   async function prepareHandsFiles(){
     if(!window.indexedDB)throw Error('浏览器不支持本地模型存储');
+    await pickHandsSource();
     for(const name of handsFiles){
       if(handsBlobs.has(name))continue;
-      const bytes=await readHandsBytes(name);
+      const stored=await idbRead(name);
+      let bytes=stored;
+      if(stored){
+        handsBytes+=stored.byteLength;handsDone++;
+      }else{
+        bytes=await readHandsBytes(name);
+        idbWrite(name,bytes);
+      }
       handsBlobs.set(name,URL.createObjectURL(new Blob([bytes],{type:handsMime(name)})));
-      handsSaved++;
     }
   }
   function locateHandsFile(file){
@@ -347,14 +410,17 @@ if ('serviceWorker' in navigator) {
     setTimeout(finish,6000);
   });
   // 先下到本机再启动识别：第二次打开不再有任何模型请求。
-  filmReady.then(()=>{if(!document.hidden&&!hands&&!cameraStarting)warmHands().catch(()=>{});});
+  // 极慢网络或省流量模式不预下载，等点击摄像头时再下。
+  const link=navigator.connection;
+  const keepQuiet=!!link&&(link.saveData||/^(slow-)?2g$/.test(link.effectiveType||''));
+  if(!keepQuiet)filmReady.then(()=>{if(!document.hidden&&!hands&&!cameraStarting)warmHands().catch(()=>{});});
   async function prepareHands(generation){
     const started=performance.now();
     const showLoading=()=>{
       if(generation!==cameraGeneration)return;
       const elapsed=Math.floor((performance.now()-started)/1000);
-      const where=handsSaved<handsFiles.length
-        ? '正在下载手势模型 '+handsSaved+'/'+handsFiles.length+'（只需一次）'
+      const where=handsDone<handsFiles.length
+        ? '正在下载手势模型 '+handsMegabytes()+'（只需一次）'
         : '手势模型已存在本机';
       status(where+' · 已等 '+elapsed+' 秒，也可以直接拖动滑块');
     };

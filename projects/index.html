@@ -21,7 +21,22 @@
   .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(34px,6vw,56px)}
   h2{font-weight:500;font-size:15px;letter-spacing:.18em;margin:44px 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
   p{margin:14px 0}
-  .empty{padding:40px 0;color:var(--muted);font-size:14px;letter-spacing:.1em}
+  .project{border-top:1px solid var(--line);padding-top:26px}
+  .project-meta{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:11px;letter-spacing:.12em}
+  .preview{margin:22px 0 28px;padding:clamp(24px,5vw,44px);background:#ebe8df;border:1px solid var(--line);border-radius:3px}
+  .preview-label{margin:0 0 20px;font-size:11px;letter-spacing:.14em;color:#777267}
+  .preview-title{font-family:"Songti SC",SimSun,serif;font-size:clamp(25px,5vw,36px);line-height:1.5;margin:0 0 28px;font-weight:400}
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#726d63}
+  .flow span{padding:7px 12px;background:#f5f3ee;border:1px solid #d8d2c6;border-radius:3px}
+  .flow b{font-weight:400;color:#999183}
+  .project h2{font-family:"Songti SC",SimSun,serif;font-size:26px;font-weight:400;letter-spacing:.04em;border:0;padding:0;margin:0 0 10px}
+  .description{max-width:590px;margin:0;color:#726d65;font-size:14px;line-height:1.95}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 26px;list-style:none;padding:0}
+  .tags li{font-size:11px;color:#817b70;border:1px solid var(--line);padding:2px 9px;border-radius:2px}
+  .demo-link{display:inline-flex;align-items:center;gap:24px;padding:10px 17px;border:1px solid #a9a294;border-radius:2px;font-size:13px;transition:background .2s}
+  .demo-link:hover{background:#e8e3d8}
+  .demo-note{color:var(--muted);font-size:12px;margin:12px 0 0}
+  @media(prefers-reduced-motion:reduce){.demo-link{transition:none}}
   .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
   .intro-link:hover{opacity:1}
   a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -42,13 +57,19 @@
   <h1>项目</h1>
   <p class="lede">在做的事 · WORK</p>
 
-  <!-- 加一个项目：复制下面这段，改标题、一句话说明和链接即可
-  <h2>项目名称</h2>
-  <p>一句话说明这个项目解决什么问题，你负责了哪部分。</p>
-  <p><a href="https://example.com" target="_blank" rel="noopener">example.com ↗</a></p>
-  -->
-
-  <div class="empty">项目整理中。</div>
+  <article class="project" aria-labelledby="project-video-title">
+    <div class="project-meta"><span>01 / 百搭剪辑</span><span>AI · 视频工具</span></div>
+    <div class="preview" aria-label="项目流程预览：长录像、AI 剪辑、短视频、发布与复盘">
+      <p class="preview-label">百搭剪辑 · 从素材到成片</p>
+      <p class="preview-title">把录像扔进去，<br>让想法变成短视频。</p>
+      <div class="flow" aria-hidden="true"><span>长录像</span><b>→</b><span>AI 剪辑</span><b>→</b><span>短视频</span><b>→</b><span>发布与复盘</span></div>
+    </div>
+    <h2 id="project-video-title">百搭剪辑</h2>
+    <p class="description">从一段长录像出发，用 AI 完成转写、片段筛选、剪辑、文案和封面制作，再连接定时发布与数据复盘。把重复的工作交给工具，把挑选与确认留给自己。</p>
+    <ul class="tags" aria-label="项目特点"><li>AI 自动剪辑</li><li>人机协作</li><li>本地运行</li></ul>
+    <a class="demo-link" href="https://crazygoudanli.github.io/video-clip-sop/" target="_blank" rel="noopener noreferrer">查看项目演示 <span aria-hidden="true">↗</span></a>
+    <p class="demo-note">新窗口打开项目介绍与流程演示，完整工具需在本地运行。</p>
+  </article>
 </main>
 </body>
 </html>

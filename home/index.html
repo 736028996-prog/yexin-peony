@@ -92,12 +92,22 @@ body.out .hint{opacity:0}
 
 .tools{margin-top:calc(120 * var(--u));border-top:1px solid rgba(244,242,236,.12);padding-top:calc(26 * var(--u))}
 .t-head{display:flex;justify-content:space-between;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:max(10px,calc(12 * var(--u)));letter-spacing:.2em;color:rgba(244,242,236,.6)}
-.t-strip{margin-top:calc(40 * var(--u));height:calc(230 * var(--u));overflow:hidden;cursor:grab;touch-action:pan-y;position:relative}
+.t-strip{--strip-height:calc(230 * var(--u));margin-top:calc(40 * var(--u));height:var(--strip-height);overflow:hidden;cursor:grab;touch-action:pan-y;position:relative}
 .t-strip.grabbing{cursor:grabbing}
 .t-track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:calc(26 * var(--u));will-change:transform;user-select:none}
 .pill{display:inline-flex;align-items:center;gap:calc(12 * var(--u));flex:0 0 auto;padding:calc(18 * var(--u)) calc(30 * var(--u));border-radius:999px;background:#faf9f5;color:#111214;font-weight:600;font-size:max(14px,calc(26 * var(--u)));white-space:nowrap;letter-spacing:.01em}
 .pill.alt{background:#1c1d1f;color:#f2f0ea;border:1px solid rgba(255,255,255,.16)}
 .pill svg{width:calc(26 * var(--u));height:calc(26 * var(--u))}
+@media (prefers-reduced-motion:no-preference){
+  .t-strip.drop-ready .pill{animation:pill-drop 700ms var(--drop-delay) both paused}
+  .t-strip.drop-ready.dropping .pill{animation-play-state:running}
+  @keyframes pill-drop{
+    0%{translate:0 calc(-1 * var(--strip-height));animation-timing-function:ease-in}
+    62%{translate:0 3px;animation-timing-function:ease-out}
+    80%{translate:0 -9px;animation-timing-function:ease-in-out}
+    100%{translate:0 0}
+  }
+}
 .p-foot a:hover{color:#f4f2ec}
 .p-foot{margin-top:calc(60 * var(--u));display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:max(10px,calc(11 * var(--u)));letter-spacing:.2em;color:rgba(244,242,236,.35)}
 
@@ -125,7 +135,7 @@ body.plain .grain{opacity:.18}
   .p-grid{grid-template-columns:1fr;row-gap:34px}
   .p-head{grid-column:1;grid-row:1;padding-top:0}
   .p-card{grid-column:1!important;grid-row:auto!important;margin-top:0!important}
-  .t-strip{height:170px}
+  .t-strip{--strip-height:170px}
 }
 @media (prefers-reduced-motion:reduce){
   .track{height:var(--heroh)}
@@ -361,9 +371,19 @@ body.plain .grain{opacity:.18}
     const rot = [4,-3,2,-5,3,-2,5,-4,2][i % 9];
     const off = [10,-18,4,16,-8,12,-14,0,8][i % 9];
     const alt = i % 3 === 1 ? ' alt' : '';
-    return `<span class="pill${alt}" style="transform:rotate(${rot}deg) translateY(${off}px)">${name}</span>`;
+    return `<span class="pill${alt}" style="--drop-delay:${i * 50}ms;transform:rotate(${rot}deg) translateY(${off}px)">${name}</span>`;
   }).join('');
   track2.innerHTML = html + html;
+
+  if (!reduce.matches && 'IntersectionObserver' in window){
+    strip.classList.add('drop-ready');
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .5) return;
+      strip.classList.add('dropping');
+      observer.disconnect();
+    }, { threshold: .5 });
+    observer.observe(strip);
+  }
 
   let sx = 0, svel = 0, sdrag = null, half = 0, sraf = null, slast = 0;
   const measure2 = () => { half = track2.scrollWidth / 2; };

@@ -5,14 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050907">
 <link rel="preload" as="image" href="/assets/valley/poster.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/valley/valley/flowers/pool_winter.png">
-<link rel="preload" as="image" href="/assets/valley/valley/flowers/pool_summer.png">
-<link rel="preload" as="image" href="/assets/valley/valley/rays/ray1.png">
-<link rel="preload" as="image" href="/assets/valley/valley/rays/ray2.png">
-<link rel="preload" as="image" href="/assets/valley/valley/rays/ray3.png">
-<link rel="preload" as="image" href="/assets/valley/valley/terrain.png">
-<link rel="preload" as="image" href="/assets/valley/valley/vignette.png">
-<link rel="preload" as="script" href="/assets/valley/engine/all-d2cf4349.js">
 <title>关于我 — 叶馨</title>
 <style>
   :root{color-scheme:dark;--night:#050907;--cream:#f5efe2;--dim:rgba(245,239,226,.66);--line:rgba(245,239,226,.24)}
@@ -81,26 +73,59 @@
 <div class="hint" aria-hidden="true">滚动 · 漫游花谷</div>
 <div class="spin" id="spin" aria-hidden="true"></div>
 
-<script defer src="/assets/valley/engine/all-d2cf4349.js"></script>
 <script>
-/* 夜间花谷：gladeye.com 的原版编译引擎，本地托管 */
+/* 夜间花谷：gladeye.com 的原版编译引擎，本地托管。
+   先让首帧图占位（秒开），确认首帧已经画出来以后，再在后台下载引擎和贴图。 */
 (function(){
-  /* 花谷资源放缓存，第二次进来直接命中，不用再等下载 */
   if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}
+
+  var TEX=[
+    '/assets/valley/valley/flowers/pool_winter.png',
+    '/assets/valley/valley/flowers/pool_summer.png',
+    '/assets/valley/valley/rays/ray1.png',
+    '/assets/valley/valley/rays/ray2.png',
+    '/assets/valley/valley/rays/ray3.png',
+    '/assets/valley/valley/terrain.png',
+    '/assets/valley/valley/vignette.png',
+    '/assets/valley/valley/dust-particle.png'
+  ];
+
+  function stopSpin(){var s=document.getElementById('spin');if(s)s.classList.add('gone')}
+
+  function boot(){
+    TEX.forEach(function(u){var i=new Image();i.decoding='async';i.src=u});
+    var s=document.createElement('script');
+    s.src='/assets/valley/engine/all-d2cf4349.js';
+    s.onload=init;
+    s.onerror=stopSpin;
+    document.head.appendChild(s);
+  }
+
+  function init(){
+    self.webpackChunk_N_E.push([[90001],{},function(r){window.__req=r}]);
+    try{
+      __req(889);
+      var Valley=window.__GE_V;
+      var valley=new Valley(document.getElementById('valley'),
+        function(){stopSpin();var pt=document.querySelector('.poster');if(pt){pt.style.opacity='0'}},
+        function(){});
+      window.__valley=valley;
+    }catch(e){stopSpin()}
+  }
+
+  function afterPoster(){
+    var go=function(){(window.requestIdleCallback||function(f){setTimeout(f,80)})(boot,{timeout:900})};
+    var p=document.querySelector('.poster');
+    if(p&&!p.complete){
+      p.addEventListener('load',go);
+      p.addEventListener('error',go);
+      setTimeout(go,1500);
+    }else go();
+  }
+
+  if(document.readyState==='complete')afterPoster();
+  else window.addEventListener('load',afterPoster);
 })();
-window.addEventListener('DOMContentLoaded',function(){
-self.webpackChunk_N_E.push([[90001],{},function(r){window.__req=r}]);
-try{
-  __req(889);
-  const Valley=window.__GE_V, audioStore=window.__GE_Y;
-  const valley=new Valley(document.getElementById('valley'),
-    function(){document.getElementById('spin').classList.add('gone');var pt=document.querySelector('.poster');if(pt){pt.style.opacity='0'}},
-    function(){});
-  window.__valley=valley;
-}catch(e){
-  var s=document.getElementById('spin');if(s)s.classList.add('gone');
-}
-});
 </script>
 </body>
 </html>

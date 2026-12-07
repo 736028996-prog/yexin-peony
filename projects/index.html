@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script defer src="/assets/music.js?v=continuity"></script>
+<script defer src="/assets/music.js?v=default-on"></script>
 <link rel="stylesheet" href="/assets/peony-cursor.css?v=flower-only">
 <script defer src="/assets/peony-pointer.js?v=flower-navigation"></script>
 <meta charset="utf-8">
@@ -97,9 +97,9 @@ canvas#scene.ready{visibility:visible}
 <div class="row" id="row" role="group" aria-label="按项目名称选择">
   <a href="/projects/baida-clip/" aria-current="true"><i>01</i>百搭剪辑</a>
   <a href="/?demo=peony-gesture"><i>02</i>In full bloom</a>
-  <a href="https://736028996-prog.github.io/litigation-workbench/web.html"><i>03</i>证目</a>
+  <a href="/projects/zhengmu/web.html"><i>03</i>证目</a>
   <a href="/projects/kaka/"><i>04</i>咔卡</a>
-  <a href="https://736028996-prog.github.io/pally-hr/"><i>05</i>Pally</a>
+  <a href="/projects/pally/"><i>05</i>Pally</a>
 </div>
 
 <div class="shelf-preview" id="shelfPreview" aria-label="项目书架">
@@ -111,7 +111,7 @@ canvas#scene.ready{visibility:visible}
     <small>交互实验</small><img src="/assets/projects/peony-gesture-shelf.webp" alt="" decoding="async">
     <strong>In full bloom</strong><span>牡丹手势交互</span>
   </a>
-  <a class="shelf-book" href="https://736028996-prog.github.io/litigation-workbench/web.html" style="--spine:#1f3f4d;--book-ink:#eef2f4;--size:82.4;--stack:3" data-category="诉讼工作台">
+  <a class="shelf-book" href="/projects/zhengmu/web.html" style="--spine:#1f3f4d;--book-ink:#eef2f4;--size:82.4;--stack:3" data-category="诉讼工作台">
     <small>诉讼工作台</small><img src="/assets/projects/litigation-workbench-shelf.webp" alt="" decoding="async">
     <strong>证目</strong><span>律所诉讼证据与策略工作台</span>
   </a>
@@ -119,7 +119,7 @@ canvas#scene.ready{visibility:visible}
     <small>饮食陪伴概念</small><img src="/assets/projects/kaka-shelf.webp" alt="" decoding="async">
     <strong>咔卡</strong><span>像素农场饮食陪伴</span>
   </a>
-  <a class="shelf-book" href="https://736028996-prog.github.io/pally-hr/" style="--spine:#463955;--book-ink:#f1eaf7;--size:64.8;--stack:1" data-category="AI 人事工作台">
+  <a class="shelf-book" href="/projects/pally/" style="--spine:#463955;--book-ink:#f1eaf7;--size:64.8;--stack:1" data-category="AI 人事工作台">
     <small>AI 人事工作台</small><img src="/assets/projects/pally-hr-shelf.webp" alt="" decoding="async">
     <strong>Pally</strong><span>AI 人事工作台</span>
   </a>
@@ -163,7 +163,10 @@ canvas#scene.ready{visibility:visible}
   }
   if (!supported()) return;
 
-  import('/assets/vendor/three.module.min.js').then((THREE) => {
+  // Keep the CSS shelf instant and fetch the 3D engine only after the page has
+  // painted, so a slow connection never blocks the first screen or the load event.
+  const start3D = () => setTimeout(() => {
+    import('/assets/vendor/three.module.min.js').then((THREE) => {
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -474,7 +477,10 @@ canvas#scene.ready{visibility:visible}
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-  }).catch(() => {});
+    }).catch(() => {});
+  }, 200);
+  if (document.readyState === 'complete') start3D();
+  else window.addEventListener('load', start3D, { once: true });
 })();
 </script>
 </body>

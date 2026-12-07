@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script defer src="/assets/music.js?v=continuity"></script>
+<script defer src="/assets/music.js?v=default-on"></script>
 <link rel="stylesheet" href="/assets/peony-cursor.css?v=flower-only">
 <script defer src="/assets/peony-pointer.js?v=flower-navigation"></script>
 <meta charset="utf-8">
@@ -57,20 +57,24 @@
 
   /* —— 联系 —— */
   .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,7vw,106px);padding-top:clamp(40px,7vw,120px);border-top:1px solid rgba(245,239,226,.2);margin-top:clamp(64px,10vw,132px)}
-  .contact .lead{font-size:clamp(15px,1.35vw,19px);line-height:1.7;color:rgba(245,239,226,.82);margin:0 0 clamp(26px,3vw,42px);max-width:34em}
-  .contact dl{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:0 0 clamp(30px,4vw,48px)}
-  .contact dt{font-size:12px;letter-spacing:.06em;color:rgba(245,239,226,.6);margin-bottom:6px}
-  .contact dd{margin:0;font-size:16px}
-  .cline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:21px 0;border-bottom:1px solid rgba(245,239,226,.3);font-size:18px;color:var(--cream);transition:border-color .3s}
-  .cline svg{width:20px;height:20px;opacity:.8;flex:none;transition:transform .3s}
-  a.cline:hover{border-color:var(--cream)}
-  a.cline:hover svg{transform:translate(2px,-2px)}
-  .signline{font-size:15px;font-weight:500;letter-spacing:.02em;color:var(--cream);margin:0 0 4px;padding-top:6px}
-  .copybtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;text-align:left}
+  .contact-body{display:flex;flex-direction:column;gap:clamp(26px,3.4vw,40px)}
+  .kicker{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,239,226,.68);margin:0}
+  .contact .topic{margin:10px 0 0;font-size:clamp(19px,2vw,26px);letter-spacing:-.01em;line-height:1.35;color:var(--cream)}
+  .contact .sign{margin:0;display:flex;align-items:baseline;gap:10px;font-size:13px;letter-spacing:.04em;color:rgba(245,239,226,.8)}
+  .contact .sign b{font-weight:500;color:var(--cream);letter-spacing:.06em}
+  .contact .sign i{width:3px;height:3px;border-radius:50%;background:rgba(245,239,226,.4);align-self:center}
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));column-gap:clamp(24px,4vw,54px);border-top:1px solid rgba(245,239,226,.26)}
+  .link{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:14px;row-gap:7px;padding:17px 0 15px;border-bottom:1px solid rgba(245,239,226,.26);background:none;font:inherit;color:var(--cream);text-align:left;cursor:pointer;transition:border-color .3s}
+  .link .kicker{grid-column:1/-1}
+  .link .val{font-size:clamp(15px,1.35vw,18px);letter-spacing:.01em;line-height:1.35;overflow-wrap:anywhere}
+  .link svg{width:18px;height:18px;opacity:.75;flex:none;transition:transform .3s,opacity .3s}
+  .link:hover{border-color:var(--cream)}
+  .link:hover svg{opacity:1;transform:translate(2px,-2px)}
+  .copybtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
   .copybtn.done{color:var(--cream)}
 
   p{margin:14px 0;color:rgba(245,239,226,.92)}
-  .main .eyebrow,.main .big,.main p,.main .cline{text-shadow:0 1px 2px rgba(3,6,4,.95),0 2px 14px rgba(3,6,4,.9),0 0 44px rgba(3,6,4,.7)}
+  .main .eyebrow,.main .big,.main p,.main .link,.main .sign{text-shadow:0 1px 2px rgba(3,6,4,.95),0 2px 14px rgba(3,6,4,.9),0 0 44px rgba(3,6,4,.7)}
   a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
   .spin{position:fixed;right:clamp(22px,6vw,64px);top:50%;z-index:2;width:14px;height:14px;border-radius:50%;border:1px solid rgba(245,239,226,.35);border-top-color:rgba(245,239,226,.9);animation:spin .9s linear infinite;opacity:.5;transition:opacity .6s ease}
   .spin.gone{opacity:0}
@@ -88,7 +92,9 @@
     .row .bigcover{width:150px;bottom:calc(100% - 8px);right:50%;transform:translateX(50%) rotate(-6deg) scale(.9);transform-origin:50% 100%}
     .row.on .bigcover,.row:hover .bigcover{transform:translateX(50%) rotate(-6deg) scale(1)}
     .contact{grid-template-columns:1fr;gap:clamp(26px,6vw,44px)}
-    .cline{font-size:16px;padding:18px 0}
+    .links{border-top:0}
+    .link{padding:15px 0 13px}
+    .link svg{width:16px;height:16px}
   }
   @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
@@ -155,18 +161,20 @@
   </section>
 
   <section class="contact">
-    <div>
+    <div class="contact-head">
       <p class="eyebrow">Get in touch ↗</p>
       <h2 class="big">一起构建智能、有用且令人难忘的产品。</h2>
     </div>
-    <div>
-      <p class="lead">关于文章里的某个想法，或者你最近在折腾的东西，都欢迎来聊聊。</p>
-      <dl>
-        <div><dt>可以聊聊</dt><dd>产品、AI、写作和游戏</dd></div>
-      </dl>
-      <p class="signline">叶馨 · AI 产品经理</p>
-      <a class="cline" href="mailto:contact@yexinai.com"><span>邮箱 · contact@yexinai.com</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
-      <button type="button" class="cline copybtn" id="wxbtn"><span id="wxtext">微信 · yx1521427548</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,40H88A16,16,0,0,0,72,56V72H56a16,16,0,0,0-16,16V216a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,216H56V88H184Zm32-32H200V72H88V56H216Z"/></svg></button>
+    <div class="contact-body">
+      <div>
+        <p class="kicker">可以聊聊</p>
+        <p class="topic">产品、AI、写作和游戏</p>
+      </div>
+      <p class="sign"><b>叶馨</b><i aria-hidden="true"></i>AI 产品经理</p>
+      <div class="links">
+        <a class="link" href="mailto:contact@yexinai.com"><span class="kicker">邮箱</span><span class="val">contact@yexinai.com</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+        <button type="button" class="link copybtn" id="wxbtn" data-copy="yx1521427548"><span class="kicker">微信</span><span class="val" id="wxtext">yx1521427548</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,40H88A16,16,0,0,0,72,56V72H56a16,16,0,0,0-16,16V216a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,216H56V88H184Zm32-32H200V72H88V56H216Z"/></svg></button>
+      </div>
     </div>
   </section>
 </main>
@@ -195,9 +203,9 @@
 
   var wx=document.getElementById('wxbtn'), wxt=document.getElementById('wxtext');
   if(wx&&wxt){
-    var raw=wxt.textContent.replace(/^微信\s*·\s*/,'').trim();
+    var raw=(wx.getAttribute('data-copy')||wxt.textContent).trim();
     wx.addEventListener('click',function(){
-      var done=function(){wx.classList.add('done');wxt.textContent='微信 · '+raw+'（已复制）';setTimeout(function(){wxt.textContent='微信 · '+raw;wx.classList.remove('done')},1600)};
+      var done=function(){wx.classList.add('done');wxt.textContent=raw+' · 已复制';setTimeout(function(){wxt.textContent=raw;wx.classList.remove('done')},1600)};
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(raw).then(done,function(){})}else{
         var ta=document.createElement('textarea');ta.value=raw;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta);
       }

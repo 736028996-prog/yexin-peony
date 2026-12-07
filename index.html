@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script defer src="/assets/music.js?v=continuity"></script>
+<script defer src="/assets/music.js?v=default-on"></script>
 <link rel="stylesheet" href="/assets/peony-cursor.css?v=flower-only">
 <script defer src="/assets/peony-pointer.js?v=flower-navigation"></script>
 <meta charset="UTF-8">
@@ -233,23 +233,68 @@ if ('serviceWorker' in navigator) {
   const HANDS_TIMEOUT=90000;
   // Match the SIMD probe used by the bundled MediaPipe runtime.
   const simdProbe = new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,9,1,7,0,65,0,253,15,26,11]);
-  async function compactHandsRuntime() {
-    if (!window.DecompressionStream || !window.WebAssembly) return null;
-    const name = WebAssembly.validate(simdProbe)
-      ? 'hands_solution_simd_wasm_bin.wasm'
-      : 'hands_solution_wasm_bin.wasm';
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 55000);
-    try {
-      const response = await fetch(HANDS_BASE + name + '.gz', { signal: controller.signal });
-      if (!response.ok || !response.body) return null;
-      const bytes = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-      return { name, url: URL.createObjectURL(new Blob([bytes], { type: 'application/wasm' })) };
-    } catch {
-      return null;
-    } finally {
-      clearTimeout(timer);
+  let handsSIMD=false;
+  try{handsSIMD=WebAssembly.validate(simdProbe);}catch{}
+  // 手势模型全部组件约 5 MB。GitHub Pages 的 HTTP 缓存只有 10 分钟，所以下载完存进 IndexedDB，
+  // 之后每次打开直接读本机硬盘，完全不走网络。
+  const HANDS_DB='yexinai-hands-files-v2';
+  const handsFiles=[
+    handsSIMD?'hands_solution_simd_wasm_bin.js':'hands_solution_wasm_bin.js',
+    handsSIMD?'hands_solution_simd_wasm_bin.wasm':'hands_solution_wasm_bin.wasm',
+    'hands_lite_assets_loader.js','hands_lite_assets.data','hands.binarypb','hand_landmark_lite.tflite'
+  ];
+  const handsBlobs=new Map();
+  let handsSaved=0;
+  function openHandsDB(){
+    return new Promise((resolve,reject)=>{
+      const open=indexedDB.open(HANDS_DB,1);
+      open.onupgradeneeded=()=>{const db=open.result;if(!db.objectStoreNames.contains('files'))db.createObjectStore('files');};
+      open.onsuccess=()=>resolve(open.result);
+      open.onerror=()=>reject(open.error);
+    });
+  }
+  async function idbRead(key){
+    try{
+      const db=await openHandsDB();
+      return await new Promise((resolve,reject)=>{
+        const req=db.transaction('files','readonly').objectStore('files').get(key);
+        req.onsuccess=()=>resolve(req.result||null);
+        req.onerror=()=>reject(req.error);
+      });
+    }catch{return null;}
+  }
+  async function idbWrite(key,value){
+    try{
+      const db=await openHandsDB();
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction('files','readwrite');
+        tx.objectStore('files').put(value,key);
+        tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+      });
+    }catch{}
+  }
+  const handsMime=name=>name.endsWith('.wasm')?'application/wasm':name.endsWith('.js')?'text/javascript':'application/octet-stream';
+  async function readHandsBytes(name){
+    const stored=await idbRead(name);
+    if(stored)return stored;
+    const response=await fetch(HANDS_BASE+name);
+    if(!response.ok)throw Error('模型组件下载失败：'+name);
+    const bytes=await response.arrayBuffer();
+    idbWrite(name,bytes);
+    return bytes;
+  }
+  async function prepareHandsFiles(){
+    if(!window.indexedDB)throw Error('浏览器不支持本地模型存储');
+    for(const name of handsFiles){
+      if(handsBlobs.has(name))continue;
+      const bytes=await readHandsBytes(name);
+      handsBlobs.set(name,URL.createObjectURL(new Blob([bytes],{type:handsMime(name)})));
+      handsSaved++;
     }
+  }
+  function locateHandsFile(file){
+    if(file==='hands_solution_packed_assets_loader.js')file='hands_lite_assets_loader.js';
+    return handsBlobs.get(file)||HANDS_BASE+file;
   }
   function loadHands(){
     if(window.Hands)return Promise.resolve();
@@ -268,51 +313,50 @@ if ('serviceWorker' in navigator) {
     });
   }
   let modelRequest;
+  window.yexHandsStatus='idle';
   function warmHands(){
     if(!modelRequest){
-      const request=Promise.all([loadHands(),compactHandsRuntime()]).then(async([,runtime])=>{
-        const candidate=new window.Hands({
-          locateFile:file=>runtime?.name===file
-            ? runtime.url
-            : HANDS_BASE+(file==='hands_solution_packed_assets_loader.js'?'hands_lite_assets_loader.js':file)
-        });
+      window.yexHandsStatus='loading';
+      const request=(async()=>{
+        await Promise.all([loadHands(),prepareHandsFiles()]);
+        const candidate=new window.Hands({locateFile:locateHandsFile});
         candidate.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.65,minTrackingConfidence:.6});
         try{
           await candidate.initialize();
+          window.yexHandsStatus='ready';
           return candidate;
         }catch(error){
+          window.yexHandsStatus='error';
           Promise.resolve(candidate.close()).catch(()=>{});
           throw error;
-        }finally{
-          if(runtime)URL.revokeObjectURL(runtime.url);
         }
-      }).catch(error=>{
+      })().catch(error=>{
         if(modelRequest===request)modelRequest=null;
+        if(window.yexHandsStatus!=='ready')window.yexHandsStatus='error';
         throw error;
       });
       modelRequest=request;
     }
     return modelRequest;
   }
-  // 开场视频先跑起来再下载模型，两者不抢带宽（模型约 5 MB）。
+  // 开场视频先跑起来再下载模型，两者不抢带宽（模型约 5 MB，只需下载一次）。
   const filmReady=new Promise(resolve=>{
     let done=false;const finish=()=>{if(done)return;done=true;resolve();};
     el.video.addEventListener('loadeddata',finish,{once:true});
     el.video.addEventListener('error',finish,{once:true});
     setTimeout(finish,6000);
   });
-  // 等缓存层就绪再预下载，保证首次下载能进缓存；之后打开直接命中，约 0.3 秒起好。
-  const cacheReady=('serviceWorker' in navigator&&navigator.serviceWorker.ready)
-    ?Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,2500))])
-    :Promise.resolve();
-  // Start the model download without starting the webcam or asking for permission.
-  Promise.all([filmReady,cacheReady]).then(()=>{if(!document.hidden&&!hands&&!cameraStarting)warmHands().catch(()=>{});});
+  // 先下到本机再启动识别：第二次打开不再有任何模型请求。
+  filmReady.then(()=>{if(!document.hidden&&!hands&&!cameraStarting)warmHands().catch(()=>{});});
   async function prepareHands(generation){
     const started=performance.now();
     const showLoading=()=>{
       if(generation!==cameraGeneration)return;
       const elapsed=Math.floor((performance.now()-started)/1000);
-      status('正在准备手势识别 · 已等 '+elapsed+' 秒，也可以直接拖动滑块');
+      const where=handsSaved<handsFiles.length
+        ? '正在下载手势模型 '+handsSaved+'/'+handsFiles.length+'（只需一次）'
+        : '手势模型已存在本机';
+      status(where+' · 已等 '+elapsed+' 秒，也可以直接拖动滑块');
     };
     $('trackingInfo').textContent='摄像头已获授权 · 正在加载手势模型';
     showLoading();

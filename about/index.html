@@ -98,10 +98,6 @@ try{
     function(){document.getElementById('loader').classList.add('gone')},
     function(){});
   window.__valley=valley;
-  /* 鼠标移到正文上时，镜头缓缓停下、花散开（原版的 hover 转场） */
-  const main=document.querySelector('.main');
-  main.addEventListener('pointerenter',function(){valley.startHoverTransition()});
-  main.addEventListener('pointerleave',function(){valley.stopHoverTransition()});
 }catch(e){
   document.getElementById('loader').classList.add('gone');
   document.body.style.background='radial-gradient(120% 90% at 50% 40%,#0b1710,#050907 70%)';

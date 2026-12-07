@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;font-weight:400}button,input{font:inherit}button{color:inherit;background:none;border:0;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:1px solid #9a706e;outline-offset:6px}button:disabled{opacity:.4;cursor:wait}[hidden]{display:none!important}
 .scene{min-height:100svh;display:grid;grid-template-columns:1fr min(54vw,76svh,820px) 1fr;align-items:center;padding:100px 6vw 130px;isolation:isolate;overflow:hidden}
 .title{font-family:Didot,"Bodoni MT","Times New Roman",serif;font-size:clamp(26px,3vw,53px);font-weight:400;line-height:1.2;letter-spacing:-.045em;margin:0;white-space:nowrap;z-index:2}.botanical{justify-self:end;z-index:2;white-space:nowrap}.botanical strong{display:block;font-family:"Songti SC",SimSun,serif;font-size:21px;font-weight:400;letter-spacing:.32em;margin-bottom:16px}.botanical span{font-size:10px;letter-spacing:.15em;color:var(--muted)}
-.flower{position:relative;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:ew-resize;user-select:none;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle at center,#000 0%,#000 43%,rgba(0,0,0,.94) 49%,transparent 68%);mask-image:radial-gradient(circle at center,#000 0%,#000 43%,rgba(0,0,0,.94) 49%,transparent 68%)}
+.flower{position:relative;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:ew-resize;user-select:none;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle closest-side,#000 84%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 84%,transparent 100%)}
 .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.stills{position:absolute;inset:0}.stills img{will-change:transform,opacity}.placeholder{position:absolute;inset:20%;border:1px solid var(--line);border-radius:50%;display:grid;place-content:center;text-align:center;font-size:11px;letter-spacing:.15em;line-height:2.3;color:var(--muted)}
 .top{position:fixed;top:32px;left:36px;right:36px;display:flex;justify-content:space-between;align-items:start;z-index:5;pointer-events:none}.top>*{pointer-events:auto}.readout{font-size:10px;letter-spacing:.12em;color:var(--muted)}.readout b{font-weight:400;color:var(--ink);margin-right:20px}.readout output{margin-left:24px;font-variant-numeric:tabular-nums;display:inline-block;min-width:36px}.hairline{margin-top:14px;width:160px;height:1px;background:var(--line)}.hairline i{display:block;height:1px;background:#9a706e;width:calc(var(--bloom)*100%)}.toggle{font-size:10px;letter-spacing:.1em;padding:0 0 8px;border-bottom:1px solid var(--line)}
 .bottom{position:fixed;bottom:33px;left:50%;transform:translateX(-50%);width:min(450px,calc(100% - 48px));text-align:center;z-index:4}.status{font-size:11px;color:var(--muted);line-height:1.8;margin:0 0 18px;min-height:20px;letter-spacing:.06em}.status .dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:#a5807c;margin:0 8px 2px 0}.controls{display:flex;align-items:center;gap:18px;justify-content:center;font-size:10px;letter-spacing:.12em;color:var(--muted)}input[type=range]{width:200px;max-width:46vw;height:18px;accent-color:#a5807c;background:transparent;cursor:ew-resize}input[type=range]{appearance:none;-webkit-appearance:none}input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--line)}input[type=range]::-webkit-slider-thumb{appearance:none;width:7px;height:7px;border-radius:50%;background:#a5807c;margin-top:-3px}input[type=range]::-moz-range-track{height:1px;background:var(--line)}input[type=range]::-moz-range-thumb{width:7px;height:7px;border:0;background:#a5807c}
@@ -121,8 +121,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     img.onerror=()=>{loaded[key]=false;img.hidden=true;reportAssets();};
     img.src=src;
   }
-  const bud = "/assets/bud.jpg";
-  const bloom = "/assets/bloom.jpg";
+  const bud = "/assets/bud-video.webp";
+  const bloom = "/assets/bloom-video.webp";
   if (bud) loadImage('start',bud);
   if (bloom) loadImage('end',bloom);
   reportAssets();
@@ -313,11 +313,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     document.documentElement.style.setProperty('--bloom',progress);
     $('percent').textContent=Math.round(progress*100)+'%';
     if(document.activeElement!==el.slider)el.slider.value=progress;
-    const blend=smoothstep(progress);
+    // The default poster is one frame from the video, without double exposure.
+    const blend = preferImages ? smoothstep(progress) : Number(progress >= .5);
     el.start.style.opacity=loaded.end?1-blend:1;
     el.end.style.opacity=loaded.start?blend:1;
-    el.start.style.transform=`scale(${1+progress*.16})`;
-    el.end.style.transform=`scale(${.83+progress*.17})`;
+    el.start.style.transform=preferImages?`scale(${1+progress*.16})`:'';
+    el.end.style.transform=preferImages?`scale(${.83+progress*.17})`:'';
     // 手势模式直接绘制已解码的视频帧，避免摄像头推理时频繁跳转视频。
     const useGestureFrames = inputMode==='camera' && !preferImages && gestureContext &&
       gestureSheets.every(sheet => sheet.complete && sheet.naturalWidth > 0);

@@ -6,47 +6,16 @@
 <meta name="theme-color" content="#f5f3ee">
 <title>项目 — 叶馨</title>
 <style>
-  :root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;display:flex;flex-direction:column}
-  a{color:inherit;text-decoration:none}
-  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}
-  .brand{font-size:15px;letter-spacing:.34em;text-decoration:none}
-  nav{display:flex;gap:22px;flex-wrap:wrap}
-  nav a{font-size:13px;letter-spacing:.16em;text-decoration:none;opacity:.68;padding-bottom:3px}
-  nav a:hover{opacity:1}
-  nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
-  main{flex:1;width:min(720px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(48px,9vw,104px) 0 clamp(56px,8vw,96px)}
-  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:.06em;margin:0 0 10px}
-  .lede{color:var(--muted);font-size:14px;letter-spacing:.14em;margin:0 0 clamp(34px,6vw,56px)}
-  h2{font-weight:500;font-size:15px;letter-spacing:.18em;margin:44px 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-  p{margin:14px 0}
-  .project{border-top:1px solid var(--line);padding-top:26px}
-  .project + .project{margin-top:64px}
-  .project-actions{display:flex;gap:12px;flex-wrap:wrap}
-  .flower-preview{position:relative;min-height:280px;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden}
-  .flower-preview img{width:52%;max-width:290px;mix-blend-mode:multiply}
-  .flower-preview .preview-title{font-size:clamp(23px,4vw,34px);margin:0}
-  @media(max-width:480px){.flower-preview{padding:20px;min-height:220px}.flower-preview img{width:48%}}
-  .project-meta{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:11px;letter-spacing:.12em}
-  .preview{margin:22px 0 28px;padding:clamp(24px,5vw,44px);background:#ebe8df;border:1px solid var(--line);border-radius:3px}
-  .preview-label{margin:0 0 20px;font-size:11px;letter-spacing:.14em;color:#777267}
-  .preview-title{font-family:"Songti SC",SimSun,serif;font-size:clamp(25px,5vw,36px);line-height:1.5;margin:0 0 28px;font-weight:400}
-  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#726d63}
-  .flow span{padding:7px 12px;background:#f5f3ee;border:1px solid #d8d2c6;border-radius:3px}
-  .flow b{font-weight:400;color:#999183}
-  .project h2{font-family:"Songti SC",SimSun,serif;font-size:26px;font-weight:400;letter-spacing:.04em;border:0;padding:0;margin:0 0 10px}
-  .description{max-width:590px;margin:0;color:#726d65;font-size:14px;line-height:1.95}
-  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 26px;list-style:none;padding:0}
-  .tags li{font-size:11px;color:#817b70;border:1px solid var(--line);padding:2px 9px;border-radius:2px}
-  .demo-link{display:inline-flex;align-items:center;gap:24px;padding:10px 17px;border:1px solid #a9a294;border-radius:2px;font-size:13px;transition:background .2s}
-  .demo-link:hover{background:#e8e3d8}
-  .demo-note{color:var(--muted);font-size:12px;margin:12px 0 0}
-  @media(prefers-reduced-motion:reduce){.demo-link{transition:none}}
-  .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}
-  .intro-link:hover{opacity:1}
-  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-  @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.brand{font-size:13px}}
+:root{color-scheme:light;--paper:#f5f3ee;--ink:#3a3733;--muted:#8b877f;--line:#dcd7cd}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:12px;padding:clamp(22px,4vw,44px) clamp(22px,6vw,64px) 0}.intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.66}nav{display:flex;gap:22px;flex-wrap:wrap}nav a{font-size:13px;letter-spacing:.16em;opacity:.68;padding-bottom:3px}nav a:hover,.intro-link:hover{opacity:1}nav a[aria-current=page]{opacity:1;border-bottom:1px solid currentColor}
+main{width:min(1440px,100% - 2*clamp(22px,5vw,64px));margin:0 auto;padding:64px 0 88px}h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(30px,4vw,44px);letter-spacing:.06em;margin:0}.lede{color:var(--muted);font-size:12px;letter-spacing:.14em;margin:6px 0 30px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}.filter{border:1px solid var(--line);border-radius:99px;padding:7px 18px;color:#817b72;background:transparent;font-size:13px}.filter span{margin-left:8px;font-size:11px}.filter[aria-pressed=true]{border-color:#8b786d;background:#ece6dc;color:var(--ink)}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:stretch}.project{min-width:0;padding:10px;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;background:transparent;transition:border-color .2s}.project:hover{border-color:#aaa092}.cover{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#ebe8df}.cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}.cover:hover img{transform:scale(1.025)}
+.project-body{padding:23px 14px 16px;display:flex;flex:1;flex-direction:column}.meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 14px}.number{font-size:11px;letter-spacing:.14em;color:var(--muted);padding-right:10px;margin-right:2px;border-right:1px solid var(--line)}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:11px;color:#817b72;white-space:nowrap}.tag.category{color:#956a4a;border-color:#c7aa90;background:#eee4d9}.project:nth-child(2) .tag.category{color:#946376;border-color:#cdaab7;background:#f0e5e9}.project:nth-child(3) .tag.category{color:#526f82;border-color:#a3b7c5;background:#e5ebef}
+h2{font-family:"Songti SC",SimSun,serif;font-size:clamp(22px,2.1vw,29px);font-weight:400;line-height:1.5;margin:0 0 12px;letter-spacing:.015em}.description{font-size:14px;line-height:1.9;color:#79746c;margin:0 0 22px}.project-actions{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}.demo-link{font-size:12px;padding-bottom:3px;border-bottom:1px solid transparent}.demo-link:hover{border-color:currentColor}.note{font-size:11px;color:var(--muted);line-height:1.7;margin:12px 0 0}.result-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}a:focus-visible,button:focus-visible{outline:2px solid #9a706e;outline-offset:5px}
+@media(max-width:760px){.project-grid{grid-template-columns:1fr;gap:24px}main{padding-top:42px}.bar{grid-template-columns:auto 1fr;align-items:center}nav{justify-content:flex-end;gap:14px}nav a{font-size:12px;letter-spacing:.08em}.intro-link{font-size:11px}.project-body{padding:19px 12px 13px}h2{font-size:24px}.filters{gap:8px}.filter{padding:6px 13px}.cover{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.project,.cover img{transition:none}}
 </style>
 </head>
 <body>
@@ -60,56 +29,49 @@
   </nav>
 </header>
 <main>
-  <h1>项目</h1>
-  <p class="lede">在做的事 · WORK</p>
-
-  <article class="project" aria-labelledby="project-video-title">
-    <div class="project-meta"><span>01 / 百搭剪辑</span><span>AI · 视频工具</span></div>
-    <div class="preview" aria-label="项目流程预览：长录像、AI 剪辑、短视频、发布与复盘">
-      <p class="preview-label">百搭剪辑 · 从素材到成片</p>
-      <p class="preview-title">把录像扔进去，<br>让想法变成短视频。</p>
-      <div class="flow" aria-hidden="true"><span>长录像</span><b>→</b><span>AI 剪辑</span><b>→</b><span>短视频</span><b>→</b><span>发布与复盘</span></div>
-    </div>
-    <h2 id="project-video-title">百搭剪辑</h2>
-    <p class="description">从一段长录像出发，用 AI 完成转写、片段筛选、剪辑、文案和封面制作，再连接定时发布与数据复盘。把重复的工作交给工具，把挑选与确认留给自己。</p>
-    <ul class="tags" aria-label="项目特点"><li>AI 自动剪辑</li><li>人机协作</li><li>本地运行</li></ul>
-    <a class="demo-link" href="/projects/baida-clip/" target="_blank" rel="noopener noreferrer">查看项目演示 <span aria-hidden="true">↗</span></a>
-    <p class="demo-note">新窗口打开项目介绍与流程演示，完整工具需在本地运行。</p>
-  </article>
-  <article class="project" aria-labelledby="project-peony-title">
-    <div class="project-meta"><span>02 / In full bloom</span><span>手势 · 交互实验</span></div>
-    <div class="preview flower-preview">
-      <div><p class="preview-label">牡丹 · 手势开合</p><p class="preview-title">手心一开，<br>一朵花盛放。</p></div>
-      <img src="/assets/bloom-video.webp" alt="盛开的浅粉色牡丹" loading="lazy" width="1600" height="1600">
-    </div>
-    <h2 id="project-peony-title">In full bloom · 牡丹手势交互</h2>
-    <p class="description">从个站开场生长出来的交互实验。开启摄像头，用张手与握拳控制牡丹绽放；也可以拖动滑块、左右拖动或用滚轮，慢慢看一朵花开。手势识别在浏览器内完成。</p>
-    <ul class="tags" aria-label="项目特点"><li>手势识别</li><li>视频交互</li><li>浏览器内处理</li><li>代码开源</li></ul>
-    <div class="project-actions">
-      <a class="demo-link" href="https://736028996-prog.github.io/peony-gesture/" target="_blank" rel="noopener noreferrer">体验花开 <span aria-hidden="true">↗</span></a>
-      <a class="demo-link" href="https://github.com/736028996-prog/peony-gesture" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
-    </div>
-    <p class="demo-note">开启手势需允许摄像头访问；无需摄像头也能手动体验。</p>
-  </article>
-
-  <article class="project" aria-labelledby="project-litigation-title">
-    <div class="project-meta"><span>03 / 证目</span><span>法律科技 · 产品原型</span></div>
-    <div class="preview" style="background:#e9edf1;border-color:#d2dae2">
-      <p class="preview-label">证目 · 诉讼工作台</p>
-      <p class="preview-title">让材料有序，<br>让证据形成脉络。</p>
-      <div class="flow" aria-label="工作流"><span>案件材料</span><b>→</b><span>证据链</span><b>→</b><span>庭审策略</span></div>
-    </div>
-    <h2 id="project-litigation-title">证目 · 律所诉讼证据与策略工作台</h2>
-    <p class="description">把案件材料、证据链和庭审策略放进同一个工作台。通过可交互原型，体验材料脱敏、证据库检索、案件时间线、质证意见与庭前新证据应对，探索律所诉讼工作的组织方式。</p>
-    <ul class="tags" aria-label="项目特点"><li>案件管理</li><li>证据链</li><li>庭审策略</li><li>交互原型</li></ul>
-    <div class="project-actions">
-      <a class="demo-link" href="https://736028996-prog.github.io/litigation-workbench/" target="_blank" rel="noopener noreferrer">手机端演示 <span aria-hidden="true">↗</span></a>
-      <a class="demo-link" href="https://736028996-prog.github.io/litigation-workbench/web.html" target="_blank" rel="noopener noreferrer">网页端演示 <span aria-hidden="true">↗</span></a>
-      <a class="demo-link" href="https://github.com/736028996-prog/litigation-workbench" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
-    </div>
-    <p class="demo-note">使用示例数据的前端演示，未连接真实 AI 服务；进入后可选择“演示账号一键登录”。</p>
-  </article>
-
+<h1>项目</h1><p class="lede">在做的事 · WORK</p>
+<div class="filters" role="group" aria-label="项目分类">
+<button class="filter" data-filter="all" aria-pressed="true">全部<span>3</span></button>
+<button class="filter" data-filter="workbench" aria-pressed="false">工作台<span>2</span></button>
+<button class="filter" data-filter="interaction" aria-pressed="false">交互实验<span>1</span></button>
+</div>
+<p class="result-count" role="status" id="resultCount">显示全部 3 个项目</p>
+<div class="project-grid">
+<article class="project" data-category="workbench" aria-labelledby="title-baida-clip">
+<a class="cover" href="/projects/baida-clip/" target="_blank" rel="noopener noreferrer" aria-label="打开百搭剪辑 · AI 视频剪辑工作流演示"><img src="/assets/projects/baida-clip.png" alt="百搭剪辑 · AI 视频剪辑工作流界面预览" width="1440" height="900"></a>
+<div class="project-body">
+<div class="meta"><span class="number">01</span><span class="tag category">AI 剪辑工作台</span><span class="tag">人机协作</span><span class="tag">本地运行</span></div>
+<h2 id="title-baida-clip"><a href="/projects/baida-clip/" target="_blank" rel="noopener noreferrer">百搭剪辑 · AI 视频剪辑工作流</a></h2>
+<p class="description">从长录像转写、挑片段到剪辑、文案与封面，再连接定时发布和数据复盘，把重复工作交给工具。</p>
+<div class="project-actions"><a class="demo-link" href="/projects/baida-clip/" target="_blank" rel="noopener noreferrer">查看演示 <span aria-hidden="true">↗</span></a><a class="demo-link" href="https://github.com/736028996-prog/baida-clip" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a></div><p class="note">完整工具需在本地运行。</p>
+</div></article>
+<article class="project" data-category="interaction" aria-labelledby="title-peony-gesture">
+<a class="cover" href="https://736028996-prog.github.io/peony-gesture/" target="_blank" rel="noopener noreferrer" aria-label="打开In full bloom · 牡丹手势交互演示"><img src="/assets/projects/peony-gesture.png" alt="In full bloom · 牡丹手势交互界面预览" width="1440" height="900"></a>
+<div class="project-body">
+<div class="meta"><span class="number">02</span><span class="tag category">交互实验</span><span class="tag">手势识别</span><span class="tag">视频控制</span></div>
+<h2 id="title-peony-gesture"><a href="https://736028996-prog.github.io/peony-gesture/" target="_blank" rel="noopener noreferrer">In full bloom · 牡丹手势交互</a></h2>
+<p class="description">用张手与握拳控制一朵牡丹绽放。摄像头捕捉手势，花朵回应动作，也能用滑块、拖动与滚轮慢慢看花开。</p>
+<div class="project-actions"><a class="demo-link" href="https://736028996-prog.github.io/peony-gesture/" target="_blank" rel="noopener noreferrer">体验花开 <span aria-hidden="true">↗</span></a><a class="demo-link" href="https://github.com/736028996-prog/peony-gesture" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a></div><p class="note">手势模式需允许摄像头访问，识别在浏览器内完成。</p>
+</div></article>
+<article class="project" data-category="workbench" aria-labelledby="title-litigation-workbench">
+<a class="cover" href="https://736028996-prog.github.io/litigation-workbench/" target="_blank" rel="noopener noreferrer" aria-label="打开证目 · 律所诉讼证据与策略工作台演示"><img src="/assets/projects/litigation-workbench.png" alt="证目 · 律所诉讼证据与策略工作台界面预览" width="1440" height="900" loading="lazy"></a>
+<div class="project-body">
+<div class="meta"><span class="number">03</span><span class="tag category">诉讼工作台</span><span class="tag">证据链</span><span class="tag">交互原型</span></div>
+<h2 id="title-litigation-workbench"><a href="https://736028996-prog.github.io/litigation-workbench/" target="_blank" rel="noopener noreferrer">证目 · 律所诉讼证据与策略工作台</a></h2>
+<p class="description">把案件材料、证据链与庭审策略放进同一个工作台，体验材料脱敏、证据检索、时间线和庭前新证据应对。</p>
+<div class="project-actions"><a class="demo-link" href="https://736028996-prog.github.io/litigation-workbench/" target="_blank" rel="noopener noreferrer">手机端演示 <span aria-hidden="true">↗</span></a><a class="demo-link" href="https://736028996-prog.github.io/litigation-workbench/web.html" target="_blank" rel="noopener noreferrer">网页端演示 <span aria-hidden="true">↗</span></a><a class="demo-link" href="https://github.com/736028996-prog/litigation-workbench" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a></div><p class="note">使用示例数据的前端演示，未连接真实 AI 服务。</p>
+</div></article>
+</div>
 </main>
+<script>
+const filters=document.querySelectorAll('[data-filter]');
+const cards=document.querySelectorAll('[data-category]');
+filters.forEach(button=>button.addEventListener('click',()=>{
+ const filter=button.dataset.filter;let count=0;
+ filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ cards.forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter;if(!card.hidden)count++;});
+ document.getElementById('resultCount').textContent=`显示 ${count} 个项目`;
+}));
+</script>
 </body>
 </html>

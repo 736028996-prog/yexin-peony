@@ -14,7 +14,7 @@
   }
   const focus = (canvas.dataset.focus || '.5,.5').split(',').map(Number);
   // instant poster: the still image shows until the first animated frame is ready (and stays if WebGL2 is missing)
-  canvas.style.background = `url(${base}scene.jpg) ${focus[0] * 100}% ${100 - focus[1] * 100}% / cover no-repeat`;
+  canvas.style.background = `url(${base}scene.jpg?v=sand) ${focus[0] * 100}% ${100 - focus[1] * 100}% / cover no-repeat`;
   const gl = canvas.getContext('webgl2', { antialias:false, alpha:false });
   if (!gl) return;
   addEventListener('pagehide', () => { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); });   /* free the GPU context when the page/iframe goes away */
@@ -167,7 +167,7 @@ void main(){
   new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(canvas);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  Promise.all([load(PV ? 'scene_s.jpg' : 'scene.jpg', 0), load(null, 1), load(null, 2)]).then(([im]) => {
+  Promise.all([load(PV ? 'scene_s.jpg' : 'scene.jpg?v=sand', 0), load(null, 1), load(null, 2)]).then(([im]) => {
     if (!im) return;
     gl.uniform1f(uia, im.width / im.height);
     gl.uniform2f(uo, focus[0], focus[1]);

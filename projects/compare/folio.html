@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>项目 — 叶馨</title>
+<style>
+:root{color-scheme:dark;--paper:#000;--ink:#fff;--muted:#8d8a85;--accent:#b8a58a;--line:#ffffff26}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.6 Inter,"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:"Libre Caslon Display",LibreCaslonDisplay,"Songti SC",SimSun,serif;font-weight:400}
+
+/* nav */
+.nav{position:fixed;z-index:6;left:6vw;right:6vw;top:3.4vh;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:max(11px,.78vw);letter-spacing:.02em;opacity:0;transform:translateY(-1.2vh);animation:navIn 900ms cubic-bezier(.2,.8,.2,1) 700ms forwards}
+.brand{display:flex;align-items:center;gap:.7vw}
+.mark{width:2.1vw;height:2.4vw;min-width:24px;min-height:27px;border-radius:3px;background:var(--accent);position:relative;display:block}
+.mark::after{content:"";position:absolute;left:32%;top:18%;width:24%;height:64%;background:#16120d;border-radius:1px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:max(16px,1.4vw);letter-spacing:.01em}
+.brand-sub{font-size:max(8px,.6vw);color:#ffffffb3;letter-spacing:.08em}
+.links{display:flex;gap:2.2vw;align-items:center}
+.links a,.links button{opacity:.8;transition:opacity .25s}
+.links a:hover,.links button:hover,.links a[aria-current]{opacity:1}
+.pill{border-radius:.4vw;padding:.55vw 1vw;background:#fff;color:#000;transition:transform .2s}
+.pill:hover{transform:translateY(-1px)}
+
+/* wordmark */
+.wordmark{position:fixed;z-index:1;left:0;right:0;top:0;height:100%;display:flex;align-items:flex-start;justify-content:center;pointer-events:none;opacity:0}
+.wordmark span{display:block;font-size:min(44vh,30vw);line-height:.78;letter-spacing:-.02em;margin-top:calc(44vh - min(44vh,30vw)*.8);color:#fff}
+
+/* project name row */
+.row{position:fixed;z-index:3;left:0;right:0;top:46vh;display:flex;justify-content:center;align-items:center;gap:2.1vw;flex-wrap:wrap;padding:0 8vw;font-size:max(10px,.74vw);letter-spacing:.06em;opacity:0;transform:translateY(1.2vh);animation:rowIn 900ms cubic-bezier(.2,.8,.2,1) 850ms forwards}
+.row button{opacity:.55;transition:opacity .25s,transform .25s;padding:4px 2px}
+.row button:hover,.row button[aria-current]{opacity:1}
+.row button i{font-style:normal;color:#ffffff59;margin-right:.55em;font-size:.86em}
+
+/* canvas */
+canvas#scene{position:fixed;inset:0;z-index:2;display:block;width:100%;height:100%;touch-action:pan-y}
+
+/* footer bits */
+.hint{position:fixed;z-index:5;left:6vw;bottom:3.2vh;font-size:max(10px,.68vw);color:#ffffff80;letter-spacing:.06em;pointer-events:none}
+.current{position:fixed;z-index:5;right:6vw;bottom:3.2vh;text-align:right;pointer-events:none}
+.current b{display:block;font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:max(17px,1.35vw);letter-spacing:.04em}
+.current span{font-size:max(9px,.62vw);color:#ffffff7a;letter-spacing:.12em}
+.compare-switch{position:fixed;z-index:7;top:calc(3.4vh + 58px);right:6vw;display:flex;gap:12px;align-items:center;padding:7px 12px;border:1px solid #ffffff1f;background:#000000a6;backdrop-filter:blur(12px);font-size:10px;letter-spacing:.1em;color:#ffffffb3}
+.compare-switch a[aria-current]{border-bottom:1px solid currentColor;color:#fff}
+
+/* static fallback */
+.fallback{position:fixed;inset:0;z-index:9;display:none;place-content:center;padding:12vw;background:#000;text-align:center}
+.fallback h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:26px;margin:0 0 18px}
+.fallback ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px}
+.fallback .off{display:none}
+body.no-webgl .fallback{display:grid}
+body.no-webgl .row,body.no-webgl .hint{display:none}
+
+@keyframes navIn{to{opacity:1;transform:none}}
+@keyframes rowIn{to{opacity:1;transform:none}}
+
+@media (max-width:760px){
+  .nav{left:5vw;right:5vw;top:2.5vh}
+  .links{display:none}
+  .wordmark span{font-size:36vw;margin-top:14vh}
+  .row{top:40vh;gap:16px;font-size:12px;padding:0 7vw}
+  .compare-switch{top:auto;bottom:9vh;right:5vw;left:auto}
+  .hint{left:5vw;bottom:14vh;max-width:70vw;line-height:1.7}
+  .current{right:5vw;bottom:3.4vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .nav,.row{animation-duration:1ms;animation-delay:0ms}
+  .links a,.links button,.row button,.pill{transition:none}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<nav class="nav" aria-label="网站导航">
+  <a class="brand" href="/home/">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-text"><span class="brand-name serif">叶馨</span><span class="brand-sub">SELECTED WORK</span></span>
+  </a>
+  <div class="links">
+    <a href="/home/">首页</a>
+    <a href="/projects/" aria-current="page">项目</a>
+    <a href="/articles/">文章</a>
+    <a href="/about/">关于我</a>
+    <a class="pill" href="mailto:hi@yexinai.com">聊聊合作</a>
+  </div>
+</nav>
+
+<h1 class="wordmark" aria-label="项目"><span class="serif">Works</span></h1>
+
+<div class="row" id="row" role="group" aria-label="按项目名称选择"></div>
+
+<canvas id="scene"></canvas>
+
+<p class="hint" id="hint">移动指针，让书本升起 · 点击书本打开项目</p>
+<div class="current"><b id="curName">百搭剪辑</b><span id="curCat">AI 剪辑工作台</span></div>
+
+<aside class="compare-switch" aria-label="比较项目页版本">
+  <span>比较版本</span>
+  <a href="/projects/compare/folio.html" aria-current="page">立本书架</a>
+  <a href="/projects/">环形</a>
+  <a href="/projects/compare/orbit.html">粒子</a>
+  <a href="/projects/compare/stack.html">叠卡</a>
+</aside>
+
+<div class="fallback">
+  <h2>项目</h2>
+  <ul id="fallbackList"></ul>
+  <p style="margin-top:22px;font-size:12px;color:#8d8a85">当前浏览器无法加载 3D 展示，以上为项目入口。</p>
+</div>
+
+<script>
+window.PROJECTS = [
+  {id:"baida-clip", name:"百搭剪辑", full:"AI 视频剪辑工作流", category:"AI 剪辑工作台", cover:"/assets/projects/baida-clip.png", demo:"/projects/baida-clip/", spine:"#2c3f52", ink:"#f4efe4"},
+  {id:"peony-gesture", name:"In full bloom", full:"牡丹手势交互", category:"交互实验", cover:"/assets/projects/peony-gesture.png", demo:"https://736028996-prog.github.io/peony-gesture/", spine:"#6d2b3d", ink:"#f7ece9"},
+  {id:"litigation-workbench", name:"证目", full:"律所诉讼证据与策略工作台", category:"诉讼工作台", cover:"/assets/projects/litigation-workbench.png", demo:"https://736028996-prog.github.io/litigation-workbench/web.html", spine:"#1f3f4d", ink:"#eef2f4"},
+  {id:"kaka", name:"咔卡", full:"像素农场饮食陪伴", category:"饮食陪伴概念", cover:"/assets/projects/kaka.png", demo:"/projects/kaka/", spine:"#59632f", ink:"#f6f4e6"}
+];
+</script>
+<script>
+(function(){
+  const list = window.PROJECTS.filter(p => p && p.name);
+  const fb = document.getElementById('fallbackList');
+  list.forEach(p => {
+    const li = document.createElement('li');
+    li.innerHTML = '<a href="'+p.demo+'">'+p.name+' · '+p.full+' ↗</a>';
+    fb.appendChild(li);
+  });
+
+  const row = document.getElementById('row');
+  const curName = document.getElementById('curName');
+  const curCat = document.getElementById('curCat');
+  const canvas = document.getElementById('scene');
+
+  if (window.innerWidth <= 760) {
+    document.getElementById('hint').textContent = '轻触书本打开项目 · 左右滑动转动书架';
+  }
+
+  function supported(){
+    try {
+      const c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+    } catch(e){ return false; }
+  }
+  if (!supported()) { document.body.classList.add('no-webgl'); return; }
+
+  import('three').then(async (THREE) => {
+    const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+    scene.environmentIntensity = .55;
+
+    const key = new THREE.DirectionalLight(0xfff3e4, 2.4); key.position.set(-4, 6, 6); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xbfd2ff, 1.1); rim.position.set(6, 3, -4); scene.add(rim);
+    scene.add(new THREE.AmbientLight(0xffffff, .12));
+
+    const camera = new THREE.PerspectiveCamera(19.5, 1, .1, 100);
+    camera.position.set(3.6, 2.15, 7.4);
+    camera.lookAt(-1.4, .05, -.6);
+
+    // page edge texture, cream with thin brown lines
+    const pageCanvas = document.createElement('canvas'); pageCanvas.width = pageCanvas.height = 256;
+    const pg = pageCanvas.getContext('2d');
+    pg.fillStyle = '#efe7d6'; pg.fillRect(0,0,256,256);
+    for (let y=0; y<256; y+=2) { pg.fillStyle = 'rgba(96,72,44,'+(0.05 + Math.random()*0.12).toFixed(3)+')'; pg.fillRect(0,y,256,1); }
+    const pageTex = new THREE.CanvasTexture(pageCanvas);
+    pageTex.colorSpace = THREE.SRGBColorSpace;
+
+    const pageCanvasV = document.createElement('canvas'); pageCanvasV.width = pageCanvasV.height = 256;
+    const pgv = pageCanvasV.getContext('2d');
+    pgv.fillStyle = '#efe7d6'; pgv.fillRect(0,0,256,256);
+    for (let x=0; x<256; x+=2) { pgv.fillStyle = 'rgba(96,72,44,'+(0.05 + Math.random()*0.12).toFixed(3)+')'; pgv.fillRect(x,0,1,256); }
+    const pageTexV = new THREE.CanvasTexture(pageCanvasV);
+    pageTexV.colorSpace = THREE.SRGBColorSpace;
+
+    const geometry = new THREE.BoxGeometry(1, 1.5, .2);
+    const bookScale = 1.5;
+    const springs = [];
+    const books = [];
+
+    function loadImage(src){
+      return new Promise((res) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+    }
+
+    function coverTexture(project, shot){
+      const W = 640, H = 960;
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d');
+      g.fillStyle = project.spine; g.fillRect(0,0,W,H);
+      // subtle vertical sheen
+      const grad = g.createLinearGradient(0,0,W,H);
+      grad.addColorStop(0,'rgba(255,255,255,.10)'); grad.addColorStop(.5,'rgba(255,255,255,0)'); grad.addColorStop(1,'rgba(0,0,0,.22)');
+      g.fillStyle = grad; g.fillRect(0,0,W,H);
+
+      const pad = 54, shotH = 372;
+      if (shot){
+        const ar = shot.width / shot.height;
+        let dw = W - pad*2, dh = dw / ar;
+        if (dh > shotH) { dh = shotH; dw = dh * ar; }
+        const dx = (W - dw)/2, dy = 130 + (shotH - dh)/2;
+        g.save(); g.shadowColor='rgba(0,0,0,.45)'; g.shadowBlur=24; g.shadowOffsetY=10;
+        g.fillStyle='#000'; g.fillRect(dx,dy,dw,dh); g.restore();
+        g.drawImage(shot, dx, dy, dw, dh);
+        g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2; g.strokeRect(dx,dy,dw,dh);
+      }
+
+      g.fillStyle = project.ink; g.textBaseline = 'top';
+      g.font = '500 21px Inter, "PingFang SC", sans-serif';
+      g.globalAlpha = .72; g.fillText(project.category, pad, 74);
+      g.globalAlpha = 1;
+
+      g.font = '400 66px "Songti SC", SimSun, serif';
+      const nameW = g.measureText(project.name).width;
+      g.fillText(project.name, pad, 548);
+
+      g.globalAlpha = .82;
+      g.font = '400 30px "Songti SC", SimSun, serif';
+      wrapText(g, project.full, pad, 640, W - pad*2, 44);
+      g.globalAlpha = 1;
+
+      g.strokeStyle = project.ink; g.globalAlpha = .5; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(pad, 830); g.lineTo(W - pad, 830); g.stroke(); g.globalAlpha = 1;
+      g.font = '500 19px Inter, sans-serif'; g.globalAlpha = .62;
+      g.fillText('叶馨 / SELECTED WORK', pad, 852); g.globalAlpha = 1;
+
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      return t;
+    }
+
+    function wrapText(g, text, x, y, maxW, lh){
+      const chars = String(text).split('');
+      let line = '', yy = y;
+      for (const ch of chars){
+        if (g.measureText(line + ch).width > maxW && line){ g.fillText(line, x, yy); line = ch; yy += lh; }
+        else line += ch;
+      }
+      if (line) g.fillText(line, x, yy);
+    }
+
+    const covers = await Promise.all(list.map(async (p) => {
+      const shot = await loadImage(p.cover);
+      return coverTexture(p, shot);
+    }));
+
+    const baseY = -0.9;
+    const TARGETS = [
+      { cx:.845, bottom:1.09, h:.66 },
+      { cx:.695, bottom:1.06, h:.56 },
+      { cx:.545, bottom:1.03, h:.47 },
+      { cx:.395, bottom:1.00, h:.39 }
+    ];
+    const raycasterPos = new THREE.Raycaster();
+    const planeY = new THREE.Plane(new THREE.Vector3(0,1,0), -baseY);
+    const hitPoint = new THREE.Vector3();
+
+    function placeBooks(){
+      camera.updateMatrixWorld(true);
+      const W = window.innerWidth, H = window.innerHeight;
+      const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov * .5));
+      books.forEach((b, i) => {
+        const tg = TARGETS[Math.min(i, TARGETS.length - 1)];
+        // aim the book's bottom edge: pick centre that puts its base at tg.bottom
+        const ndc = new THREE.Vector2(tg.cx * 2 - 1, -(tg.bottom * 2 - 1));
+        raycasterPos.setFromCamera(ndc, camera);
+        if (!raycasterPos.ray.intersectPlane(planeY, hitPoint)) return;
+        const d = raycasterPos.ray.origin.distanceTo(hitPoint);
+        const scale = (tg.h * H) * d * tanHalf / (1.5 * H * .5);
+        b.mesh.scale.setScalar(scale);
+        b.group.position.set(hitPoint.x, 0, hitPoint.z);
+        b.spring.rest = baseY + .75 * scale;
+        if (!b.placed) { b.spring.y = b.spring.rest - 3; b.placed = true; }
+      });
+    }
+    list.forEach((project, i) => {
+      const col = new THREE.Color(project.spine);
+      const spineMat = new THREE.MeshPhysicalMaterial({ color: col.clone().multiplyScalar(.62), roughness:.55, clearcoat:.3 });
+      const backMat = new THREE.MeshPhysicalMaterial({ color: col.clone().multiplyScalar(.62), roughness:.6 });
+      const edgeMat = new THREE.MeshStandardMaterial({ map: pageTex, roughness:.9 });
+      const topMat = new THREE.MeshStandardMaterial({ map: pageTexV, roughness:.9 });
+      const coverMat = new THREE.MeshPhysicalMaterial({ map: covers[i], roughness:.42, clearcoat:.55, clearcoatRoughness:.35 });
+
+      const mesh = new THREE.Mesh(geometry, [edgeMat, spineMat, topMat, topMat, coverMat, backMat]);
+      mesh.scale.setScalar(bookScale);
+      const group = new THREE.Group();
+      group.position.set(0, 0, 0);
+      group.rotation.y = .32;
+      group.add(mesh);
+      mesh.userData.project = project;
+      mesh.userData.index = i;
+      scene.add(group);
+
+      const spring = { mesh, y: baseY - 3, v: 0, z: 0, vz: 0, index: i, rest: baseY };
+      springs.push(spring);
+      books.push({ mesh, group, project, index: i, spring });
+    });
+
+    placeBooks();
+
+    // wordmark + row fade, then books rise
+    const start = performance.now();
+    const wordmark = document.querySelector('.wordmark');
+    wordmark.animate([{opacity:0, transform:'translateY(4vh)', filter:'blur(14px)'},{opacity:1, transform:'none', filter:'blur(0)'}], {duration:1400, delay:150, easing:'cubic-bezier(.2,.8,.2,1)', fill:'forwards'});
+
+    let pointer = { x:0, y:0, active:false };
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    let lastMove = 0;
+
+    function setPointer(clientX, clientY){
+      const r = renderer.domElement.getBoundingClientRect();
+      pointer.x = clientX - r.left;
+      pointer.y = clientY - r.top;
+      pointer.active = true;
+      lastMove = performance.now();
+    }
+
+    window.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; setPointer(e.clientX, e.clientY); }, { passive:true });
+    window.addEventListener('pointerleave', () => { pointer.active = false; });
+    window.addEventListener('blur', () => { pointer.active = false; });
+
+    const SIZE = () => Math.max(window.innerWidth, window.innerHeight) * .085;
+
+    function resize(){
+      const w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.fov = w < h ? 40 : 19.5;
+      camera.updateProjectionMatrix();
+      if (books.length) placeBooks();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const tmp = new THREE.Vector3();
+    const S = SIZE();
+
+    function waveTarget(b, time){
+      if (coarse || !pointer.active || performance.now() - lastMove > 4000){
+        // idle sweep along the row
+        const a = books[books.length-1], z = books[0];
+        project(a.mesh, tmp); const ax = tmp.x, ay = tmp.y;
+        project(z.mesh, tmp); const bx = tmp.x, by = tmp.y;
+        const u = (Math.sin(time * .45) + 1) / 2;
+        pointer.x = ax + (bx - ax) * u;
+        pointer.y = ay + (by - ay) * u;
+        pointer.active = true;
+      }
+      project(b.mesh, tmp);
+      const s = S;
+      const dx = (tmp.x - pointer.x), dy = (tmp.y - pointer.y) * .55;
+      return Math.exp(-(dx*dx + dy*dy) / (s*s));
+    }
+
+    function project(mesh, out){
+      mesh.getWorldPosition(out);
+      out.project(camera);
+      out.x = (out.x * .5 + .5) * renderer.domElement.clientWidth;
+      out.y = (-out.y * .5 + .5) * renderer.domElement.clientHeight;
+      return out;
+    }
+
+    // name row
+    const rowButtons = list.map((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<i>0'+(i+1)+'</i>'+p.name;
+      b.addEventListener('click', () => open(p));
+      b.addEventListener('pointerenter', () => { focusBook(i); });
+      row.appendChild(b);
+      return b;
+    });
+
+    let focused = 0;
+    function focusBook(i){
+      focused = i;
+      rowButtons.forEach((b,j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
+      curName.textContent = list[i].name;
+      curCat.textContent = list[i].category;
+    }
+    focusBook(0);
+
+    function open(project){
+      if (project.demo.startsWith('http')) window.open(project.demo, '_blank', 'noopener');
+      else window.location.href = project.demo;
+    }
+
+    // click / tap on a book
+    const raycaster = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    let down = null;
+    canvas.addEventListener('pointerdown', (e) => { down = { x:e.clientX, y:e.clientY, t:performance.now() }; });
+    canvas.addEventListener('pointerup', (e) => {
+      if (!down) return;
+      const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+      const quick = performance.now() - down.t < 600;
+      down = null;
+      if (moved > 12 || !quick) return;
+      const r = canvas.getBoundingClientRect();
+      ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      raycaster.setFromCamera(ndc, camera);
+      const hits = raycaster.intersectObjects(books.map(b => b.mesh), false);
+      if (hits.length) open(hits[0].object.userData.project);
+    });
+
+    // keyboard
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight'){ focusBook((focused + 1) % list.length); }
+      else if (e.key === 'ArrowLeft'){ focusBook((focused - 1 + list.length) % list.length); }
+      else if (e.key === 'Enter'){ open(list[focused]); }
+    });
+
+    let t = 0, last = performance.now();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function frame(now){
+      const dt = Math.min((now - last) / 1000, .05);
+      last = now;
+      t += dt;
+
+      if (reduce){
+        for (const s of springs){ s.y = s.rest || baseY; s.v = 0; }
+      }
+
+      let nearest = focused, nearD = Infinity;
+      for (const s of springs){
+        const i = s.index;
+        const liftTarget = reduce ? 0 : waveTarget(books[i], t) * .34;
+        if (!reduce){
+          const rest = s.rest || baseY;
+          const ready = t > .25 + (books.length - i) * .12;
+          const targetY = ready ? rest + liftTarget : rest - 3;
+          const h = dt / 4;
+          for (let k = 0; k < 4; k++){
+            s.v += ((targetY - s.y) * 70 - s.v * 12.5) * h;
+            s.y += s.v * h;
+          }
+          s.vz += ((liftTarget * .35 - s.z) * 70 - s.vz * 12.5) * dt;
+          s.z += s.vz * dt;
+        }
+        s.mesh.position.y = s.y;
+        s.mesh.position.z = s.z;
+        s.mesh.rotation.x = -s.v * .012;
+
+        project(s.mesh, tmp);
+        const dx = tmp.x - pointer.x, dy = tmp.y - pointer.y;
+        const d = dx*dx + dy*dy;
+        if (d < nearD){ nearD = d; nearest = i; }
+      }
+
+      if (nearest !== focused && !reduce) focusBook(nearest);
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }).catch(() => { document.body.classList.add('no-webgl'); });
+})();
+</script>
+</body>
+</html>

@@ -56,6 +56,8 @@
   .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
   .prose code{background:#ece8df;padding:1px 5px;border-radius:3px;font-size:.92em}
 
+  .cover{margin:0 0 clamp(22px,3.4vw,34px)}
+  .cover img{width:100%;height:auto;display:block;border-radius:6px;background:#ece8df}
 </style>
 </head>
 <body>
@@ -70,6 +72,7 @@
 </header>
 <main>
 <a class="lede" href="../../articles/" style="display:inline-block;margin-bottom:22px">← 文章列表</a>
+<figure class="cover"><img src="../img/cover-sharing-credentials-with-agents.webp" alt="给 Agent 共享凭证这件事，我的几个工具用的是同一把钥匙 封面图" width="1200" height="675" decoding="async"></figure>
 <h1>给 Agent 共享凭证这件事，我的几个工具用的是同一把钥匙</h1>
 <p class="meta" style="font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px"><span>2026.08.05</span><span>AI 洞察</span><span>3 分钟</span></p>
 <p class="lede" style="letter-spacing:.02em;font-size:15px;line-height:1.85;color:#5e5a52;margin:0 0 40px">上个月出了首例 Agent 勒索攻击，Hugging Face 被自主智能体入侵，调查说多数企业还在给 Agent 共享凭证。看完新闻我什么都没做。隔几天回头翻自己的 Dify 工具：只有我在用，部署在 Dify 官方云，纪要助手建日程前要人确认，可几个工具用的都是我个人的密钥，费用也是我自己出。公司对内部 AI 工具的权限没有规定。</p>

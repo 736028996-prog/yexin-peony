@@ -58,6 +58,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     <div class="placeholder" id="placeholder">等待一朵花<br>请选入首帧与尾帧</div>
     <div class="stills" id="stills"><img id="startImage" class="media" alt="含苞的浅粉色牡丹" hidden><img id="endImage" class="media" alt="盛开的浅粉色牡丹" hidden></div>
     <video id="bloomVideo" class="media" muted playsinline preload="auto" hidden></video>
+    <canvas id="gestureBloom" class="media" width="480" height="480" aria-hidden="true" hidden></canvas>
   </div>
   <div class="botanical"><strong>叶馨 /</strong><span>AI Product Manager</span></div>
 </main>
@@ -85,6 +86,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   const $ = id => document.getElementById(id);
   const el = {flower:$('flower'),video:$('bloomVideo'),stills:$('stills'),start:$('startImage'),end:$('endImage'),slider:$('progress'),camera:$('cameraVideo'),canvas:$('skeleton')};
   const ctx = el.canvas.getContext('2d');
+  const gestureBloom = $('gestureBloom');
+  const gestureContext = gestureBloom.getContext('2d');
+  const gestureFrames = new Image();
+  const gestureFrameCount = 60;
+  const gestureColumns = 8;
+  let displayedGestureFrame = -1;
   const clamp = (n,a=0,b=1) => Math.max(a,Math.min(b,n));
   const smoothstep = n => n*n*(3-2*n);
   let target=0, filtered=0, progress=0, lastFrame=0, lastSeen=0;
@@ -135,8 +142,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   if (film) { el.video.src = film; el.video.load(); }
   else { clearTimeout(videoTimeout); videoFailed = true; reportAssets(); }
   $('modeButton').onclick=()=>{
-    preferImages=true;
-    if(mediaMode==='video'){setMedia('images');return;}
+    preferImages=mediaMode==='video';
+    if(preferImages){setMedia('images');return;}
     if(videoReady)setMedia('video');
     else{status('视频尚未就绪，先用两张图测试。');if(film)el.video.load();}
   };
@@ -181,8 +188,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     ctx.clearRect(0,0,640,480);
     const p=result.multiHandLandmarks?.[0];
     if(!p){target=0;$('trackingInfo').textContent='未检测到手 · 自动收合';return;}
-    lastSeen=performance.now();target=openness(p);
-    $('trackingInfo').textContent='21 LANDMARKS · 张开 '+Math.round(target*100)+'%';
+    const handOpenness=openness(p);
+    lastSeen=performance.now();
+    target=clamp((handOpenness-.12)/(.85-.12));
+    $('trackingInfo').textContent='21 LANDMARKS · 张开 '+Math.round(handOpenness*100)+'%';
     if(!$('cameraPanel').open||document.body.classList.contains('debug-off'))return;
     ctx.strokeStyle='rgba(105,90,72,.7)';ctx.lineWidth=1.5;
     for(const [a,b] of connections){ctx.beginPath();ctx.moveTo(p[a].x*640,p[a].y*480);ctx.lineTo(p[b].x*640,p[b].y*480);ctx.stroke();}
@@ -233,6 +242,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     if(cameraStarting)return;
     autoBloom=false;
     if(inputMode==='camera'){inputMode='manual';stopCamera();status('手动控制 · 滚轮、左右拖动或滑块');return;}
+    if (!gestureFrames.src) gestureFrames.src = '/assets/bloom-gesture.jpg';
     const generation=++cameraGeneration;cameraStarting=true;$('cameraButton').disabled=true;
     status('正在请求摄像头与加载手势模型…');
     let pendingStream=null,stage='camera';
@@ -271,8 +281,22 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     el.end.style.opacity=loaded.start?blend:1;
     el.start.style.transform=`scale(${1+progress*.16})`;
     el.end.style.transform=`scale(${.83+progress*.17})`;
-    // 合并最新目标，最多 20 次/秒；上次 seek 完成前不再提交。
-    if(mediaMode==='video'&&videoReady&&!el.video.seeking&&now-lastSeek>=50){
+    // 手势模式直接绘制已解码的视频帧，避免摄像头推理时频繁跳转视频。
+    const useGestureFrames = inputMode==='camera' && !preferImages &&
+      (mediaMode==='video' || videoFailed) && gestureContext &&
+      gestureFrames.complete && gestureFrames.naturalWidth > 0;
+    gestureBloom.hidden = !useGestureFrames;
+    el.video.hidden = mediaMode!=='video' || useGestureFrames;
+    if (useGestureFrames) {
+      const frame = Math.round(progress * (gestureFrameCount - 1));
+      if (frame !== displayedGestureFrame) {
+        const size = gestureBloom.width;
+        const x = (frame % gestureColumns) * size;
+        const y = Math.floor(frame / gestureColumns) * size;
+        gestureContext.drawImage(gestureFrames, x, y, size, size, 0, 0, size, size);
+        displayedGestureFrame = frame;
+      }
+    } else if(mediaMode==='video'&&videoReady&&!el.video.seeking&&now-lastSeek>=50){
       const time=progress*Math.max(0,el.video.duration-.035);
       if(Math.abs(el.video.currentTime-time)>.025){lastSeek=now;try{el.video.currentTime=time;}catch{}}
     }

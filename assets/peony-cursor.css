@@ -1,0 +1,12 @@
+@media (any-pointer: fine) {
+  :root {
+    --peony-cursor: url("/assets/peony-cursor.png") 14 14;
+    cursor: var(--peony-cursor), auto;
+  }
+  :is(canvas, .flower, .t-strip, a, button, label, summary, select, [role="button"], input[type="button"], input[type="submit"], input[type="range"]) {
+    cursor: var(--peony-cursor), pointer !important;
+  }
+  body {
+    cursor: var(--peony-cursor), auto !important;
+  }
+}

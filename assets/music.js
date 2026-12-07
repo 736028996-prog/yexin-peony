@@ -2,14 +2,15 @@
 (() => {
   'use strict';
 
-  const preferenceKey = 'yexinai-music';
+  const preferenceKey = 'yexinai-music-v2';
   const positionKey = 'yexinai-music-position';
   const source = '/assets/audio/dreamy-piano-loop.mp3';
   let wanted = false;
   let audio, attempt;
   let awaitingInteraction = false;
   let savedTime = 0;
-  // 默认开启：没有存过设置时就直接算开着，浏览器拦截自动播放时，第一次点击/按键就出声。
+  // 默认开启：新键没有存过设置就算开着（旧版存下的“关”不再沿用），
+  // 浏览器拦自动播放时，第一次点击或按键就出声。
   function readPreference() {
     try {
       const stored = localStorage.getItem(preferenceKey);

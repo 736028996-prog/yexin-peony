@@ -28,22 +28,65 @@
   nav a[aria-current="page"]{opacity:1;border-bottom:1px solid currentColor}
   .intro-link{justify-self:start;font-size:12px;letter-spacing:.12em;opacity:.62;transition:opacity .2s;white-space:nowrap}
   .intro-link:hover{opacity:1}
-  .main{flex:1;width:min(720px,100% - 2*clamp(22px,6vw,64px));margin:0 auto;padding:clamp(72px,12vw,140px) 0 clamp(56px,8vw,96px);position:relative}
-  h1{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(38px,6vw,60px);letter-spacing:.1em;margin:0 0 12px;text-shadow:0 2px 34px rgba(3,6,4,.8)}
-  .lede{color:var(--dim);font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin:0 0 clamp(40px,7vw,64px)}
-  h2{font-weight:500;font-size:13px;letter-spacing:.24em;margin:44px 0 8px;padding-bottom:10px;border-bottom:1px solid var(--line);color:rgba(245,239,226,.88)}
+  .main{flex:1;width:min(1226px,100% - 2*clamp(18px,4.6vw,54px));margin:0 auto;padding:clamp(52px,8vw,104px) 0 clamp(56px,8vw,104px);position:relative}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,239,226,.58);margin:0;text-shadow:0 1px 12px rgba(3,6,4,.9)}
+  .big{font-weight:600;letter-spacing:-.04em;line-height:1.05;font-size:clamp(30px,5.2vw,70px);margin:16px 0 0;color:var(--cream)}
+  .contact .big{font-size:clamp(26px,4vw,56px);max-width:13em}
+
+  /* —— 关于我的一些小事 —— */
+  .list{display:grid;gap:24px;margin:clamp(28px,4vw,52px) 0 0;padding:0;list-style:none}
+  .row{position:relative;display:grid;grid-template-columns:200px 90px minmax(0,1fr) minmax(140px,287px) 18px;align-items:center;gap:24px;width:100%;min-height:104px;padding:20px 42px;border:1px solid rgba(245,239,226,.16);border-radius:16px;background:rgba(8,14,10,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream);text-align:left;font:inherit;cursor:pointer;transition:background .4s ease,color .4s ease,border-color .3s ease}
+  .row:hover{border-color:rgba(245,239,226,.42)}
+  .row .num{font-size:12px;letter-spacing:.06em;color:rgba(245,239,226,.5);transition:color .4s}
+  .row .thumb{width:90px;height:62px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.07)}
+  .row .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .row .txt strong{display:block;font-size:20px;font-weight:600;letter-spacing:.01em}
+  .row .txt small{display:block;font-size:14px;color:rgba(245,239,226,.62);margin-top:2px;transition:color .4s}
+  .row .meta{font-size:12px;letter-spacing:.05em;color:rgba(245,239,226,.55);transition:color .4s}
+  .row .arrow{width:18px;height:18px;justify-self:end;opacity:.7;transition:opacity .3s,transform .3s}
+  .row:hover .arrow{opacity:1;transform:translate(2px,-2px)}
+  .row .bigcover{position:absolute;right:clamp(16px,11%,150px);top:-266px;width:clamp(180px,25vw,300px);aspect-ratio:361/411;border-radius:5px;overflow:hidden;opacity:0;transform:rotate(-8deg) scale(.86) translateY(16px);transform-origin:50% 82%;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.75,.2,1);pointer-events:none;box-shadow:0 32px 70px rgba(0,0,0,.6);z-index:6}
+  .row .bigcover img{width:100%;height:100%;object-fit:cover;display:block}
+  .row.on{background:var(--cream);color:#0d0d0c;border-color:transparent;box-shadow:0 20px 54px rgba(0,0,0,.5)}
+  .row.on,.row.on *{text-shadow:none}
+  .row.on .num,.row.on .meta,.row.on .txt small{color:rgba(13,13,12,.56)}
+  .row.on .arrow{opacity:.9}
+  .row.on .bigcover{opacity:1;transform:rotate(-8deg) scale(1) translateY(0)}
+
+  /* —— 联系 —— */
+  .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,7vw,106px);padding-top:clamp(40px,7vw,120px);border-top:1px solid rgba(245,239,226,.2);margin-top:clamp(64px,10vw,132px)}
+  .contact .lead{font-size:clamp(15px,1.35vw,19px);line-height:1.7;color:rgba(245,239,226,.82);margin:0 0 clamp(26px,3vw,42px);max-width:34em}
+  .contact dl{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:0 0 clamp(30px,4vw,48px)}
+  .contact dt{font-size:12px;letter-spacing:.06em;color:rgba(245,239,226,.6);margin-bottom:6px}
+  .contact dd{margin:0;font-size:16px}
+  .cline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:21px 0;border-bottom:1px solid rgba(245,239,226,.3);font-size:18px;color:var(--cream);transition:border-color .3s}
+  .cline svg{width:20px;height:20px;opacity:.8;flex:none;transition:transform .3s}
+  a.cline:hover{border-color:var(--cream)}
+  a.cline:hover svg{transform:translate(2px,-2px)}
+  .signline{font-size:15px;font-weight:500;letter-spacing:.02em;color:var(--cream);margin:0 0 4px;padding-top:6px}
+  .copybtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;text-align:left}
+  .copybtn.done{color:var(--cream)}
+
   p{margin:14px 0;color:rgba(245,239,226,.92)}
-  .main,.main h2,.main p,.main .lede{text-shadow:0 1px 14px rgba(3,6,4,.9),0 0 3px rgba(3,6,4,.75)}
-  .empty{padding:16px 0;color:var(--dim);font-size:14px;letter-spacing:.1em}
+  .main .eyebrow,.main .big,.main p,.main .cline{text-shadow:0 1px 2px rgba(3,6,4,.95),0 2px 14px rgba(3,6,4,.9),0 0 44px rgba(3,6,4,.7)}
   a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
   .spin{position:fixed;right:clamp(22px,6vw,64px);top:50%;z-index:2;width:14px;height:14px;border-radius:50%;border:1px solid rgba(245,239,226,.35);border-top-color:rgba(245,239,226,.9);animation:spin .9s linear infinite;opacity:.5;transition:opacity .6s ease}
   .spin.gone{opacity:0}
   @keyframes spin{to{transform:rotate(360deg)}}
   .hint{position:fixed;right:clamp(22px,6vw,64px);bottom:clamp(20px,4vw,34px);z-index:2;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(245,239,226,.55)}
-  @media(max-width:600px){
+  @media(max-width:820px){
     nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.intro-link{font-size:11px}
     .hint{display:none}
-    .main{padding-top:clamp(56px,14vw,90px)}
+    .main{padding-top:clamp(44px,12vw,84px)}
+    .row{grid-template-columns:34px 72px minmax(0,1fr) 16px;gap:14px;padding:14px 18px;min-height:84px}
+    .row .meta{display:none}
+    .row .thumb{width:72px;height:52px}
+    .row .txt strong{font-size:17px}
+    .row .txt small{font-size:12.5px}
+    .row .bigcover{width:150px;top:-182px;right:50%;transform:translateX(50%) rotate(-6deg) scale(.9);transform-origin:50% 100%}
+    .row.on .bigcover{transform:translateX(50%) rotate(-6deg) scale(1)}
+    .contact{grid-template-columns:1fr;gap:clamp(26px,6vw,44px)}
+    .cline{font-size:16px;padding:18px 0}
   }
   @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
@@ -62,18 +105,107 @@
 </header>
 
 <main class="main">
-  <h1>叶馨</h1>
-  <p class="lede">AI Product Manager</p>
+  <section>
+    <p class="eyebrow">More about me ↗</p>
+    <h1 class="big">关于我的一些小事。</h1>
+    <ul class="list">
+      <li>
+        <button type="button" class="row" aria-expanded="false">
+          <span class="bigcover" aria-hidden="true"><img src="/assets/about/game.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="num">01</span>
+          <span class="thumb"><img src="/assets/about/game.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="txt"><strong>星露谷物语</strong><small>游戏爱好</small></span>
+          <span class="meta">喜欢的游戏</span>
+          <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="row" aria-expanded="false">
+          <span class="bigcover" aria-hidden="true"><img src="/assets/about/music.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="num">02</span>
+          <span class="thumb"><img src="/assets/about/music.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="txt"><strong>李志 / 港乐 / 民谣</strong><small>音乐偏好</small></span>
+          <span class="meta">听得很杂</span>
+          <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="row" aria-expanded="false">
+          <span class="bigcover" aria-hidden="true"><img src="/assets/about/anime.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="num">03</span>
+          <span class="thumb"><img src="/assets/about/anime.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="txt"><strong>科幻 / 动漫 / 推理</strong><small>追番爱好</small></span>
+          <span class="meta">科幻、动漫、推理</span>
+          <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="row" aria-expanded="false">
+          <span class="bigcover" aria-hidden="true"><img src="/assets/about/tech.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="num">04</span>
+          <span class="thumb"><img src="/assets/about/tech.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="txt"><strong>人工智能 / 数码科技</strong><small>AI / 手机 / 硬件</small></span>
+          <span class="meta"></span>
+          <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="row" aria-expanded="false">
+          <span class="bigcover" aria-hidden="true"><img src="/assets/about/personality.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="num">05</span>
+          <span class="thumb"><img src="/assets/about/personality.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="txt"><strong>ENFJ / 主人公</strong><small>性格类型</small></span>
+          <span class="meta"></span>
+          <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </button>
+      </li>
+    </ul>
+  </section>
 
-  <h2>关于我</h2>
-  <p class="empty">自我介绍待补充。</p>
-
-  <h2>联系方式</h2>
-  <p class="empty">邮箱 / 社交账号待补充。</p>
+  <section class="contact">
+    <div>
+      <p class="eyebrow">Get in touch ↗</p>
+      <h2 class="big">一起构建智能、有用且令人难忘的产品。</h2>
+    </div>
+    <div>
+      <p class="lead">关于文章里的某个想法，或者你最近在折腾的东西，都欢迎来聊聊。</p>
+      <dl>
+        <div><dt>可以聊聊</dt><dd>产品、AI、写作和游戏</dd></div>
+      </dl>
+      <p class="signline">叶馨 · AI 产品经理</p>
+      <a class="cline" href="mailto:contact@yexinai.com"><span>邮箱 · contact@yexinai.com</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+      <button type="button" class="cline copybtn" id="wxbtn"><span id="wxtext">微信 · yx1521427548</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,40H88A16,16,0,0,0,72,56V72H56a16,16,0,0,0-16,16V216a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,216H56V88H184Zm32-32H200V72H88V56H216Z"/></svg></button>
+    </div>
+  </section>
 </main>
 
 <div class="hint" aria-hidden="true">滚动 · 漫游花谷</div>
 <div class="spin" id="spin" aria-hidden="true"></div>
+
+<script>
+/* 小事列表：点一行变浅、上面浮出大图；再点一下收起。微信点一下复制。 */
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('.row'));
+  rows.forEach(function(row){
+    row.addEventListener('click',function(){
+      var wasOn=row.classList.contains('on');
+      rows.forEach(function(r){r.classList.remove('on');r.setAttribute('aria-expanded','false')});
+      if(!wasOn){row.classList.add('on');row.setAttribute('aria-expanded','true')}
+    });
+  });
+
+  var wx=document.getElementById('wxbtn'), wxt=document.getElementById('wxtext');
+  if(wx&&wxt){
+    var raw=wxt.textContent.replace(/^微信\s*·\s*/,'').trim();
+    wx.addEventListener('click',function(){
+      var done=function(){wx.classList.add('done');wxt.textContent='微信 · '+raw+'（已复制）';setTimeout(function(){wxt.textContent='微信 · '+raw;wx.classList.remove('done')},1600)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(raw).then(done,function(){})}else{
+        var ta=document.createElement('textarea');ta.value=raw;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
 
 <script>
 /* 夜间花谷：gladeye.com 的原版编译引擎，本地托管。

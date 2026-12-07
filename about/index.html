@@ -75,9 +75,10 @@
 <div class="hint" aria-hidden="true">滚动 · 漫游花谷</div>
 <div class="loader" id="loader"><span></span></div>
 
-<script src="/assets/valley/engine/all.js"></script>
+<script defer src="/assets/valley/engine/all.js"></script>
 <script>
 /* 夜间花谷：gladeye.com 的原版编译引擎，本地托管 */
+window.addEventListener('DOMContentLoaded',function(){
 self.webpackChunk_N_E.push([[90001],{},function(r){window.__req=r}]);
 try{
   __req(889);
@@ -90,6 +91,7 @@ try{
   document.getElementById('loader').classList.add('gone');
   document.body.style.background='radial-gradient(120% 90% at 50% 40%,#0b1710,#050907 70%)';
 }
+});
 </script>
 </body>
 </html>

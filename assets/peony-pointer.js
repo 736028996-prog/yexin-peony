@@ -2,6 +2,17 @@
   const mouseEnabled = matchMedia('(any-pointer: fine) and (forced-colors: none)');
   if (!mouseEnabled.matches) return;
 
+  // These pages can still be in the browser cache from before the cursor update.
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.hasAttribute('download')) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || !/^\/(home\/$|articles(\/|$))/.test(url.pathname)) return;
+    if (url.pathname === location.pathname && url.hash) return;
+    url.searchParams.set('cursor', 'flower-only');
+    link.href = url.href;
+  }, { capture: true });
+
   const root = document.documentElement;
   const mark = new Image(28, 28);
   mark.className = 'peony-pointer';

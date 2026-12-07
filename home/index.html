@@ -82,13 +82,24 @@ body.out .hint{opacity:0}
 .p-head h2{margin:0;font-family:Manrope,"PingFang SC","Helvetica Neue",sans-serif;font-weight:800;font-size:clamp(38px,calc(76 * var(--u)),116px);line-height:1.16;letter-spacing:-.01em}
 .p-head h2 .dot{opacity:.5}
 .p-meta{margin:calc(46 * var(--u)) 0 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:max(10px,calc(12 * var(--u)));letter-spacing:.22em;line-height:2.1;color:rgba(244,242,236,.55);white-space:pre-line}
-.p-card{background:#faf9f5;color:#17181a;border-radius:calc(18 * var(--u));padding:calc(38 * var(--u)) calc(34 * var(--u)) calc(44 * var(--u))}
+.p-card{background:#faf9f5;color:#17181a;border-radius:clamp(14px,calc(18 * var(--u)),26px)}
 @media (prefers-reduced-motion:no-preference){
   .p-card{transform:perspective(900px) rotateX(var(--card-tilt, 0deg));transform-origin:center bottom}
 }
-.p-card .k{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:max(10px,calc(11 * var(--u)));letter-spacing:.2em;color:rgba(23,24,26,.45);margin:0 0 calc(22 * var(--u))}
-.p-card h3{margin:0 0 calc(16 * var(--u));font-size:max(19px,calc(27 * var(--u)));line-height:1.35;font-weight:700;letter-spacing:.01em}
-.p-card p{margin:0;font-size:max(13px,calc(15 * var(--u)));line-height:1.85;color:rgba(23,24,26,.66)}
+.p-card summary{position:relative;display:flex;align-items:center;min-height:clamp(280px,25vw,480px);padding:clamp(20px,2.35vw,38px);overflow:hidden;border-radius:inherit;cursor:pointer;list-style:none}
+.p-card summary::-webkit-details-marker{display:none}
+.p-card summary:focus-visible{outline:2px solid #bd5829;outline-offset:-5px}
+.p-card summary::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#faf9f5 36%,rgb(250 249 245/.9) 54%,rgb(250 249 245/0) 72%);pointer-events:none}
+.p-art{position:absolute;right:0;bottom:0;width:74%;height:100%;object-fit:contain;object-position:right bottom;pointer-events:none}
+.c2 .p-art,.c3 .p-art{width:82%}
+.p-copy{position:relative;z-index:2;display:grid;gap:clamp(10px,1vw,20px);width:56%}
+.p-copy .k{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:max(10px,calc(11 * var(--u)));letter-spacing:.16em;color:#605953}
+.p-title{font-size:clamp(18px,calc(25 * var(--u)),39px);line-height:1.3;font-weight:700}
+.p-caption,.p-detail{font-size:max(13px,calc(14 * var(--u)));line-height:1.7;color:#555150}
+.p-toggle{position:absolute;z-index:2;top:16px;right:16px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#f3e6dc;color:#a64422;font-size:22px;line-height:1}
+.p-toggle::before{content:"+"}
+.p-card[open] .p-toggle::before{content:"−"}
+.p-detail{margin:0;padding:21px clamp(20px,2.35vw,38px) 24px;border-top:1px solid #eae5de}
 .c1{grid-column:1;grid-row:1}
 .c2{grid-column:3;grid-row:1;margin-top:calc(96 * var(--u))}
 .c3{grid-column:1;grid-row:2;margin-top:calc(-30 * var(--u))}
@@ -96,22 +107,20 @@ body.out .hint{opacity:0}
 
 .tools{margin-top:calc(120 * var(--u));border-top:1px solid rgba(244,242,236,.12);padding-top:calc(26 * var(--u))}
 .t-head{display:flex;justify-content:space-between;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:max(10px,calc(12 * var(--u)));letter-spacing:.2em;color:rgba(244,242,236,.6)}
-.t-strip{--strip-height:calc(230 * var(--u));margin-top:calc(40 * var(--u));height:var(--strip-height);overflow:hidden;cursor:grab;touch-action:pan-y;position:relative}
-.t-strip.grabbing{cursor:grabbing}
-.t-track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:calc(26 * var(--u));will-change:transform;user-select:none}
-.pill{display:inline-flex;align-items:center;gap:calc(12 * var(--u));flex:0 0 auto;padding:calc(18 * var(--u)) calc(30 * var(--u));border-radius:999px;background:#faf9f5;color:#111214;font-weight:600;font-size:max(14px,calc(26 * var(--u)));white-space:nowrap;letter-spacing:.01em}
+.t-hint{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer}
+.t-hint:hover,.t-hint[aria-expanded="true"]{color:#faf9f5}
+.t-arena{position:relative;display:flex;flex-wrap:wrap;align-content:flex-end;gap:12px;margin-top:18px;padding:16px 0}
+.t-arena.physics{display:block;height:clamp(275px,25vw,425px);overflow:hidden}
+.pill{display:inline-flex;align-items:center;gap:clamp(6px,calc(10 * var(--u)),14px);width:max-content;max-width:100%;padding:clamp(8px,calc(13 * var(--u)),20px) clamp(13px,calc(20 * var(--u)),31px);border:0;border-radius:999px;background:#faf9f5;color:#111214;font:inherit;font-size:clamp(14px,calc(23 * var(--u)),34px);font-weight:600;white-space:nowrap;user-select:none;cursor:pointer}
 .pill.alt{background:#1c1d1f;color:#f2f0ea;border:1px solid rgba(255,255,255,.16)}
-.pill svg{width:calc(26 * var(--u));height:calc(26 * var(--u))}
-@media (prefers-reduced-motion:no-preference){
-  .t-strip.drop-ready .pill{animation:pill-drop 700ms var(--drop-delay) both paused}
-  .t-strip.drop-ready.dropping .pill{animation-play-state:running}
-  @keyframes pill-drop{
-    0%{translate:0 calc(-1 * var(--strip-height));animation-timing-function:ease-in}
-    62%{translate:0 3px;animation-timing-function:ease-out}
-    80%{translate:0 -9px;animation-timing-function:ease-in-out}
-    100%{translate:0 0}
-  }
-}
+.pill-icon{display:grid;place-items:center;width:clamp(26px,calc(34 * var(--u)),47px);aspect-ratio:1;flex:none;border-radius:35%;background:var(--icon-bg);pointer-events:none}
+.pill-icon img{width:72%;height:72%;object-fit:contain}
+.pill[data-tool="opencode"] .pill-icon{border:2px solid var(--icon-bg);background:#fff}
+.physics .pill{position:absolute;top:0;left:0;cursor:grab;touch-action:none}
+.t-arena.physics:not(.is-active) .pill{visibility:hidden}
+.physics .pill:focus-visible{z-index:1}
+.physics .pill.is-dragged{z-index:2;cursor:grabbing}
+.t-note{min-height:2.8em;margin:0;font-size:max(12px,calc(13 * var(--u)));line-height:1.6;color:rgba(244,242,236,.7)}
 .p-foot a:hover{color:#f4f2ec}
 .p-foot{margin-top:calc(60 * var(--u));display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:max(10px,calc(11 * var(--u)));letter-spacing:.2em;color:rgba(244,242,236,.35)}
 
@@ -139,7 +148,7 @@ body.plain .grain{opacity:.18}
   .p-grid{grid-template-columns:1fr;row-gap:34px}
   .p-head{grid-column:1;grid-row:1;padding-top:0}
   .p-card{grid-column:1!important;grid-row:auto!important;margin-top:0!important}
-  .t-strip{--strip-height:170px}
+  .t-arena.physics{height:clamp(300px,100vw,405px)}
 }
 @media (prefers-reduced-motion:reduce){
   .track{height:var(--heroh)}
@@ -181,16 +190,22 @@ body.plain .grain{opacity:.18}
 
 <section class="practice" id="practice" aria-label="我反复问自己的四个问题">
   <div class="p-grid">
-    <article class="p-card c1">
-      <p class="k">01 / WHY AI</p>
-      <h3>这个问题，真的该用 AI 吗？</h3>
-      <p>先弄清用户到底想完成什么。要是不用 AI 也能解决，就别硬塞；只有它能让原来做不到、做不好，或者做起来太贵的事变得可行，才值得继续往下做。</p>
-    </article>
-    <article class="p-card c2">
-      <p class="k">02 / WORKFLOW</p>
-      <h3>AI 应该长在哪儿？</h3>
-      <p>别因为要用 AI，就硬给用户造一套新流程。看看他现在怎么干活，哪一步最费劲、最重复，或者最容易出错。AI 就该长在那儿，最好用久了，连它的存在都感觉不到。</p>
-    </article>
+    <details class="p-card c1">
+      <summary>
+        <img class="p-art" src="/home/practice-images/why-ai.webp" alt="" loading="lazy" decoding="async">
+        <span class="p-copy"><span class="k">01 / WHY AI</span><span class="p-title">这个问题，真的该用 AI 吗？</span><span class="p-caption">先弄清用户到底想完成什么。要是不用 AI 也能解决，就别硬塞。</span></span>
+        <span class="p-toggle" aria-hidden="true"></span>
+      </summary>
+      <p class="p-detail">先弄清用户到底想完成什么。要是不用 AI 也能解决，就别硬塞；只有它能让原来做不到、做不好，或者做起来太贵的事变得可行，才值得继续往下做。</p>
+    </details>
+    <details class="p-card c2">
+      <summary>
+        <img class="p-art" src="/home/practice-images/workflow.webp" alt="" loading="lazy" decoding="async">
+        <span class="p-copy"><span class="k">02 / WORKFLOW</span><span class="p-title">AI 应该长在哪儿？</span><span class="p-caption">看看他现在怎么干活，哪一步最费劲、最重复，或者最容易出错。</span></span>
+        <span class="p-toggle" aria-hidden="true"></span>
+      </summary>
+      <p class="p-detail">别因为要用 AI，就硬给用户造一套新流程。看看他现在怎么干活，哪一步最费劲、最重复，或者最容易出错。AI 就该长在那儿，最好用久了，连它的存在都感觉不到。</p>
+    </details>
 
     <header class="p-head">
       <p class="p-label">02 / IN PRACTICE</p>
@@ -199,21 +214,28 @@ body.plain .grain{opacity:.18}
 3 YEARS IN AI</p>
     </header>
 
-    <article class="p-card c3">
-      <p class="k">03 / FAILURE</p>
-      <h3>它犯错了，怎么办？</h3>
-      <p>演示时挑最好的一次，谁都能做得漂亮。真上线，要看它答错了会怎样：能不能及时发现，能不能退回来，什么时候必须把事情交还给人。这些没想清楚，它就还是个 Demo。</p>
-    </article>
-    <article class="p-card c4">
-      <p class="k">04 / RETURN</p>
-      <h3>用户为什么还会再来？</h3>
-      <p>第一次用，可能只是图个新鲜，也可能刚好有事要办。第二次还愿意来，才说明产品真有用。少绕一步，不用反复解释，结果大多数时候也靠得住——这些小地方，比“用了 AI”重要得多。</p>
-    </article>
+    <details class="p-card c3">
+      <summary>
+        <img class="p-art" src="/home/practice-images/failure.webp" alt="" loading="lazy" decoding="async">
+        <span class="p-copy"><span class="k">03 / FAILURE</span><span class="p-title">它犯错了，怎么办？</span><span class="p-caption">能不能及时发现，能不能退回来，什么时候必须把事情交还给人。</span></span>
+        <span class="p-toggle" aria-hidden="true"></span>
+      </summary>
+      <p class="p-detail">演示时挑最好的一次，谁都能做得漂亮。真上线，要看它答错了会怎样：能不能及时发现，能不能退回来，什么时候必须把事情交还给人。这些没想清楚，它就还是个 Demo。</p>
+    </details>
+    <details class="p-card c4">
+      <summary>
+        <img class="p-art" src="/home/practice-images/return.webp" alt="" loading="lazy" decoding="async">
+        <span class="p-copy"><span class="k">04 / RETURN</span><span class="p-title">用户为什么还会再来？</span><span class="p-caption">第二次还愿意来，才说明产品真有用。</span></span>
+        <span class="p-toggle" aria-hidden="true"></span>
+      </summary>
+      <p class="p-detail">第一次用，可能只是图个新鲜，也可能刚好有事要办。第二次还愿意来，才说明产品真有用。少绕一步，不用反复解释，结果大多数时候也靠得住——这些小地方，比“用了 AI”重要得多。</p>
+    </details>
   </div>
 
   <div class="tools">
-    <div class="t-head"><span>日常工具箱</span><span>拖动试试 ↗</span></div>
-    <div class="t-strip" id="strip"><div class="t-track" id="track2"></div></div>
+    <div class="t-head"><span>日常工具箱</span><button class="t-hint" id="toolHint" type="button" aria-controls="toolNote" aria-expanded="false">拖动试试 ↗</button></div>
+    <p class="t-note" id="toolNote" role="status"></p>
+    <div class="t-arena" id="toolArena" role="group" aria-label="日常 AI 工具"></div>
   </div>
 
   <div class="p-foot">
@@ -337,6 +359,7 @@ body.plain .grain{opacity:.18}
   addEventListener('resize', paintPracticeCards, { passive: true });
   addEventListener('pageshow', paintPracticeCards);
   reduce.addEventListener('change', paintPracticeCards);
+  practice.addEventListener('toggle', paintPracticeCards, true);
 
   /* ---------- wordmark story ---------- */
   function paintMark(frame, s){
@@ -388,74 +411,10 @@ body.plain .grain{opacity:.18}
     bar.classList.add('in');
   }
 
-  /* ---------- toolbox strip ---------- */
-  const PILLS = ['Harness','Codex','Pi Agent','Claude Code','Hermes Agent','Qwen 千问','VS Code','OpenCode','DeepSeek'];
-  const track2 = document.getElementById('track2');
-  const strip = document.getElementById('strip');
-  const html = PILLS.map((name, i) => {
-    const rot = [4,-3,2,-5,3,-2,5,-4,2][i % 9];
-    const off = [10,-18,4,16,-8,12,-14,0,8][i % 9];
-    const alt = i % 3 === 1 ? ' alt' : '';
-    return `<span class="pill${alt}" style="--drop-delay:${i * 50}ms;transform:rotate(${rot}deg) translateY(${off}px)">${name}</span>`;
-  }).join('');
-  track2.innerHTML = html + html;
-
-  if (!reduce.matches && 'IntersectionObserver' in window){
-    strip.classList.add('drop-ready');
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .5) return;
-      strip.classList.add('dropping');
-      observer.disconnect();
-    }, { threshold: .5 });
-    observer.observe(strip);
-  }
-
-  let sx = 0, svel = 0, sdrag = null, half = 0, sraf = null, slast = 0;
-  const measure2 = () => { half = track2.scrollWidth / 2; };
-  measure2();
-  addEventListener('resize', measure2, { passive: true });
-
-  const wrapS = x => { if (!half) return x; return ((x % half) + half) % half - half; };
-  function stripLoop(now){
-    const dt = Math.min(.05, (now - (slast || now)) / 1000);
-    slast = now;
-    if (!sdrag){
-      svel *= Math.pow(.92, dt * 60);
-      if (Math.abs(svel) < .05) svel = 0;
-      sx += svel * dt * 60;
-    }
-    track2.style.transform = `translate3d(${wrapS(sx)}px,0,0)`;
-    if (sdrag || Math.abs(svel) > .05) sraf = requestAnimationFrame(stripLoop);
-    else { sraf = null; slast = 0; }
-  }
-  const stripKick = () => { if (!sraf) { slast = 0; sraf = requestAnimationFrame(stripLoop); } };
-
-  strip.addEventListener('pointerdown', e => {
-    sdrag = { x: e.clientX, sx, moved: 0, t: performance.now() };
-    strip.classList.add('grabbing');
-    stripKick();
-  });
-  addEventListener('pointermove', e => {
-    if (!sdrag) return;
-    const dx = e.clientX - sdrag.x;
-    sdrag.moved = Math.max(sdrag.moved, Math.abs(dx));
-    sx = sdrag.sx + dx;
-    svel = 0;
-    stripKick();
-  });
-  addEventListener('pointerup', e => {
-    if (!sdrag) return;
-    const dt = Math.max(16, performance.now() - sdrag.t);
-    svel = ((sx - sdrag.sx) / dt) * .9;
-    sdrag = null;
-    strip.classList.remove('grabbing');
-    stripKick();
-  });
-  addEventListener('pointercancel', () => { sdrag = null; strip.classList.remove('grabbing'); });
-
-  stripKick();
 })();
 </script>
+<script src="/home/vendor/matter.min.js?v=0.20.0" defer></script>
+<script src="/home/toolbox.js?v=1" defer></script>
 <script src="/assets/music.js?v=1" defer></script>
 </body>
 </html>

@@ -147,7 +147,7 @@ if ('serviceWorker' in navigator) {
     if(!preferImages)setMedia('video');else reportAssets();
   });
   el.video.addEventListener('error',()=>{clearTimeout(videoTimeout);videoFailed=true;videoReady=false;setMedia('images');});
-  const film = "/assets/bloom-intro-hd.mp4";
+  const film = "/assets/bloom-intro-1600.mp4";
   if (film) { el.video.src = film; el.video.load(); }
   else { clearTimeout(videoTimeout); videoFailed = true; reportAssets(); }
   $('modeButton').onclick=()=>{
@@ -256,18 +256,25 @@ if ('serviceWorker' in navigator) {
     }
     return modelRequest;
   }
+  // 开场视频先跑起来再下载模型，两者不抢带宽（模型约 5 MB）。
+  const filmReady=new Promise(resolve=>{
+    let done=false;const finish=()=>{if(done)return;done=true;resolve();};
+    el.video.addEventListener('loadeddata',finish,{once:true});
+    el.video.addEventListener('error',finish,{once:true});
+    setTimeout(finish,6000);
+  });
   // 等缓存层就绪再预下载，保证首次下载能进缓存；之后打开直接命中，约 0.3 秒起好。
   const cacheReady=('serviceWorker' in navigator&&navigator.serviceWorker.ready)
     ?Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,2500))])
     :Promise.resolve();
   // Start the model download without starting the webcam or asking for permission.
-  setTimeout(()=>{if(!document.hidden&&!hands&&!cameraStarting)cacheReady.then(()=>warmHands(),()=>warmHands()).catch(()=>{});},1200);
+  Promise.all([filmReady,cacheReady]).then(()=>{if(!document.hidden&&!hands&&!cameraStarting)warmHands().catch(()=>{});});
   async function prepareHands(generation){
     const started=performance.now();
     const showLoading=()=>{
       if(generation!==cameraGeneration)return;
-      const seconds=Math.ceil((HANDS_TIMEOUT-(performance.now()-started))/1000);
-      status('正在准备手势识别 · 最多再等 '+Math.max(0,seconds)+' 秒，可取消');
+      const elapsed=Math.floor((performance.now()-started)/1000);
+      status('手势模型加载中 · 已 '+elapsed+' 秒（首次打开需下载约 5 MB，之后免下载）');
     };
     $('trackingInfo').textContent='摄像头已获授权 · 正在加载手势模型';
     showLoading();

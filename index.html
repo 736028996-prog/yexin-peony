@@ -290,7 +290,7 @@ if ('serviceWorker' in navigator) {
   // 两个源各取一个小文件试速度，选快的那个下全部。
   async function sourceSpeed(base){
     const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),4000);
+    const timer=setTimeout(()=>controller.abort(),1500);
     const started=performance.now();
     try{
       const response=await fetch(base+'hands.binarypb',{signal:controller.signal});
@@ -303,32 +303,40 @@ if ('serviceWorker' in navigator) {
   async function pickHandsSource(){
     if(!HANDS_MIRROR)return;
     const [local,remote]=await Promise.all([sourceSpeed(HANDS_BASE),sourceSpeed(HANDS_MIRROR)]);
-    handsBase=remote<local?HANDS_MIRROR:HANDS_BASE;
+    handsBase=remote<local*.7?HANDS_MIRROR:HANDS_BASE;
+    window.yexHandsSource=handsBase===HANDS_MIRROR?'mirror':'origin';
+    window.yexHandsProbe=[Math.round(local),Math.round(remote)];
   }
   async function downloadHandsFile(name){
-    const response=await fetch(handsBase+name);
-    if(!response.ok)throw Error('模型组件下载失败：'+name);
-    const expected=handsSizes[name];
-    if(!response.body){
-      const bytes=await response.arrayBuffer();
-      if(expected&&bytes.byteLength!==expected)throw Error('模型组件长度不符：'+name);
-      handsBytes+=bytes.byteLength;handsDone++;
-      return bytes;
-    }
-    const reader=response.body.getReader();
-    const chunks=[];
-    let received=0;
-    for(;;){
-      const {done,value}=await reader.read();
-      if(done)break;
-      chunks.push(value);received+=value.length;handsBytes+=value.length;
-    }
-    const bytes=new Uint8Array(received);
-    let offset=0;
-    for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
-    if(expected&&received!==expected)throw Error('模型组件长度不符：'+name);
-    handsDone++;
-    return bytes.buffer;
+    const controller=new AbortController();
+    let watchdog=setTimeout(()=>controller.abort(),10000);
+    try{
+      const response=await fetch(handsBase+name,{signal:controller.signal});
+      if(!response.ok)throw Error('模型组件下载失败：'+name);
+      const expected=handsSizes[name];
+      if(!response.body){
+        const bytes=await response.arrayBuffer();
+        if(expected&&bytes.byteLength!==expected)throw Error('模型组件长度不符：'+name);
+        handsBytes+=bytes.byteLength;handsDone++;
+        return bytes;
+      }
+      const reader=response.body.getReader();
+      const chunks=[];
+      let received=0;
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done)break;
+        clearTimeout(watchdog);
+        watchdog=setTimeout(()=>controller.abort(),10000);
+        chunks.push(value);received+=value.length;handsBytes+=value.length;
+      }
+      const bytes=new Uint8Array(received);
+      let offset=0;
+      for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
+      if(expected&&received!==expected)throw Error('模型组件长度不符：'+name);
+      handsDone++;
+      return bytes.buffer;
+    }finally{clearTimeout(watchdog);}
   }
   async function readHandsBytes(name){
     try{

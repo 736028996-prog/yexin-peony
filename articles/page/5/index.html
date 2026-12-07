@@ -36,10 +36,15 @@
   .meta{font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
   .item h2{font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
   .item p{margin:0;color:#5e5a52;font-size:14.5px;line-height:1.8}
-  .pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--muted)}
   .pager a{color:var(--ink);opacity:.8}
   .pager a:hover{opacity:1}
   .pager .off{opacity:.3}
+  .nums{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1 1 auto;order:2}
+  .nums a{display:grid;place-items:center;min-width:30px;height:30px;padding:0 7px;border:1px solid var(--line);border-radius:8px;background:#fbfaf7;font-size:12.5px;letter-spacing:.02em;opacity:1}
+  .nums a:hover{background:#efece4}
+  .nums a[aria-current="page"]{background:#2b2724;border-color:#2b2724;color:#f7f4ee}
+  .pgprev{order:1}.pgnext{order:3}
   footer{padding:0 clamp(22px,6vw,64px) clamp(28px,5vw,48px);font-size:12px;letter-spacing:.12em;color:var(--muted)}
   @media(max-width:600px){.intro-link{font-size:11px}nav{gap:15px}nav a{font-size:12px;letter-spacing:.1em}.topics a{min-height:34px;padding:0 14px;font-size:12px}}
 
@@ -134,7 +139,7 @@
     <p>OpenRouter 和斯坦福 HAI 的数据说，中国模型的周调用量首次超过美国，我不意外。去年给文案模块选 GPT-4o mini，主要是因为英文 Listing 的质量，当时拿十来条文案和 DeepSeek 比过，英文偏直译。如果重新考虑旧模块的选型，我最没把握的是 Shopee 上的东南亚语言。</p>
   </article>
 </div>
-<div class="pager"><a href="../../../articles/page/4/">← 上一页</a><span>第 5 / 10 页</span><a href="../../../articles/page/6/">下一页 →</a></div>
+<div class="pager"><a class="pgprev" href="/articles/page/4/">← 上一页</a><span class="nums"><a href="/articles/">1</a><a href="/articles/page/2/">2</a><a href="/articles/page/3/">3</a><a href="/articles/page/4/">4</a><a href="/articles/page/5/" aria-current="page">5</a><a href="/articles/page/6/">6</a><a href="/articles/page/7/">7</a><a href="/articles/page/8/">8</a><a href="/articles/page/9/">9</a><a href="/articles/page/10/">10</a></span><a class="pgnext" href="/articles/page/6/">下一页 →</a></div>
 </main>
 </body>
 </html>

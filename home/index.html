@@ -55,7 +55,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
-  .home{padding:0;display:flex;flex-direction:column;background:#0a1014}
+  .home{padding:0;display:flex;flex-direction:column;background:#d9a274}
   [data-bg]{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
   #orbit{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}#orbit .spin{animation:spin 90s linear infinite}#orbit .spin2{animation:spin 140s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}.home .bar{color:#0d1b1e}
   .home .bar{padding:26px clamp(20px,4vw,56px)}
@@ -63,12 +63,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px Manrope,system-ui;letter-spacing:.08em;text-transform:uppercase;color:rgba(13,27,30,.66)}
   .eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
   .hero-content h1{margin-top:22px;font:350 clamp(46px,6.2vw,104px)/1.05 Fraunces,"Songti SC",serif;letter-spacing:-.01em;color:#0d1b1e}
-  .hero-content h1 em{font-style:italic;font-weight:300;color:#2b5d58}
+  .hero-content h1 em{font-style:italic;font-weight:300;color:#8a3b12}
   .hero-content .sub{margin-top:26px;font-size:18px;line-height:1.7;letter-spacing:.02em;color:rgba(13,27,30,.72);max-width:520px}
   .ctas{margin-top:36px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:#0d1b1e;color:#e9ece6;font-weight:600;font-size:15px;text-decoration:none;transition:transform .3s,box-shadow .3s}
   .btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(13,27,30,.3)}
-  .btn i{width:8px;height:8px;border-radius:50%;background:#9fd8c2;box-shadow:0 0 10px #9fd8c2}
+  .btn i{width:8px;height:8px;border-radius:50%;background:#f0a868;box-shadow:0 0 10px #f0a868}
   .link{font-weight:600;font-size:15px;text-decoration:none;border-bottom:1.5px solid rgba(13,27,30,.3);padding-bottom:2px}
   .link:hover{border-color:#0d1b1e}
   .rv{opacity:0;transform:translateY(16px);filter:blur(8px);animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0)*1ms)}
@@ -79,7 +79,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <body>
 <div class="home">
   <canvas data-bg data-focus=".5,.5" aria-hidden="true"></canvas>
-  <svg id="orbit" aria-hidden="true"></svg>
+  
   <header class="bar">
     <a class="intro-link" href="/">← 返回开场</a>
     <nav aria-label="网站导航">
@@ -100,12 +100,5 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   </main>
 </div>
 <script src="/home/bg.js"></script>
-<script>
-(()=>{const hero=document.querySelector('.home'),svg=document.getElementById('orbit');const IA=16/9,ZOOM=1.06;
-const draw=()=>{const W=hero.clientWidth,H=hero.clientHeight,sa=W/H;const sx=(sa>IA?1:sa/IA)/ZOOM,sy=(sa>IA?IA/sa:1)/ZOOM;
-const cx=((1.54-.5)/sx+.5)*W,cy=((1.3-.5)/sy+.5)*H,R=1.87/sy*H;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-const ring=(r,cls,dash,dotA)=>{const a=dotA*Math.PI/180;return `<g class="${cls}" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(233,236,230,.16)" stroke-width="1" stroke-dasharray="${dash}"/><circle cx="${cx+r*Math.cos(a)}" cy="${cy+r*Math.sin(a)}" r="3.5" fill="#cfeee2" style="filter:drop-shadow(0 0 6px #9fd8c2)"/></g>`};
-svg.innerHTML=ring(R-.16*R/1.87,'spin','2 6',228)+ring(R-.36*R/1.87,'spin2','',205)};new ResizeObserver(draw).observe(hero)})();
-</script>
 </body>
 </html>

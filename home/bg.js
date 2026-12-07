@@ -1,4 +1,4 @@
-/* Eclipse — motion background (your image, animated)
+/* Sandstorm — motion background (your image, animated)
  * Usage: <canvas data-bg></canvas> inside any positioned container, then <script src="bg.js"></script>.
  * Keep scene.jpg next to this file. Serve over http(s) — browsers block textures from file://.
  * Optional: <canvas data-bg data-focus="x,y"> picks which part of the image stays in view when cropped (0..1).
@@ -68,14 +68,58 @@ vec2 drift(vec2 iu,float amp,float speed){
 // sample with optional blur (mip bias) — gradients with baked grain read cleaner blurred, then fresh grain on top
 vec3 soft(vec2 iu,float lod){return textureLod(img,iu,lod*.2).rgb;}   // near-full detail: the image is the hero
 vec3 grain(vec3 c,float amt){return c+(hash(gl_FragCoord.xy+fract(t*7.)*91.)-.5)*amt*.55;}   // light dither only
+// Flow-map advection: the texture streams along \`dir\` forever without sliding off the image.
+// Two copies offset half a cycle apart crossfade, so the reset of each is never visible.
+// iu: image uv, dir: flow direction (image uv units / cycle), period: seconds per cycle, lod: blur
+vec3 flowSample(vec2 iu,vec2 dir,float period,float lod){
+  float ph=fract(t/period);
+  float ph2=fract(t/period+.5);
+  float w=abs(ph-.5)*2.;                                 // weight of copy 2 (0 when copy 1 is mid-cycle)
+  vec3 a=textureLod(img,iu-dir*(ph-.5),lod*.4).rgb;
+  vec3 b=textureLod(img,iu-dir*(ph2-.5),lod*.4).rgb;
+  return mix(a,b,w);
+}
+// Depth parallax from maps.r (white = near). The screen point s shows image point i where
+// s = i + cam*(depth(i) - focal). Solve for i with a few fixed-point steps: near layers slide
+// over far ones with no tearing, the way a real camera move would.
+float depthAt(vec2 iu){return textureLod(maps,iu,1.).r;}
+vec2 parallax(vec2 iu,vec2 cam,float focal){
+  vec2 i=iu;
+  for(int k=0;k<5;k++){ i=iu-cam*(depthAt(i)-focal); }
+  return i;
+}
+// a slow, looping camera drift plus the pointer
+vec2 camMove(float amp,float speed){
+  vec2 auto_=vec2(sin(t*speed),sin(t*speed*.71+1.3)*.6)*amp;
+  return auto_+(m-.5)*vec2(2.,1.4)*amp;
+}
+// mist: soft drifting banks. dir = drift direction, scale = bank size
+float mist(vec2 p,vec2 dir,float scale){
+  vec2 q=p*scale+dir*t;
+  float n=dn(q)*.55+dn(q*2.1+vec2(3.1,1.7)-dir*t*.6)*.3+dn(q*4.3-dir*t*.3)*.15;
+  return smoothstep(.35,.85,n);
+}
+// light shafts: soft streaks along \`dir\` (unit, image space), shimmering slowly
+float shafts(vec2 p,vec2 dir,float freq){
+  vec2 nrm=vec2(-dir.y,dir.x);
+  float x=dot(p,nrm)*freq;
+  float a=dn(vec2(x,t*.08))*.6+dn(vec2(x*2.3+5.,t*.11))*.4;
+  return smoothstep(.45,.9,a);
+}
 void main(){
   vec2 uv=gl_FragCoord.xy/r;
   vec2 iu=cover(uv,1.06);
-  iu=drift(iu,.035,.05);                               // gentle, so the disc edge stays put for the orbit rings
-  vec3 c=soft(iu,2.5);
-  vec2 g=gl_FragCoord.xy+fract(t*9.)*100.;              // chunky film grain, slightly different per channel
-  c+=(vec3(hash(g),hash(g+17.),hash(g+31.))-.5)*.07;
-  fragColor=vec4(c,1.);
+  iu+=(m-.5)*vec2(.012,.006);
+  float sky=smoothstep(.12,.26,iu.y);                    // the streaked sky, not the skyline below
+  // wind: streams along the streaks, curving a little with height
+  vec2 wind=normalize(vec2(1.,-.3+.25*(iu.y-.6)))*.05;
+  vec3 streams=flowSample(iu+(vec2(dn(iu*6.+t*.2),dn(iu*6.-t*.2+4.))-.5)*.01,wind,7.,.3);
+  vec3 still=textureLod(img,iu,0.).rgb;
+  vec3 c=mix(still,streams,sky);
+  // dust haze rolling over the skyline
+  float dust=mist(vec2(iu.x*ia,iu.y),vec2(.04,.0),3.)*smoothstep(.3,.05,iu.y);
+  c=mix(c,vec3(.93,.78,.62),dust*.35);
+  fragColor=vec4(grain(c,.02),1.);
 }
 `;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };

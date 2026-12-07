@@ -154,7 +154,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   };
   function manual(value){
     autoBloom=false;
-    if(inputMode!=='manual'){inputMode='manual';stopCamera();}
+    if(inputMode!=='manual'||cameraStarting){inputMode='manual';stopCamera();}
     target=clamp(value);status('手动控制 · 滚轮、左右拖动或滑块');
   }
   $('manualButton').onclick=()=>manual(progress);
@@ -207,64 +207,84 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     for(const [a,b] of connections){ctx.beginPath();ctx.moveTo(p[a].x*640,p[a].y*480);ctx.lineTo(p[b].x*640,p[b].y*480);ctx.stroke();}
     ctx.fillStyle='#ac7e7d';for(const v of p){ctx.beginPath();ctx.arc(v.x*640,v.y*480,3,0,Math.PI*2);ctx.fill();}
   }
-  const MODEL_SOURCES=[
-    '/hands/',
-    'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'
-  ];
-  function loadHands(base){
+  const HANDS_BASE='/hands/';
+  const HANDS_TIMEOUT=45000;
+  function loadHands(){
     if(window.Hands)return Promise.resolve();
     return new Promise((resolve,reject)=>{
-      const script=document.createElement('script');script.src=base+'hands.js';script.crossOrigin='anonymous';
-      const timer=setTimeout(()=>{script.remove();reject(Error('手势脚本下载超时'));},12000);
-      script.onload=()=>{clearTimeout(timer);window.Hands?resolve():reject(Error('手势脚本不可用'));};
-      script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error('手势脚本下载失败'));};document.head.append(script);
+      const script=document.createElement('script');
+      script.src=HANDS_BASE+'hands.js';
+      const finish=error=>{
+        clearTimeout(timer);
+        if(error){script.remove();reject(error);}
+        else resolve();
+      };
+      const timer=setTimeout(()=>finish(Error('手势组件下载超时')),12000);
+      script.onload=()=>finish(window.Hands?null:Error('手势组件不可用'));
+      script.onerror=()=>finish(Error('手势组件下载失败'));
+      document.head.append(script);
     });
   }
   async function prepareHands(generation){
-    const failures=[];
-    for(let i=0;i<MODEL_SOURCES.length;i++){
+    const started=performance.now();
+    const showLoading=()=>{
+      if(generation!==cameraGeneration)return;
+      const seconds=Math.ceil((HANDS_TIMEOUT-(performance.now()-started))/1000);
+      status('正在准备手势识别 · 最多再等 '+Math.max(0,seconds)+' 秒，可取消');
+    };
+    showLoading();
+    const countdown=setInterval(showLoading,1000);
+    let timer,candidate;
+    const initialize=async()=>{
+      await loadHands();
       if(generation!==cameraGeneration)return null;
-      status('正在加载手势模型 · 线路 '+(i+1)+'/'+MODEL_SOURCES.length+'，请稍候');
-      let candidate=null,timer;
-      try{
-        await loadHands(MODEL_SOURCES[i]);
-        if(generation!==cameraGeneration)return null;
-        candidate=new window.Hands({locateFile:file=>MODEL_SOURCES[i]+file});
-        candidate.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.65,minTrackingConfidence:.6});
-        candidate.onResults(result=>{if(generation===cameraGeneration)results(result);});
-        await Promise.race([candidate.initialize(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('手势模型初始化超时')),20000);})]);
-        if(generation!==cameraGeneration){Promise.resolve(candidate.close()).catch(()=>{});return null;}
-        return candidate;
-      }catch(error){
-        failures.push(error.message);console.warn('MediaPipe 加载线路失败',MODEL_SOURCES[i],error);
-        if(candidate)Promise.resolve(candidate.close()).catch(()=>{});
-      }finally{clearTimeout(timer);}
+      candidate=new window.Hands({locateFile:file=>HANDS_BASE+file});
+      candidate.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.65,minTrackingConfidence:.6});
+      candidate.onResults(result=>{if(generation===cameraGeneration)results(result);});
+      try{await candidate.initialize();}
+      catch(error){
+        try{await candidate.close();}catch{}
+        throw error;
+      }
+      if(generation===cameraGeneration)return candidate;
+      await candidate.close();
+      return null;
+    };
+    try{
+      return await Promise.race([
+        initialize(),
+        new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('手势模型加载超时')),HANDS_TIMEOUT);})
+      ]);
+    }finally{
+      clearTimeout(timer);
+      clearInterval(countdown);
     }
-    throw Error('手势模型下载或初始化失败，请检查网络后重试（摄像头权限不代表模型已就绪）');
   }
   function stopCamera(){
-    cameraGeneration++;cameraStarting=false;$('cameraButton').disabled=false;
+    cameraGeneration++;cameraStarting=false;
     stream?.getTracks().forEach(track=>track.stop());stream=null;el.camera.srcObject=null;
     const previous=hands;hands=null;if(previous)Promise.resolve(previous.close()).catch(()=>{});
     ctx.clearRect(0,0,640,480);$('cameraButton').textContent='启用摄像头';$('trackingInfo').textContent='摄像头已关闭 · 手动控制';
   }
   async function startCamera(){
-    if(cameraStarting)return;
+    if(cameraStarting){manual(progress);return;}
     autoBloom=false;
     if(inputMode==='camera'){inputMode='manual';stopCamera();status('手动控制 · 滚轮、左右拖动或滑块');return;}
     if (!gestureFrames.src) gestureFrames.src = '/assets/bloom-gesture.jpg';
-    const generation=++cameraGeneration;cameraStarting=true;$('cameraButton').disabled=true;
-    status('正在请求摄像头与加载手势模型…');
+    const generation=++cameraGeneration;cameraStarting=true;$('cameraButton').textContent='取消启动';
+    status('正在启动摄像头，可取消');
     let pendingStream=null,stage='camera';
     try{
       if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('请通过 localhost 或 HTTPS 打开');
       // 先拿摄像头，拒绝权限时立即降级，无需等待模型下载。
       pendingStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}});
       if(generation!==cameraGeneration){pendingStream.getTracks().forEach(t=>t.stop());return;}
-      stream=pendingStream;el.camera.srcObject=stream;await el.camera.play();stage='model';
-      hands=await prepareHands(generation);
+      stream=pendingStream;el.camera.srcObject=stream;await el.camera.play();
       if(generation!==cameraGeneration)return;
-      if(generation!==cameraGeneration)return;
+      stage='model';
+      const prepared=await prepareHands(generation);
+      if(generation!==cameraGeneration){await prepared?.close();return;}
+      hands=prepared;
       inputMode='camera';handIsOpen=false;target=0;filtered=0;lastSeen=performance.now();lastCameraFrame=-1;
       $('cameraButton').textContent='关闭摄像头';status('张开手以盛放 · 握拳或移开以收合');
     }catch(error){
@@ -272,8 +292,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       inputMode='manual';stopCamera();
       const reason=error.name==='NotAllowedError'?'未获得摄像头权限':error.name==='NotFoundError'?'未找到摄像头':error.message;
       $('trackingInfo').textContent=stage==='model'?'摄像头已获授权 · 手势模型未就绪':'摄像头未能启动';
-      status(reason+' · 已切换手动控制');
-    }finally{if(generation===cameraGeneration){cameraStarting=false;$('cameraButton').disabled=false;}}
+      if(stage==='model'){
+        console.warn('MediaPipe 初始化失败',error);
+        $('cameraButton').textContent='重试摄像头';
+        status('手势模型暂未就绪 · 可重试或使用滑块');
+      }else status(reason+' · 已切换手动控制');
+    }finally{if(generation===cameraGeneration)cameraStarting=false;}
   }
   $('cameraButton').onclick=startCamera;
   function tick(now){

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>咔卡 · 吃什么，长什么</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap navin">
+    <a class="logo" href="#top"><img src="img/cat.png?v=2" alt="">咔卡</a>
+    <nav>
+      <a class="btn sm" href="demo.html">玩 Demo</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap heroin">
+    <div class="herotxt">
+      <p class="tag">AI 产品经理作品 · 饮食陪伴类产品</p>
+      <h1>吃什么，<br>农场就长什么。</h1>
+      <p class="lead">一个陪坚持不下去的人，慢慢吃好、慢慢变好的像素农场。<br>不算精确热量，不排名，不羞辱；吃多了也没关系，明天接着来。</p>
+      <div class="cta"><a class="btn" href="demo.html">▶ 打开交互 Demo</a></div>
+    </div>
+    <div class="herofarm" aria-hidden="true">
+      <div class="scene" id="heroScene"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta2">
+  <div class="wrap center">
+    <h2 class="h">亲手种一块菜地</h2>
+    <p class="sub">选一顿饭，看看你的农场会长出什么。</p>
+    <a class="btn" href="demo.html">▶ 打开交互 Demo</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 咔卡 · 保留所有权利。首次发布：2026 年 12 月。本页为产品概念演示，数据和台词均为示例，未经许可请勿转载或用于商业用途。</p>
+    <p class="credit">像素素材：<a href="https://itsbaydev.itch.io/cozyfields-16x16-assetpack" target="_blank" rel="noopener">CozyFields</a> by ItsBaydev（可商用，署名可选）；
+    小鸡：<a href="https://vlcrngh.itch.io/chi" target="_blank" rel="noopener">Chicken player animations</a> by VLCRNGH（可商用，署名可选）。陪伴角色“躺平猫”为原创像素画。</p>
+  </div>
+</footer>
+
+<script>
+// hero mini farm
+(function(){
+  const s=document.getElementById('heroScene');
+  const items=[
+    ['tree1',4,4,4],['tree0',84,40,3.2],['coop',66,4,3.2],
+    ['leaf3',30,14,4],['car3',40,14,4],['tom3',50,10,4],['corn3',30,30,3.5],['leaf2',42,36,4],
+    ['fruit3',6,56,4],['fruit2',19,58,4],
+    ['cat',12,78,4],['chicken',60,52,1.7],
+    ['cow1',62,72,3.2],['pig1',46,76,3],['deco0',30,82,3]
+  ];
+  for(const [n,x,y,sc] of items){
+    const i=new Image(); i.src='img/'+n+'.png?v=2'; i.className='spr';
+    i.style.left=x+'%'; i.style.top=y+'%'; i.onload=()=>{i.style.width=(i.naturalWidth*sc)+'px'}; s.appendChild(i);
+  }
+})();
+</script>
+</body>
+</html>

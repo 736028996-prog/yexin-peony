@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>咔卡 · 交互 Demo</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="demo-body">
+<header class="nav">
+  <div class="wrap navin">
+    <a class="logo" href="index.html"><img src="img/cat.png?v=2" alt="">咔卡 · Demo</a>
+    <nav><a href="index.html">← 返回介绍</a></nav>
+  </div>
+</header>
+
+<main class="demo">
+  <section class="panel">
+    <h2>选一顿饭，记录一下</h2>
+    <p class="hint">点一顿饭，就当你拍了这张照片。</p>
+
+    <p class="label">用餐时段</p>
+    <div class="row" id="slots"></div>
+
+    <p class="label">今天吃了什么</p>
+    <div class="meals" id="meals"></div>
+
+    <p class="label">节奏档位</p>
+    <div class="row" id="gears"></div>
+
+    <p class="label">试试这些情况</p>
+    <div class="tools">
+      <button class="btn sm ghost" id="sleepBtn">模拟好几天没来</button>
+      <button class="btn sm ghost" id="harvestBtn">收获成熟的作物</button>
+      <button class="btn sm ghost" id="resetBtn">重新开始</button>
+    </div>
+
+    <p class="label" style="margin-top:18px">发生了什么</p>
+    <div class="log" id="log"><p>欢迎来到小胖的农场。先选一顿饭试试吧。</p></div>
+  </section>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="top">
+        <span class="streak" id="streak">连续 0 天</span>
+        <span class="title">小胖的农场</span>
+        <span class="gear" id="gearTag">稳步走</span>
+      </div>
+      <div class="kcal" id="kcal">今日约 <b id="kcalNum">0</b> / 1600 千卡（粗略估计）<div class="b"><i id="kcalBar" style="width:0"></i></div></div>
+      <div class="farm" id="farm"></div>
+      <div class="zzz">Z z z</div>
+      <div class="hud"><img src="img/cat.png?v=2" alt=""><p id="say">拍第一顿饭，种下第一颗种子吧喵～</p></div>
+      <div class="tab"><span>农场</span><span>聚会</span><span class="shot" id="shot">拍照</span><span>角色</span><span>我的</span></div>
+
+      <div class="modal" id="modal"><div class="box" id="box"></div></div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>素材：<a href="https://itsbaydev.itch.io/cozyfields-16x16-assetpack" target="_blank" rel="noopener">CozyFields</a> by ItsBaydev；小鸡 <a href="https://vlcrngh.itch.io/chi" target="_blank" rel="noopener">Chicken player animations</a> by VLCRNGH。躺平猫为原创。数据与台词均为示例。© 2026 咔卡 · 保留所有权利，未经许可请勿转载或用于商业用途。</p>
+  </div>
+</footer>
+
+<script src="demo.js?v=2"></script>
+</body>
+</html>

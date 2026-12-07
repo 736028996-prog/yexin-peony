@@ -22,6 +22,12 @@
   h2{font-weight:500;font-size:15px;letter-spacing:.18em;margin:44px 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
   p{margin:14px 0}
   .project{border-top:1px solid var(--line);padding-top:26px}
+  .project + .project{margin-top:64px}
+  .project-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .flower-preview{position:relative;min-height:280px;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden}
+  .flower-preview img{width:52%;max-width:290px;mix-blend-mode:multiply}
+  .flower-preview .preview-title{font-size:clamp(23px,4vw,34px);margin:0}
+  @media(max-width:480px){.flower-preview{padding:20px;min-height:220px}.flower-preview img{width:48%}}
   .project-meta{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:11px;letter-spacing:.12em}
   .preview{margin:22px 0 28px;padding:clamp(24px,5vw,44px);background:#ebe8df;border:1px solid var(--line);border-radius:3px}
   .preview-label{margin:0 0 20px;font-size:11px;letter-spacing:.14em;color:#777267}
@@ -70,6 +76,22 @@
     <a class="demo-link" href="/projects/baida-clip/" target="_blank" rel="noopener noreferrer">查看项目演示 <span aria-hidden="true">↗</span></a>
     <p class="demo-note">新窗口打开项目介绍与流程演示，完整工具需在本地运行。</p>
   </article>
+  <article class="project" aria-labelledby="project-peony-title">
+    <div class="project-meta"><span>02 / In full bloom</span><span>手势 · 交互实验</span></div>
+    <div class="preview flower-preview">
+      <div><p class="preview-label">牡丹 · 手势开合</p><p class="preview-title">手心一开，<br>一朵花盛放。</p></div>
+      <img src="/assets/bloom-video.webp" alt="盛开的浅粉色牡丹" loading="lazy" width="1600" height="1600">
+    </div>
+    <h2 id="project-peony-title">In full bloom · 牡丹手势交互</h2>
+    <p class="description">从个站开场生长出来的交互实验。开启摄像头，用张手与握拳控制牡丹绽放；也可以拖动滑块、左右拖动或用滚轮，慢慢看一朵花开。手势识别在浏览器内完成。</p>
+    <ul class="tags" aria-label="项目特点"><li>手势识别</li><li>视频交互</li><li>浏览器内处理</li><li>代码开源</li></ul>
+    <div class="project-actions">
+      <a class="demo-link" href="https://736028996-prog.github.io/peony-gesture/" target="_blank" rel="noopener noreferrer">体验花开 <span aria-hidden="true">↗</span></a>
+      <a class="demo-link" href="https://github.com/736028996-prog/peony-gesture" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="demo-note">开启手势需允许摄像头访问；无需摄像头也能手动体验。</p>
+  </article>
+
 </main>
 </body>
 </html>

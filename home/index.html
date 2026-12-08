@@ -317,7 +317,7 @@ body.plain .grain{opacity:.18}
   };
   const smooth = t => { t = Math.min(1, Math.max(0, t)); return t*t*(3 - 2*t); };
 
-  let story = 0, vel = 0, target = 0, want = 0, seeking = false, shown = 0;
+  let story = 0, target = 0, want = 0, shown = 0;
 
   /* one request for the film, and none on phones or reduced motion, where it is never shown */
   const filmURL = v.dataset.src;
@@ -332,14 +332,18 @@ body.plain .grain{opacity:.18}
     fetch(filmURL).then(r => r.blob()).then(b => mount(URL.createObjectURL(b))).catch(() => mount(filmURL));
   }
   loadFilm();
+  const frameTime = () => (Math.round(want) + .5) / FPS;
+  let seekAt = 0;
   const seek = () => {
-    if (seeking || v.readyState < 1) return;
-    const t = (Math.round(want) + .5) / FPS;
+    if (v.readyState < 1) return;
+    const t = frameTime();
     if (Math.abs(v.currentTime - t) < .02) { shown = Math.round(want); return; }
-    seeking = true;
+    const now = performance.now();
+    if (now - seekAt < 120) return;   // one seek at a time, but never stuck on a lost event
+    seekAt = now;
     v.currentTime = t;
   };
-  v.addEventListener('seeked', () => { seeking = false; shown = Math.round(want); seek(); });
+  v.addEventListener('seeked', () => { seekAt = 0; seek(); });
 
   /* scroll: at most one update per frame, and no layout reads */
   let scrollQueued = false;
@@ -410,25 +414,21 @@ body.plain .grain{opacity:.18}
   function start(){
     if (looping || reduce.matches || small.matches) return;
     looping = true;
-    lastNow = 0;
     requestAnimationFrame(loop);
   }
   function loop(now){
-    const dt = Math.min(.05, lastNow ? (now - lastNow) / 1000 : 1 / 60);
+    const dt = Math.min(.4, lastNow ? (now - lastNow) / 1000 : 1 / 60);
     lastNow = now;
-    vel += (26 * (target - story) - 10 * vel) * dt;
-    story += vel * dt;
-    story = Math.max(target - .55, Math.min(target + .55, story));
+    // Time-based easing, so the film catches up in ~120ms whatever the frame rate does.
+    story = dt > .25 ? target : story + (target - story) * (1 - Math.exp(-dt / .12));
+    if (Math.abs(target - story) < .002) story = target;
     want = curve(story);
     seek();
     paintMark(want, story);
-    if (Math.abs(target - story) > .002 || Math.abs(vel) > .06){
-      requestAnimationFrame(loop);
-      return;
-    }
+    // Keep ticking while the film has not reached its frame yet, for a bounded time.
+    const pending = v.readyState >= 1 && Math.abs(v.currentTime - frameTime()) > .02 && performance.now() - seekAt < 1600;
+    if (story !== target || pending){ requestAnimationFrame(loop); return; }
     /* settled: stop, so an idle page stops painting and decoding */
-    story = target; vel = 0; want = curve(story);
-    seek(); paintMark(want, story);
     looping = false;
   }
   if (!reduce.matches && !small.matches){

@@ -123,5 +123,14 @@
   document.head.append(style);
   document.body.append(button);
   render();
-  play();
+  // 首屏视频优先用带宽：等它能播了再开始放音乐，最多等 6 秒。
+  (function startMusic(){
+    const film = document.getElementById('film');
+    if (!film || film.readyState >= 2) { play(); return; }
+    let started = false;
+    const go = () => { if (started) return; started = true; play(); };
+    film.addEventListener('loadeddata', go, { once: true });
+    film.addEventListener('error', go, { once: true });
+    setTimeout(go, 6000);
+  })();
 })();

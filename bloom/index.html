@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script defer src="/assets/music.js?v=default-on-2"></script>
+<link rel="stylesheet" href="/assets/peony-cursor.css?v=flower-only">
+<script defer src="/assets/peony-pointer.js?v=flower-navigation"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F3EE">
+<title>In full bloom. — 牡丹</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3ee;--ink:#48453f;--muted:#89857d;--line:#d8d3ca;--bloom:0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;font-weight:400}button,input{font:inherit}button{color:inherit;background:none;border:0;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:1px solid #9a706e;outline-offset:6px}button:disabled{opacity:.4;cursor:wait}[hidden]{display:none!important}
+.scene{min-height:100svh;display:grid;grid-template-columns:1fr min(54vw,76svh,820px) 1fr;align-items:center;padding:100px 6vw 130px;isolation:isolate;overflow:hidden}
+.title{font-family:Didot,"Bodoni MT","Times New Roman",serif;font-size:clamp(26px,3vw,53px);font-weight:400;line-height:1.2;letter-spacing:-.045em;margin:0;white-space:nowrap;z-index:2}.botanical{justify-self:end;z-index:2;white-space:nowrap}.botanical strong{display:block;font-family:"Songti SC",SimSun,serif;font-size:21px;font-weight:400;letter-spacing:.32em;margin-bottom:16px}.botanical span{font-size:10px;letter-spacing:.15em;color:var(--muted)}
+.flower{position:relative;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:ew-resize;user-select:none;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle closest-side,#000 84%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 84%,transparent 100%)}
+.media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.stills{position:absolute;inset:0}.stills img{will-change:transform,opacity}.placeholder{position:absolute;inset:20%;border:1px solid var(--line);border-radius:50%;display:grid;place-content:center;text-align:center;font-size:11px;letter-spacing:.15em;line-height:2.3;color:var(--muted)}
+.top{position:fixed;top:32px;left:36px;right:36px;display:flex;justify-content:space-between;align-items:start;z-index:5;pointer-events:none}.top>*{pointer-events:auto}.readout{font-size:10px;letter-spacing:.12em;color:var(--muted)}.readout b{font-weight:400;color:var(--ink);margin-right:20px}.readout output{margin-left:24px;font-variant-numeric:tabular-nums;display:inline-block;min-width:36px}.hairline{margin-top:14px;width:160px;height:1px;background:var(--line)}.hairline i{display:block;height:1px;background:#9a706e;width:calc(var(--bloom)*100%)}.toggle{font-size:10px;letter-spacing:.1em;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.bottom{position:fixed;bottom:33px;left:50%;transform:translateX(-50%);width:min(450px,calc(100% - 48px));text-align:center;z-index:4}.status{font-size:11px;color:var(--muted);line-height:1.8;margin:0 0 18px;min-height:20px;letter-spacing:.06em}.status .dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:#a5807c;margin:0 8px 2px 0}.controls{display:flex;align-items:center;gap:18px;justify-content:center;font-size:10px;letter-spacing:.12em;color:var(--muted)}input[type=range]{width:200px;max-width:46vw;height:18px;accent-color:#a5807c;background:transparent;cursor:ew-resize}input[type=range]{appearance:none;-webkit-appearance:none}input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--line)}input[type=range]::-webkit-slider-thumb{appearance:none;width:7px;height:7px;border-radius:50%;background:#a5807c;margin-top:-3px}input[type=range]::-moz-range-track{height:1px;background:var(--line)}input[type=range]::-moz-range-thumb{width:7px;height:7px;border:0;background:#a5807c}
+.tools{position:fixed;bottom:30px;left:36px;max-width:260px;z-index:6;font-size:10px;color:var(--muted);line-height:2}.toolrow{display:flex;gap:18px}.tools button{padding:4px 0;border-bottom:1px solid var(--line);font-size:10px}.uploads{display:flex;gap:16px;margin-top:10px}.uploads label{cursor:pointer;border-bottom:1px solid var(--line)}.uploads input{position:absolute;width:1px;height:1px;opacity:0}.uploads label:focus-within{outline:1px solid #a5807c;outline-offset:4px}.asset-info{margin-top:8px;font-size:9px;letter-spacing:.03em;max-width:260px}.camera{position:fixed;bottom:30px;right:36px;width:196px;z-index:6;color:var(--muted);font-size:10px}.camera summary{cursor:pointer;text-align:right;list-style:none;letter-spacing:.12em;padding:10px 0}.camera summary::after{content:' +';margin-left:8px}.camera[open] summary::after{content:' −'}.monitor{aspect-ratio:4/3;position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#e8e5de}.monitor video,.monitor canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform:scaleX(-1)}.monitor video{opacity:.65}.camera p{font-size:9px;text-align:right;line-height:1.7;margin:8px 0 0}.debug-off .debug{display:none}.debug-off .top{justify-content:flex-end}.manual{color:#9a706e!important}
+@media(min-width:1100px){.title{transform:translateX(1vw)}.botanical{transform:translateX(-1vw)}}
+@media(max-width:850px){.scene{grid-template-columns:1fr 1fr;padding:120px 25px 220px;align-content:center;row-gap:18px}.flower{grid-column:1/-1;grid-row:1;width:min(90vw,60svh);justify-self:center}.title{font-size:30px;align-self:start}.botanical{align-self:start}.botanical strong{font-size:16px;margin:0 0 9px}.botanical span{font-size:8px}.top{top:23px;left:24px;right:24px}.tools{left:24px;bottom:94px;max-width:210px}.camera{right:24px;bottom:94px;width:145px}.bottom{bottom:23px}.status{font-size:10px;margin-bottom:8px}.asset-info{max-width:190px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.stills img{will-change:auto}}
+.entry-link{display:inline-block;margin-top:17px;padding:9px 19px;border:1px solid var(--line);border-radius:99px;color:var(--ink);font-size:11px;letter-spacing:.12em;text-decoration:none}
+.entry-link:hover{background:#ebe6dc}
+.project-actions{display:flex;align-items:center;gap:12px}.project-actions .entry-link{margin-top:0;white-space:nowrap}
+#cameraButton{padding:3px 0;border-bottom:1px solid var(--line);font-size:10px;color:var(--muted)}
+@media(max-width:850px){.tools,.camera{bottom:139px}}
+</style>
+<meta name='robots' content='max-image-preview:large' />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+
+
+<style>.tools,.asset-info{display:none!important}</style>
+</head>
+<body class="debug-off">
+<header class="top">
+  <div class="readout debug"><b>01</b>画面进度 <output id="percent">0%</output><div class="hairline"><i></i></div></div>
+  <button class="toggle" id="debugToggle" aria-pressed="true">显示调试 ↙</button>
+</header>
+<main class="scene">
+  <h1 class="title">In full bloom.</h1>
+  <div class="flower" id="flower" role="group" aria-label="牡丹开合画面，可左右拖动控制">
+    <div class="placeholder" id="placeholder">等待一朵花<br>请选入首帧与尾帧</div>
+    <div class="stills" id="stills"><img id="startImage" class="media" alt="含苞的浅粉色牡丹" hidden><img id="endImage" class="media" alt="盛开的浅粉色牡丹" hidden></div>
+    <video id="bloomVideo" class="media" muted playsinline preload="auto" hidden></video>
+    <canvas id="gestureBloom" class="media" width="1024" height="1024" aria-hidden="true" hidden></canvas>
+  </div>
+  <div class="botanical"><strong>叶馨 /</strong><span>AI Product Manager</span></div>
+</main>
+<div class="bottom">
+  <p class="status" role="status" id="status"><span class="dot"></span>花正自己开合 · 拖动滑块或开启摄像头即可手动控制。</p>
+  <div class="controls"><span>含苞</span><input id="progress" type="range" min="0" max="1" step="0.001" value="0" aria-label="开花进度"><span>盛放</span></div>
+  <button id="cameraButton">启用摄像头</button><br>
+  <a class="entry-link" href="/home/">进入主页 <span aria-hidden="true">↗</span></a>
+</div>
+<aside class="tools debug">
+  <div class="toolrow"><button id="modeButton">切换至视频</button><button id="manualButton">手动控制</button></div>
+  <div class="uploads"><label>上传首帧<input id="startFile" type="file" accept="image/*"></label><label>上传尾帧<input id="endFile" type="file" accept="image/*"></label></div>
+  <div class="asset-info" id="assetInfo">正在检查同目录素材…</div>
+</aside>
+<details class="camera debug" id="cameraPanel" open>
+  <summary>02 摄像头 / HAND TRACKING</summary>
+  <div class="monitor"><video id="cameraVideo" autoplay muted playsinline></video><canvas id="skeleton" width="640" height="480"></canvas></div>
+  <p id="trackingInfo">21 LANDMARKS · 等待摄像头</p>
+</details>
+<script>
+if (new URLSearchParams(location.search).get('demo') === 'peony-gesture') {
+  const back = document.querySelector('.entry-link');
+  back.href = '/projects/';
+  back.firstChild.textContent = '返回项目 ';
+  const toggle = document.getElementById('debugToggle');
+  const actions = document.createElement('div');
+  actions.className = 'project-actions';
+  toggle.before(actions);
+  actions.append(toggle, back);
+}
+/* 手势模型只下载一次：/hands/ 下约 5.5 MB 组件由 Service Worker 缓存，后续打开直接命中本机缓存。 */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(() => {});
+}
+</script>
+<script>
+/* 单文件，无构建。素材默认同目录 peony.mp4 / start.jpg / end.jpg。
+   MediaPipe 仅在启用摄像头时加载；图像和视频留在本机，无上传接口。 */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const el = {flower:$('flower'),video:$('bloomVideo'),stills:$('stills'),start:$('startImage'),end:$('endImage'),slider:$('progress'),camera:$('cameraVideo'),canvas:$('skeleton')};
+  const ctx = el.canvas.getContext('2d');
+  const gestureBloom = $('gestureBloom');
+  const gestureContext = gestureBloom.getContext('2d');
+  const gestureSheets = [new Image(), new Image()];
+  const gestureColumns = 4;
+  const gestureFramesPerSheet = gestureColumns ** 2;
+  const gestureFrameCount = gestureSheets.length * gestureFramesPerSheet;
+  let displayedGestureFrame = -1;
+  const clamp = (n,a=0,b=1) => Math.max(a,Math.min(b,n));
+  const smoothstep = n => n*n*(3-2*n);
+  let target=0, filtered=0, progress=0, lastFrame=0, lastSeen=0;
+  let handIsOpen=false;
+  const reduceMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  let autoBloom = !reduceMotionQuery.matches;
+  const autoStart = performance.now();
+  let inputMode='manual', mediaMode='images', videoReady=false, preferImages=false;
+  let stream=null, hands=null, cameraGeneration=0, busy=false, lastInference=0, lastCameraFrame=-1;
+  let videoFailed=false, lastSeek=0, cameraStarting=false;
+  const loaded={start:false,end:false}, objectURLs={};
+  function status(text){$('status').replaceChildren(Object.assign(document.createElement('span'),{className:'dot'}),document.createTextNode(text));}
+  function reportAssets(){
+    $('assetInfo').textContent=(mediaMode==='video'?'视频模式':'双图预览')+' · '+(loaded.start?'首帧就绪':'请选择首帧')+' / '+(loaded.end?'尾帧就绪':'请选择尾帧')+(videoFailed?' · 未找到可用视频':'');
+    $('placeholder').hidden=mediaMode==='video'||loaded.start||loaded.end;
+  }
+  function setMedia(mode){
+    mediaMode=mode;
+    el.video.hidden=mode!=='video'; el.stills.hidden=mode!=='images';
+    $('modeButton').textContent=mode==='video'?'切换至双图':'切换至视频';
+    reportAssets();
+  }
+  function loadImage(key,src){
+    const img=el[key];
+    img.onload=()=>{loaded[key]=true;img.hidden=false;reportAssets();};
+    img.onerror=()=>{loaded[key]=false;img.hidden=true;reportAssets();};
+    img.src=src;
+  }
+  const bud = "/assets/bud-video.webp";
+  const bloom = "/assets/bloom-video.webp";
+  if (bud) loadImage('start',bud);
+  if (bloom) loadImage('end',bloom);
+  reportAssets();
+  for(const key of ['start','end']){
+    $(key+'File').addEventListener('change',event=>{
+      const file=event.target.files[0];if(!file)return;
+      if(objectURLs[key])URL.revokeObjectURL(objectURLs[key]);
+      objectURLs[key]=URL.createObjectURL(file);autoBloom=false;loadImage(key,objectURLs[key]);preferImages=true;setMedia('images');
+    });
+  }
+  const videoTimeout=setTimeout(()=>{if(!videoReady){videoFailed=true;reportAssets();}},8000);
+  el.video.addEventListener('loadeddata',()=>{
+    if(!Number.isFinite(el.video.duration)||el.video.duration<=0)return;
+    clearTimeout(videoTimeout);videoReady=true;videoFailed=false;el.video.pause();
+    if(!preferImages)setMedia('video');else reportAssets();
+  });
+  el.video.addEventListener('error',()=>{clearTimeout(videoTimeout);videoFailed=true;videoReady=false;setMedia('images');});
+  const film = "/assets/bloom-intro-1600.mp4";
+  if (film) { el.video.src = film; el.video.load(); }
+  else { clearTimeout(videoTimeout); videoFailed = true; reportAssets(); }
+  $('modeButton').onclick=()=>{
+    preferImages=mediaMode==='video';
+    if(preferImages){setMedia('images');return;}
+    if(videoReady)setMedia('video');
+    else{status('视频尚未就绪，先用两张图测试。');if(film)el.video.load();}
+  };
+  $('debugToggle').onclick=()=>{
+    const hidden=document.body.classList.toggle('debug-off');
+    $('debugToggle').textContent=hidden?'显示调试 ↙':'隐藏调试 ↗';$('debugToggle').setAttribute('aria-pressed',String(hidden));
+  };
+  function manual(value){
+    autoBloom=false;
+    if(inputMode!=='manual'||cameraStarting){inputMode='manual';stopCamera();}
+    target=clamp(value);status('手动控制 · 滚轮、左右拖动或滑块');
+  }
+  $('manualButton').onclick=()=>manual(progress);
+  el.slider.addEventListener('input',()=>manual(+el.slider.value));
+  window.addEventListener('wheel',event=>{
+    if(inputMode==='camera'||cameraStarting||event.ctrlKey||event.target.closest('.camera,.tools'))return;
+    event.preventDefault();
+    const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1);
+    manual(target+delta*.0015);
+  },{passive:false});
+  let drag=null;
+  el.flower.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='mouse'&&event.button!==0)return;
+    drag={id:event.pointerId,x:event.clientX,value:target};el.flower.setPointerCapture(event.pointerId);manual(target);
+  });
+  el.flower.addEventListener('pointermove',event=>{if(drag&&event.pointerId===drag.id)manual(drag.value+(event.clientX-drag.x)/(el.flower.clientWidth*.65));});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])el.flower.addEventListener(type,()=>drag=null);
+  /* 按掌宽归一化，避免手靠近镜头造成大幅变化。五指分别映射后平均。
+     若个人手型差异较大，可调整下方每指的 closed / open 阈值。 */
+  function openness(points){
+    const w=el.camera.videoWidth||640,h=el.camera.videoHeight||480;
+    const p=points.map(v=>({x:v.x*w,y:v.y*h}));
+    const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    const center={x:(p[0].x+p[5].x+p[9].x+p[13].x+p[17].x)/5,y:(p[0].y+p[5].y+p[9].y+p[13].y+p[17].y)/5};
+    const palm=Math.max(1,distance(p[5],p[17]));
+    const tips=[4,8,12,16,20],closed=[.65,.7,.7,.65,.6],open=[1.35,1.8,1.95,1.85,1.5];
+    const spread=tips.reduce((sum,tip,i)=>sum+clamp((distance(p[tip],center)/palm-closed[i])/(open[i]-closed[i])),0)/5;
+    // Check finger extension as well as spread so an open hand can trigger at an angle.
+    const extended=[5,9,13,17].filter(base=>{
+      const fingerLength=distance(p[base],p[base+1])+distance(p[base+1],p[base+2])+distance(p[base+2],p[base+3]);
+      return fingerLength>0 && distance(p[base],p[base+3])>=fingerLength*.82 &&
+        distance(p[0],p[base+3])>distance(p[0],p[base+1]);
+    }).length;
+    return {spread,extended};
+  }
+  const connections=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+  function results(result){
+    if(inputMode!=='camera')return;
+    ctx.clearRect(0,0,640,480);
+    const p=result.multiHandLandmarks?.[0];
+    if(!p){$('trackingInfo').textContent='未检测到手';return;}
+    const {spread,extended}=openness(p);
+    lastSeen=performance.now();
+    if(spread>=.65||extended>=3) handIsOpen=true;
+    else if(spread<=.35&&extended<=1) handIsOpen=false;
+    target=handIsOpen?1:0;
+    $('trackingInfo').textContent=handIsOpen?'已识别张手 · 盛放':'握拳收合 · 张开手掌可盛放';
+    if(!$('cameraPanel').open||document.body.classList.contains('debug-off'))return;
+    ctx.strokeStyle='rgba(105,90,72,.7)';ctx.lineWidth=1.5;
+    for(const [a,b] of connections){ctx.beginPath();ctx.moveTo(p[a].x*640,p[a].y*480);ctx.lineTo(p[b].x*640,p[b].y*480);ctx.stroke();}
+    ctx.fillStyle='#ac7e7d';for(const v of p){ctx.beginPath();ctx.arc(v.x*640,v.y*480,3,0,Math.PI*2);ctx.fill();}
+  }
+  const HANDS_BASE='/hands/';
+  const HANDS_TIMEOUT=90000;
+  // Match the SIMD probe used by the bundled MediaPipe runtime.
+  const simdProbe = new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,9,1,7,0,65,0,253,15,26,11]);
+  let handsSIMD=false;
+  try{handsSIMD=WebAssembly.validate(simdProbe);}catch{}
+  // 手势模型全部组件约 5 MB。GitHub Pages 的 HTTP 缓存只有 10 分钟，所以下载完存进 IndexedDB，
+  // 之后每次打开直接读本机硬盘，完全不走网络。
+  const HANDS_DB='yexinai-hands-files-v2';
+  // 备用镜像：同一份文件的 jsDelivr 地址（国内多数网络比 GitHub Pages 快）。
+  // 固定到具体 commit，保证字节不变；改了 hands/ 里的文件就要同步改这里。
+  const HANDS_MIRROR='https://cdn.jsdelivr.net/gh/736028996-prog/yexin-peony@91380427560681a88aff11de16ab624b3ecfca49/hands/';
+  const handsFiles=[
+    handsSIMD?'hands_solution_simd_wasm_bin.js':'hands_solution_wasm_bin.js',
+    handsSIMD?'hands_solution_simd_wasm_bin.wasm':'hands_solution_wasm_bin.wasm',
+    'hands_lite_assets_loader.js','hands_lite_assets.data','hands.binarypb','hand_landmark_lite.tflite'
+  ];
+  const handsSizes={
+    'hands_solution_simd_wasm_bin.js':276479,'hands_solution_simd_wasm_bin.wasm':6026259,
+    'hands_solution_wasm_bin.js':276474,'hands_solution_wasm_bin.wasm':5917209,
+    'hands_lite_assets_loader.js':8192,'hands_lite_assets.data':1985451,
+    'hands.binarypb':550,'hand_landmark_lite.tflite':2071408
+  };
+  const HANDS_TOTAL=handsFiles.reduce((sum,name)=>sum+(handsSizes[name]||0),0);
+  const handsBlobs=new Map();
+  let handsBase=HANDS_BASE, handsBytes=0, handsDone=0;
+  function handsMegabytes(){
+    return (handsBytes/1048576).toFixed(1)+' / '+(HANDS_TOTAL/1048576).toFixed(1)+' MB';
+  }
+  function openHandsDB(){
+    return new Promise((resolve,reject)=>{
+      const open=indexedDB.open(HANDS_DB,1);
+      open.onupgradeneeded=()=>{const db=open.result;if(!db.objectStoreNames.contains('files'))db.createObjectStore('files');};
+      open.onsuccess=()=>resolve(open.result);
+      open.onerror=()=>reject(open.error);
+    });
+  }
+  async function idbRead(key){
+    try{
+      const db=await openHandsDB();
+      return await new Promise((resolve,reject)=>{
+        const req=db.transaction('files','readonly').objectStore('files').get(key);
+        req.onsuccess=()=>resolve(req.result||null);
+        req.onerror=()=>reject(req.error);
+      });
+    }catch{return null;}
+  }
+  async function idbWrite(key,value){
+    try{
+      const db=await openHandsDB();
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction('files','readwrite');
+        tx.objectStore('files').put(value,key);
+        tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+      });
+    }catch{}
+  }
+  const handsMime=name=>name.endsWith('.wasm')?'application/wasm':name.endsWith('.js')?'text/javascript':'application/octet-stream';
+  // 两个源各取一个小文件试速度，选快的那个下全部。
+  async function sourceSpeed(base){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),1500);
+    const started=performance.now();
+    try{
+      const response=await fetch(base+'hands.binarypb',{signal:controller.signal});
+      if(!response.ok)return Infinity;
+      await response.arrayBuffer();
+      return performance.now()-started;
+    }catch{return Infinity;}
+    finally{clearTimeout(timer);}
+  }
+  async function pickHandsSource(){
+    if(!HANDS_MIRROR)return;
+    // 调试用：?hands=mirror / ?hands=origin 可强制指定源。
+    const forced=new URLSearchParams(location.search).get('hands');
+    if(forced==='mirror'||forced==='origin'){
+      handsBase=forced==='mirror'?HANDS_MIRROR:HANDS_BASE;
+      window.yexHandsSource=forced;
+      return;
+    }
+    const [local,remote]=await Promise.all([sourceSpeed(HANDS_BASE),sourceSpeed(HANDS_MIRROR)]);
+    handsBase=remote<local*.7?HANDS_MIRROR:HANDS_BASE;
+    window.yexHandsSource=handsBase===HANDS_MIRROR?'mirror':'origin';
+    window.yexHandsProbe=[Math.round(local),Math.round(remote)];
+  }
+  async function downloadHandsFile(name){
+    const controller=new AbortController();
+    let watchdog=setTimeout(()=>controller.abort(),10000);
+    try{
+      const response=await fetch(handsBase+name,{signal:controller.signal});
+      if(!response.ok)throw Error('模型组件下载失败：'+name);
+      const expected=handsSizes[name];
+      if(!response.body){
+        const bytes=await response.arrayBuffer();
+        if(expected&&bytes.byteLength!==expected)throw Error('模型组件长度不符：'+name);
+        handsBytes+=bytes.byteLength;handsDone++;
+        return bytes;
+      }
+      const reader=response.body.getReader();
+      const chunks=[];
+      let received=0;
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done)break;
+        clearTimeout(watchdog);
+        watchdog=setTimeout(()=>controller.abort(),10000);
+        chunks.push(value);received+=value.length;handsBytes+=value.length;
+      }
+      const bytes=new Uint8Array(received);
+      let offset=0;
+      for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
+      if(expected&&received!==expected)throw Error('模型组件长度不符：'+name);
+      handsDone++;
+      return bytes.buffer;
+    }finally{clearTimeout(watchdog);}
+  }
+  // 任何一个源失败（网络短暂中断、被拦截）就换另一个源重试，两个都不行才算失败。
+  async function readHandsBytes(name){
+    const order=handsBase===HANDS_MIRROR&&HANDS_MIRROR?[HANDS_MIRROR,HANDS_BASE]:[HANDS_BASE,HANDS_MIRROR];
+    let lastError;
+    for(const base of order){
+      if(!base)continue;
+      for(let attempt=0;attempt<2;attempt++){
+        try{
+          handsBase=base;
+          return await downloadHandsFile(name);
+        }catch(error){
+          lastError=error;
+        }
+      }
+    }
+    throw lastError||Error('模型组件下载失败：'+name);
+  }
+  async function prepareHandsFiles(){
+    if(!window.indexedDB)throw Error('浏览器不支持本地模型存储');
+    for(const name of handsFiles){
+      if(handsBlobs.has(name))continue;
+      const stored=await idbRead(name);
+      let bytes=stored;
+      if(stored){
+        handsBytes+=stored.byteLength;handsDone++;
+      }else{
+        bytes=await readHandsBytes(name);
+        idbWrite(name,bytes);
+      }
+      handsBlobs.set(name,URL.createObjectURL(new Blob([bytes],{type:handsMime(name)})));
+    }
+  }
+  function locateHandsFile(file){
+    if(file==='hands_solution_packed_assets_loader.js')file='hands_lite_assets_loader.js';
+    return handsBlobs.get(file)||HANDS_BASE+file;
+  }
+  function loadHandsScript(base,timeout){
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=base+'hands.js';
+      const finish=error=>{
+        clearTimeout(timer);
+        if(error){script.remove();reject(error);}
+        else resolve();
+      };
+      const timer=setTimeout(()=>finish(Error('手势组件下载超时')),timeout);
+      script.onload=()=>finish(window.Hands?null:Error('手势组件不可用'));
+      script.onerror=()=>finish(Error('手势组件下载失败'));
+      document.head.append(script);
+    });
+  }
+  async function loadHands(){
+    if(window.Hands)return;
+    if(handsBase!==HANDS_BASE){
+      try{await loadHandsScript(handsBase,8000);return;}catch{}
+    }
+    await loadHandsScript(HANDS_BASE,25000);
+  }
+  let modelRequest;
+  window.yexHandsStatus='idle';
+  function warmHands(){
+    if(!modelRequest){
+      window.yexHandsStatus='loading';
+      const request=(async()=>{
+        await pickHandsSource();
+        await Promise.all([loadHands(),prepareHandsFiles()]);
+        const candidate=new window.Hands({locateFile:locateHandsFile});
+        candidate.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.65,minTrackingConfidence:.6});
+        try{
+          await candidate.initialize();
+          window.yexHandsStatus='ready';
+          return candidate;
+        }catch(error){
+          window.yexHandsStatus='error';
+          Promise.resolve(candidate.close()).catch(()=>{});
+          throw error;
+        }
+      })().catch(error=>{
+        if(modelRequest===request)modelRequest=null;
+        if(window.yexHandsStatus!=='ready')window.yexHandsStatus='error';
+        window.yexHandsError=String(error&&error.message||error);
+        throw error;
+      });
+      modelRequest=request;
+    }
+    return modelRequest;
+  }
+  // 开场视频先跑起来再下载模型，两者不抢带宽（模型约 5 MB，只需下载一次）。
+  const filmReady=new Promise(resolve=>{
+    let done=false;const finish=()=>{if(done)return;done=true;resolve();};
+    el.video.addEventListener('loadeddata',finish,{once:true});
+    el.video.addEventListener('error',finish,{once:true});
+    setTimeout(finish,6000);
+  });
+  // 先下到本机再启动识别：第二次打开不再有任何模型请求。
+  // 极慢网络或省流量模式不预下载，等点击摄像头时再下。
+  const link=navigator.connection;
+  const keepQuiet=!!link&&(link.saveData||/^(slow-)?2g$/.test(link.effectiveType||''));
+  if(!keepQuiet)filmReady.then(()=>{if(!document.hidden&&!hands&&!cameraStarting)warmHands().catch(()=>{});});
+  async function prepareHands(generation){
+    const started=performance.now();
+    const showLoading=()=>{
+      if(generation!==cameraGeneration)return;
+      const elapsed=Math.floor((performance.now()-started)/1000);
+      const where=handsDone<handsFiles.length
+        ? '正在下载手势模型 '+handsMegabytes()+'（只需一次）'
+        : '手势模型已存在本机';
+      status(where+' · 已等 '+elapsed+' 秒，也可以直接拖动滑块');
+    };
+    $('trackingInfo').textContent='摄像头已获授权 · 正在加载手势模型';
+    showLoading();
+    const countdown=setInterval(showLoading,1000);
+    let timer;
+    const request=warmHands();
+    try{
+      const candidate=await Promise.race([
+        request,
+        new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('手势模型加载超时')),HANDS_TIMEOUT);})
+      ]);
+      if(generation!==cameraGeneration)return null;
+      modelRequest=null;
+      candidate.onResults(result=>{if(generation===cameraGeneration)results(result);});
+      return candidate;
+    }catch(error){
+      if(generation===cameraGeneration&&modelRequest===request){
+        modelRequest=null;
+        request.then(candidate=>candidate.close(),()=>{});
+      }
+      throw error;
+    }finally{
+      clearTimeout(timer);
+      clearInterval(countdown);
+    }
+  }
+  function stopCamera(){
+    cameraGeneration++;cameraStarting=false;
+    stream?.getTracks().forEach(track=>track.stop());stream=null;el.camera.srcObject=null;
+    const previous=hands;hands=null;if(previous)Promise.resolve(previous.close()).catch(()=>{});
+    ctx.clearRect(0,0,640,480);$('cameraButton').textContent='启用摄像头';$('trackingInfo').textContent='摄像头已关闭 · 手动控制';
+  }
+  async function startCamera(){
+    if(cameraStarting){manual(progress);return;}
+    autoBloom=false;
+    if(inputMode==='camera'){inputMode='manual';stopCamera();status('手动控制 · 滚轮、左右拖动或滑块');return;}
+    gestureSheets.forEach((sheet, index) => {
+      if (!sheet.src) sheet.src = `/assets/bloom-gesture-hd-${index + 1}.webp`;
+    });
+    const generation=++cameraGeneration;cameraStarting=true;$('cameraButton').textContent='取消启动';
+    status('正在启动摄像头，可取消');
+    warmHands().catch(()=>{});
+    let pendingStream=null,stage='camera';
+    try{
+      if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('请通过 localhost 或 HTTPS 打开');
+      // 先拿摄像头，拒绝权限时立即降级，无需等待模型下载。
+      pendingStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}});
+      if(generation!==cameraGeneration){pendingStream.getTracks().forEach(t=>t.stop());return;}
+      stream=pendingStream;el.camera.srcObject=stream;await el.camera.play();
+      if(generation!==cameraGeneration)return;
+      stage='model';
+      const prepared=await prepareHands(generation);
+      if(generation!==cameraGeneration){await prepared?.close();return;}
+      hands=prepared;
+      inputMode='camera';handIsOpen=false;target=0;filtered=0;lastSeen=performance.now();lastCameraFrame=-1;
+      $('cameraButton').textContent='关闭摄像头';status('张开手以盛放 · 握拳或移开以收合');
+    }catch(error){
+      if(generation!==cameraGeneration)return;
+      inputMode='manual';stopCamera();
+      const reason=error.name==='NotAllowedError'?'未获得摄像头权限':error.name==='NotFoundError'?'未找到摄像头':error.message;
+      $('trackingInfo').textContent=stage==='model'?'摄像头已获授权 · 手势模型未就绪':'摄像头未能启动';
+      if(stage==='model'){
+        console.warn('MediaPipe 初始化失败',error);
+        $('cameraButton').textContent='重试摄像头';
+        status('手势模型暂未就绪 · 可重试或使用滑块');
+      }else status(reason+' · 已切换手动控制');
+    }finally{if(generation===cameraGeneration)cameraStarting=false;}
+  }
+  $('cameraButton').onclick=startCamera;
+  function tick(now){
+    const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):1/60;lastFrame=now;
+    if(autoBloom&&inputMode==='manual')target=(1-Math.cos((now-autoStart)/1000*(Math.PI*2/11)))/2;
+    if(inputMode==='camera'&&now-lastSeen>750){handIsOpen=false;target=0;}
+    filtered+=(target-filtered)*(1-Math.exp(-dt/.1));
+    progress+=(filtered-progress)*(1-Math.exp(-dt/.2));
+    if(Math.abs(progress-target)<.0003)progress=target;
+    document.documentElement.style.setProperty('--bloom',progress);
+    $('percent').textContent=Math.round(progress*100)+'%';
+    if(document.activeElement!==el.slider)el.slider.value=progress;
+    // The default poster is one frame from the video, without double exposure.
+    const blend = preferImages ? smoothstep(progress) : Number(progress >= .5);
+    el.start.style.opacity=loaded.end?1-blend:1;
+    el.end.style.opacity=loaded.start?blend:1;
+    el.start.style.transform=preferImages?`scale(${1+progress*.16})`:'';
+    el.end.style.transform=preferImages?`scale(${.83+progress*.17})`:'';
+    // 手势模式直接绘制已解码的视频帧，避免摄像头推理时频繁跳转视频。
+    const useGestureFrames = inputMode==='camera' && !preferImages && gestureContext &&
+      gestureSheets.every(sheet => sheet.complete && sheet.naturalWidth > 0);
+    gestureBloom.hidden = !useGestureFrames;
+    el.stills.hidden = mediaMode==='video' || useGestureFrames;
+    el.video.hidden = mediaMode!=='video' || useGestureFrames;
+    if (useGestureFrames) {
+      const frame = Math.round(progress * (gestureFrameCount - 1));
+      if (frame !== displayedGestureFrame) {
+        const size = gestureBloom.width;
+        const cell = frame % gestureFramesPerSheet;
+        const sheet = gestureSheets[Math.floor(frame / gestureFramesPerSheet)];
+        const x = (cell % gestureColumns) * size;
+        const y = Math.floor(cell / gestureColumns) * size;
+        gestureContext.drawImage(sheet, x, y, size, size, 0, 0, size, size);
+        displayedGestureFrame = frame;
+      }
+    } else if(mediaMode==='video'&&videoReady&&!el.video.seeking&&now-lastSeek>=50){
+      const time=progress*Math.max(0,el.video.duration-.035);
+      if(Math.abs(el.video.currentTime-time)>.025){lastSeek=now;try{el.video.currentTime=time;}catch{}}
+    }
+    if(inputMode==='camera'&&hands&&!busy&&!document.hidden&&el.camera.readyState>=2&&now-lastInference>66&&lastCameraFrame!==el.camera.currentTime){
+      busy=true;lastInference=now;lastCameraFrame=el.camera.currentTime;
+      const generation=cameraGeneration;
+      Promise.resolve().then(()=>hands?.send({image:el.camera})).catch(error=>{
+        if(generation===cameraGeneration){inputMode='manual';stopCamera();console.warn('MediaPipe 推理失败',error);status('手势模型运行失败（不是授权被撤回）· 已切换手动控制');}
+      }).finally(()=>{busy=false;});
+    }
+    requestAnimationFrame(tick);
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){target=0;lastSeen=0;}});
+  window.addEventListener('pagehide',()=>{inputMode='manual';stopCamera();Object.values(objectURLs).forEach(url=>URL.revokeObjectURL(url));});
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* 兼容旧链接 ?yexin_view=home，自动跳到主页 */
+if (location.search.indexOf('yexin_view=home') > -1) location.replace('/home/');
+</script>
+
+</body>
+</html>

@@ -17,6 +17,12 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .serif{font-family:"Libre Caslon Display",LibreCaslonDisplay,"Songti SC",SimSun,serif;font-weight:400}
 
+/* background video (decorative) */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#05070a url(/assets/video/motion-025849-poster.jpg) center 58%/cover no-repeat}
+.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;opacity:0;transition:opacity 1.2s ease;filter:brightness(.6) saturate(1.12)}
+.bg-video.is-live{opacity:1}
+.bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,#00000059 0%,#0000003d 30%,#00000047 58%,#00000099 100%),radial-gradient(120% 70% at 50% 42%,#0000 30%,#00000080 100%)}
+
 /* nav */
 .nav{position:fixed;z-index:6;left:6vw;right:6vw;top:3.4vh;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:max(11px,.78vw);letter-spacing:.02em}
 .brand{display:flex;align-items:center;gap:.7vw}
@@ -35,9 +41,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* project name row */
 .row{position:fixed;z-index:3;left:0;right:0;top:45vh;display:flex;justify-content:center;align-items:center;gap:2.1vw;flex-wrap:wrap;padding:0 8vw;font-size:max(10px,.74vw);letter-spacing:.06em}
-.row a{opacity:.55;transition:opacity .25s,transform .25s;padding:4px 2px}
+.row a{opacity:.62;transition:opacity .25s,transform .25s;padding:4px 2px;text-shadow:0 1px 10px #000000b3,0 0 2px #000000b3}
 .row a:hover,.row a[aria-current]{opacity:1}
-.row a i{font-style:normal;color:#ffffff59;margin-right:.55em;font-size:.86em}
+.row a i{font-style:normal;color:#ffffff73;margin-right:.55em;font-size:.86em}
 
 /* canvas */
 canvas#scene{position:fixed;inset:0;z-index:2;display:block;width:100%;height:100%;touch-action:pan-y}
@@ -64,6 +70,8 @@ canvas#scene.ready{visibility:visible}
 .bgm-toggle{margin-bottom:35px}
 
 @media (max-width:760px){
+  .bg-video{width:auto;height:134%;top:auto;bottom:0;left:50%;min-width:100%;transform:translateX(-50%);object-position:52% 100%}
+  .bg-scrim{background:linear-gradient(180deg,#000000c2 0%,#0000005c 30%,#00000080 60%,#000000e0 100%)}
   .nav{left:5vw;right:5vw;top:2.5vh}
   .links{display:none}
   .wordmark span{font-size:17vw;margin-top:19vh}
@@ -73,12 +81,20 @@ canvas#scene.ready{visibility:visible}
   .current{right:5vw;bottom:3.4vh}
 }
 @media (prefers-reduced-motion:reduce){
+  .bg-video{display:none}
+  .bg{background:#05070a url(/assets/video/motion-025849-poster.jpg) center 58%/cover no-repeat}
   .shelf-book{transition:none}
   .links a,.links button,.row a{transition:none}
 }
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <video class="bg-video" id="bgVideo" poster="/assets/video/motion-025849-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1">
+    <source src="/assets/video/motion-025849.mp4" type="video/mp4">
+  </video>
+  <div class="bg-scrim"></div>
+</div>
 <nav class="nav" aria-label="网站导航">
   <a class="brand" href="/home/">
     <span class="mark" aria-hidden="true"></span>
@@ -481,6 +497,31 @@ canvas#scene.ready{visibility:visible}
   }, 200);
   if (document.readyState === 'complete') start3D();
   else window.addEventListener('load', start3D, { once: true });
+})();
+</script>
+<script>
+(function(){
+  const video = document.getElementById('bgVideo');
+  if (!video) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const show = () => video.classList.add('is-live');
+  const start = () => {
+    if (reduce.matches) { video.pause(); return; }
+    const play = video.play();
+    if (play && play.catch) play.catch(() => {});
+  };
+  video.addEventListener('loadeddata', show, { once: true });
+  video.addEventListener('playing', show, { once: true });
+  if (video.readyState >= 2) show();
+  start();
+  reduce.addEventListener('change', () => {
+    if (reduce.matches) video.pause();
+    else start();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) video.pause();
+    else start();
+  });
 })();
 </script>
 </body>

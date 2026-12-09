@@ -1,4 +1,4 @@
-/* Pally · demo */
+/* HR 搭档 · demo */
 (function () {
   const DB = window.DB;
   const $ = (s, r = document) => r.querySelector(s);
@@ -92,7 +92,7 @@
         <div class="brand">
           <div class="brand-mark">${ico('people', 20)}</div>
           <div class="brand-text">
-            <div class="brand-name">Pally</div>
+            <div class="brand-name">HR 搭档</div>
             <div class="brand-sub">招聘 · 薪酬 · 绩效 · 培训</div>
           </div>
         </div>

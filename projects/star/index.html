@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Star Atlas — 项目</title>
+<meta name="description" content="Twenty-four night-sky atlases on a lamplit shelf.">
+<link rel="preload" href="/assets/star/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/star/inter-var.woff2) format('woff2')}
+:root{--bg:#070919;--fg:#f4eee4;--ink:244,238,228;--out:cubic-bezier(.33,1,.68,1);--in-out:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--fg);font-family:'Inter','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+canvas#room{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+canvas#room.is-over{cursor:pointer}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:1;transition:opacity .6s var(--out);
+  background:radial-gradient(120% 90% at 45% 42%,transparent 45%,rgba(0,0,0,.5)),linear-gradient(180deg,transparent 72%,rgba(4,5,12,.72))}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+html.lite .grain{display:none}
+
+nav.menu{position:fixed;left:66px;top:11px;z-index:10;display:flex;gap:45px;font-size:13px;font-weight:500;letter-spacing:-.01em;opacity:0;pointer-events:none;transition:opacity .45s var(--out)}
+nav.menu button{position:relative;padding:2px 0;color:rgba(var(--ink),.92);transition:color .2s}
+nav.menu button::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s var(--out)}
+nav.menu button:hover{color:rgb(var(--ink))}
+nav.menu button:hover::after,nav.menu button[aria-pressed=true]::after{transform:scaleX(1)}
+
+.views{position:fixed;top:4px;right:51px;z-index:10;display:flex;gap:17px;opacity:0;pointer-events:none;transition:opacity .45s var(--out)}
+.views button{width:36px;height:30px;display:grid;place-items:center;opacity:.55;transition:opacity .2s}
+.views button:hover{opacity:.8}
+.views button[aria-pressed=true]{opacity:1}
+.views svg{width:22px;height:18px;stroke:rgb(var(--ink));stroke-width:1.4;fill:none}
+
+a.mark{position:fixed;left:64px;bottom:71px;z-index:10;font-size:97.6px;line-height:.9;letter-spacing:-.035em;color:#eee2cc;text-shadow:0 1px 18px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .45s var(--out)}
+a.mark b{display:block;font-weight:700;letter-spacing:.012em}
+a.mark span{display:block;font-weight:300;margin-top:6px;letter-spacing:.01em}
+
+body.ui-in.is-ready nav.menu,body.ui-in.is-ready .views,body.ui-in.is-ready a.mark{opacity:1;pointer-events:auto}
+body.is-leaving-shelf nav.menu,body.is-leaving-shelf .views,body.is-leaving-shelf a.mark,body.is-in nav.menu,body.is-in .views,body.is-in a.mark{opacity:0!important;pointer-events:none!important}
+body.is-listed a.mark,body.is-away a.mark{opacity:0!important;pointer-events:none!important}
+body.is-away .views{opacity:0!important;pointer-events:none!important}
+
+#label{position:fixed;left:0;top:0;width:min(25em,70vw);z-index:8;pointer-events:none}
+#label .line{position:absolute;bottom:100%;left:0;width:1px;height:var(--lineH,80px);background:rgba(var(--ink),.8);transform-origin:top;transform:scaleY(0);transition:transform .3s var(--out)}
+#label.is-on .line{transform:scaleY(1);transition:transform .7s var(--out)}
+#label .words{position:absolute;left:0;top:14px;text-align:left}
+#label h2{font-size:19px;font-weight:500;letter-spacing:-.02em;margin-bottom:4px;text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.7);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .5s var(--out)}
+#label p{font-size:15px;line-height:1.5;color:rgba(var(--ink),.8);text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.7);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .5s var(--out)}
+#label.is-on h2{opacity:1;transform:none;transition-delay:.3s}
+#label.is-on p{opacity:1;transform:none;transition-delay:.4s}
+
+#tiles{position:fixed;inset:0;z-index:6;pointer-events:none}
+#tiles .tile{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#05060f;visibility:hidden;will-change:transform}
+#tiles .tile.is-shown{visibility:visible}
+#tiles .tile canvas{display:block;width:100%;height:100%}
+body.is-in #tiles .tile.is-active{pointer-events:auto}
+#tether{position:fixed;left:0;top:0;width:1px;z-index:7;background:rgba(var(--ink),.8);transform-origin:bottom;transform:scaleY(0);pointer-events:none}
+
+#cursorTag{position:fixed;left:0;top:0;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:20;display:grid;place-items:center;font-size:13px;font-weight:500;color:#161412;pointer-events:none}
+#cursorTag i{position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 10px rgba(0,0,0,.16);transform:scale(0);transition:transform .3s var(--out),background .25s}
+#cursorTag span{position:relative;opacity:0;transition:opacity .4s .1s}
+#cursorTag.is-on i{transform:scale(1)}
+#cursorTag.is-on span{opacity:1}
+#cursorTag.is-back i{background:#0c0c0e9e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cursorTag.is-back span{color:#f1ece2eb}
+#cursorTag.swap span{opacity:0;transition:opacity .1s}
+
+#hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:12;font-size:13px;font-weight:500;color:rgba(var(--ink),.72);text-shadow:0 1px 10px rgba(0,0,0,.8);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+body.is-reading:not(.is-in) #hint{opacity:1;transition:opacity .35s var(--out) .25s}
+#inHint{position:fixed;left:50%;bottom:28px;z-index:22;padding:9px 16px;border-radius:99px;background:#0c0c0e9e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:500;color:#f1ece2eb;white-space:nowrap;transform:translateX(-50%) scale(.6);opacity:0;transition:opacity .2s,transform .3s var(--out);pointer-events:none}
+#inHint span{opacity:0;transition:opacity .4s .4s}
+body.is-in #inHint{opacity:1;transform:translateX(-50%) scale(1);transition:opacity .3s .3s,transform .3s var(--out) .3s}
+body.is-in #inHint span{opacity:1}
+#inHint.is-used{opacity:0;transition:opacity .6s}
+
+#close{position:fixed;top:22px;right:28px;z-index:24;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .6s linear(0,.32 8%,.72 18%,1.02 30%,1.126 40%,1.09 52%,1.01 66%,.995 80%,1)}
+body.is-in #close,body.is-away #close,body.is-long #close{opacity:1;transform:none;pointer-events:auto}
+#close svg{width:27px;height:27px;transition:transform .5s linear(0,.4 12%,.9 28%,1.08 42%,1.02 62%,1)}
+#close:hover{background:#ecebe7}
+#close:hover svg{transform:rotate(90deg)}
+
+#awayHint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:12;font-size:13px;font-weight:500;color:rgba(var(--ink),.72);text-shadow:0 1px 10px rgba(0,0,0,.8);opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+body.is-away #awayHint{opacity:1;transition:opacity .4s var(--out) .8s}
+
+.curtain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:1;transition:opacity 1.3s var(--in-out)}
+body.is-ready .curtain{opacity:0}
+.curtain::before{content:'';position:absolute;inset:0;background:#070919;transition:opacity 1s var(--in-out)}
+body.is-opening .curtain::before{opacity:0}
+.curtain .line{position:fixed;left:50%;bottom:32px;width:96px;height:1px;margin-left:-48px;background:rgba(var(--ink),.16);opacity:0;animation:lineIn .6s var(--out) .3s forwards}
+.curtain .line>i{position:absolute;inset:0;background:rgba(var(--ink),.72);transform-origin:left;transform:scaleX(.06);transition:transform .6s var(--out)}
+@keyframes lineIn{to{opacity:1}}
+
+#long{position:fixed;inset:0;z-index:21;display:none;justify-content:center;pointer-events:none}
+body.is-long #long{display:flex}
+#long .sheetWrap{position:relative;width:min(460px,100vw - 30px);height:100%;overflow:hidden;opacity:0;transition:opacity .4s var(--out);pointer-events:auto}
+body.is-long #long .sheetWrap{opacity:1}
+#long .sheet{position:absolute;left:0;right:0;top:68px;background:#fff;color:rgb(30,26,40);border-radius:4px 4px 0 0;padding:30px 30px 60px;will-change:transform}
+#long .num{float:right;font-size:12px;font-weight:500;opacity:.55}
+#long h3{font-size:12px;font-weight:600;letter-spacing:.06em;line-height:1.5;color:rgba(30,26,40,.9)}
+#long h4{font-size:19px;font-weight:500;opacity:.9}
+#long .t{font-size:15px;opacity:.5;margin-bottom:14px}
+#long p{font-size:14px;line-height:1.55;opacity:.62;margin-bottom:16px}
+#long p b{font-weight:500;opacity:1}
+#long .ph{width:62%;aspect-ratio:236/300;margin:26px 0 18px;border-radius:2px;background:#0d1222;background-size:cover;background-position:center}
+#long .live{width:100%;aspect-ratio:3/4;margin-top:22px;border-radius:2px;background:#05060f}
+
+#plain{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:760px){
+  nav.menu{left:20px;top:16px;gap:28px}
+  a.mark{left:20px;bottom:24px;font-size:54px}
+  #label h2{font-size:17px}
+  #label p{font-size:14px}
+  #inHint{font-size:12px}
+}
+@media (max-width:699px){.views{top:9px;right:8px;gap:4px}}
+@media (prefers-reduced-motion:reduce){
+  #close,#close svg,#cursorTag i,#inHint,.curtain,.curtain .line{transition:none!important;animation:none!important}
+  .curtain .line{opacity:1}
+}
+</style>
+</head>
+<body class="has-opening">
+<canvas id="room" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="menu" aria-label="Site">
+  <button id="aboutBtn" type="button">About</button>
+  <button id="contactBtn" type="button">Contact</button>
+</nav>
+
+<div class="views" role="group" aria-label="View">
+  <button id="viewShelf" type="button" aria-label="Shelf view" aria-pressed="true">
+    <svg viewBox="0 0 22 18" aria-hidden="true"><path d="M4 2v14M8.7 2v14M13.3 2v14M18 2v14"/></svg>
+  </button>
+  <button id="viewList" type="button" aria-label="List view" aria-pressed="false">
+    <svg viewBox="0 0 22 18" aria-hidden="true"><path d="M2 3.5h18M2 9h18M2 14.5h18"/></svg>
+  </button>
+</div>
+
+<a class="mark" href="#" aria-label="Star Atlas, home"><b>Star</b><span>Atlas</span></a>
+
+<div id="label" aria-live="polite"><div class="line"></div><div class="words"><h2></h2><p></p></div></div>
+<div id="tiles" aria-hidden="true"></div>
+<div id="tether" aria-hidden="true"></div>
+<div id="cursorTag" aria-hidden="true"><i></i><span>Open</span></div>
+<p id="hint">Click the page to open it · Esc puts it back</p>
+<div id="inHint" aria-hidden="true"><span>Move to stir the stars · click for a shooting star</span></div>
+<button id="close" type="button" aria-label="Close"><svg viewBox="0 0 27 27" aria-hidden="true"><path d="M7 7l13 13M20 7L7 20" stroke="#161412" stroke-width="2" fill="none"/></svg></button>
+<p id="awayHint" aria-hidden="true">Esc to return</p>
+<div id="long"><div class="sheetWrap"><div class="sheet"></div></div></div>
+
+<div class="curtain" aria-hidden="true"><div class="line"><i id="lineFill"></i></div></div>
+<div id="plain"><h1>Star Atlas</h1><p>Twenty-four night-sky atlases on a lamplit shelf. Hover one to preview it, click to open it.</p><ol id="plainList"></ol></div>
+
+<script type="module" src="/assets/star/atlas.js?v=2"></script>
+</body>
+</html>

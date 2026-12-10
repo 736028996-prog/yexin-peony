@@ -1,528 +1,58 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script defer src="/assets/music.js?v=film-first"></script>
-<link rel="stylesheet" href="/assets/peony-cursor.css?v=flower-only">
-<script defer src="/assets/peony-pointer.js?v=flower-navigation"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0b0a09">
 <title>项目 — 叶馨</title>
-<style>
-:root{color-scheme:dark;--paper:#000;--ink:#fff;--muted:#8d8a85;--accent:#b8a58a;--line:#ffffff26}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.6 Inter,"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;overflow:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.serif{font-family:"Libre Caslon Display",LibreCaslonDisplay,"Songti SC",SimSun,serif;font-weight:400}
-
-/* background video (decorative) */
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#05070a url(/assets/video/motion-064122-poster.jpg) center 55%/cover no-repeat}
-.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 55%;display:block;opacity:0;transition:opacity 1.2s ease;filter:saturate(1.05)}
-.bg-video.is-live{opacity:1}
-.bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,#00000047 0%,#00000026 24%,#0000002e 55%,#000000a6 100%),linear-gradient(180deg,#0000 24%,#0000009e 36%,#0000009e 58%,#0000 72%),radial-gradient(115% 75% at 52% 42%,#0000 34%,#0000008c 100%)}
-
-/* nav */
-.nav{position:fixed;z-index:6;left:6vw;right:6vw;top:3.4vh;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:max(11px,.78vw);letter-spacing:.02em}
-.brand{display:flex;align-items:center;gap:.7vw}
-.mark{width:2.1vw;height:2.4vw;min-width:24px;min-height:27px;border-radius:3px;background:var(--accent);position:relative;display:block}
-.mark::after{content:"";position:absolute;left:32%;top:18%;width:24%;height:64%;background:#16120d;border-radius:1px}
-.brand-text{display:flex;flex-direction:column;line-height:1.15}
-.brand-name{font-size:max(16px,1.4vw);letter-spacing:.01em}
-.brand-sub{font-size:max(8px,.6vw);color:#ffffffb3;letter-spacing:.08em}
-.links{display:flex;gap:2.2vw;align-items:center}
-.links a,.links button{opacity:.8;transition:opacity .25s}
-.links a:hover,.links button:hover,.links a[aria-current]{opacity:1}
-
-/* wordmark */
-.wordmark{position:fixed;z-index:1;left:0;right:0;top:0;height:100%;display:flex;align-items:flex-start;justify-content:center;pointer-events:none}
-.wordmark span{display:block;font-size:min(36vh,17vw);line-height:.85;letter-spacing:-.025em;margin-top:calc(40vh - min(36vh,17vw)*.8);color:#fff;white-space:nowrap}
-
-/* project name row */
-.row{position:fixed;z-index:3;left:0;right:0;top:45vh;display:flex;justify-content:center;align-items:center;gap:2.1vw;flex-wrap:wrap;padding:0 8vw;font-size:max(10px,.74vw);letter-spacing:.06em}
-.row a{opacity:.62;transition:opacity .25s,transform .25s;padding:4px 2px;text-shadow:0 1px 10px #000000b3,0 0 2px #000000b3}
-.row a:hover,.row a[aria-current]{opacity:1}
-.row a i{font-style:normal;color:#ffffff73;margin-right:.55em;font-size:.86em}
-
-/* canvas */
-canvas#scene{position:fixed;inset:0;z-index:2;display:block;width:100%;height:100%;touch-action:pan-y}
-
-/* footer bits */
-.hint{position:fixed;z-index:5;left:6vw;bottom:3.2vh;font-size:max(10px,.68vw);color:#ffffff80;letter-spacing:.06em;pointer-events:none}
-.current{position:fixed;z-index:5;right:6vw;bottom:3.2vh;text-align:right;pointer-events:none}
-.current b{display:block;font-family:"Songti SC",SimSun,serif;font-weight:400;font-size:max(17px,1.35vw);letter-spacing:.04em}
-.current span{font-size:max(9px,.62vw);color:#ffffff7a;letter-spacing:.12em}
-
-/* Clickable shelf while 3D is still loading or unavailable. */
-.shelf-preview{position:fixed;z-index:2;left:50%;bottom:8vh;transform:translateX(-50%);width:min(86vw,131vh);display:flex;flex-direction:row-reverse;align-items:flex-end;justify-content:center;isolation:isolate}
-.shelf-preview[hidden]{display:none}
-.shelf-book{position:relative;z-index:var(--stack);width:calc(var(--size)*.255%);flex:none;aspect-ratio:2/3;background:var(--spine);color:var(--book-ink);padding:7% 3% 4%;margin-left:-2.8%;border-top:clamp(2px,.65vw,8px) solid #eee4d4;border-right:clamp(2px,.65vw,8px) solid #c9bdad;transform:skewY(2deg);transition:translate .2s;overflow:hidden}
-.shelf-book:last-child{margin-left:0}
-.shelf-book:is(:hover,:focus-visible){translate:0 -12px}
-.shelf-book small,.shelf-book strong,.shelf-book span{display:block}
-.shelf-book small{font-size:clamp(5px,.68vw,12px)}
-.shelf-book img{width:100%;aspect-ratio:16/10;object-fit:contain;margin:13% 0;display:block}
-.shelf-book strong{font:600 clamp(7px,1.5vw,24px)/1.15 "Songti SC",serif}
-.shelf-book span{font-size:clamp(5px,.75vw,13px);margin-top:.45em}
-canvas#scene{visibility:hidden}
-canvas#scene.ready{visibility:visible}
-.bgm-toggle{margin-bottom:35px}
-
-@media (max-width:760px){
-  .bg-video{object-position:56% 50%}
-  .bg-scrim{background:linear-gradient(180deg,#0000008c 0%,#00000040 26%,#00000047 55%,#000000b3 100%)}
-  .nav{left:5vw;right:5vw;top:2.5vh}
-  .links{display:none}
-  .wordmark span{font-size:17vw;margin-top:19vh}
-  .row{top:40vh;gap:16px;font-size:12px;padding:0 7vw}
-  .shelf-preview{bottom:28vh}
-  .hint{left:5vw;bottom:14vh;max-width:70vw;line-height:1.7}
-  .current{right:5vw;bottom:3.4vh}
-}
-@media (prefers-reduced-motion:reduce){
-  .bg-video{display:none}
-  .bg{background:#05070a url(/assets/video/motion-064122-poster.jpg) center 55%/cover no-repeat}
-  .shelf-book{transition:none}
-  .links a,.links button,.row a{transition:none}
-}
-</style>
+<meta name="description" content="Halden. 手工陶器展厅：四件手拉坯陶器，拖动这一排，点开看它原地转一圈。">
+<link rel="preload" href="/assets/halden/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/halden/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/halden/halden.css?v=6">
 </head>
 <body>
-<div class="bg" aria-hidden="true">
-  <video class="bg-video" id="bgVideo" poster="/assets/video/motion-064122-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1">
-    <source src="/assets/video/motion-064122.mp4" type="video/mp4">
-  </video>
-  <div class="bg-scrim"></div>
-</div>
-<nav class="nav" aria-label="网站导航">
-  <a class="brand" href="/home/">
-    <span class="mark" aria-hidden="true"></span>
-    <span class="brand-text"><span class="brand-name serif">叶馨</span><span class="brand-sub">VIBECODING</span></span>
-  </a>
-  <div class="links">
-    <a href="/home/">首页</a>
-    <a href="/projects/" aria-current="page">项目</a>
-    <a href="/articles/">文章</a>
-    <a href="/about/">关于我</a>
-  </div>
-</nav>
+<main id="stage">
+  <canvas id="room" aria-hidden="true"></canvas>
+  <div id="shadow" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
 
-<h1 class="wordmark" aria-label="个人 Vibecoding 项目"><span class="serif">vibe coding</span></h1>
+  <h1 id="brand"><span class="sq">Halden.</span></h1>
+  <p id="lede">四件陶器，四个做过的项目 · 点开一件，看它背后在做什么</p>
+  <p id="hint">拖动这一排 · 点一件看详情</p>
 
-<div class="row" id="row" role="group" aria-label="按项目名称选择">
-  <a href="/projects/baida-clip/" aria-current="true"><i>01</i>百搭剪辑</a>
-  <a href="/bloom/?demo=peony-gesture"><i>02</i>In full bloom</a>
-  <a href="/projects/zhengmu/web.html"><i>03</i>打官司助手</a>
-  <a href="/projects/kaka/"><i>04</i>咔卡</a>
-  <a href="/projects/pally/"><i>05</i>HR 搭档</a>
-</div>
+  <nav id="nav" aria-label="展厅导航">
+    <div class="search"><span>Search</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.2 3.2"/></svg></div>
+    <ul class="cats">
+      <li>New</li>
+      <li>Vessels</li>
+      <li>Tableware</li>
+      <li>Objects</li>
+      <li>Gifts</li>
+    </ul>
+    <ul class="acct">
+      <li>Bag<sup>2</sup></li>
+      <li>Wishlist<sup>10</sup></li>
+      <li>Account</li>
+      <li><a href="/projects/gallery/">项目档案</a></li>
+    </ul>
+  </nav>
 
-<div class="shelf-preview" id="shelfPreview" aria-label="项目书架">
-  <a class="shelf-book" href="/projects/baida-clip/" style="--spine:#2c3f52;--book-ink:#f4efe4;--size:100.0;--stack:5" data-category="AI 剪辑工作台">
-    <small>AI 剪辑工作台</small><img src="/assets/projects/baida-clip-shelf.webp" alt="" decoding="async">
-    <strong>百搭剪辑</strong><span>AI 视频剪辑工作流</span>
-  </a>
-  <a class="shelf-book" href="/bloom/?demo=peony-gesture" style="--spine:#6d2b3d;--book-ink:#f7ece9;--size:91.2;--stack:4" data-category="交互实验">
-    <small>交互实验</small><img src="/assets/projects/peony-gesture-shelf.webp" alt="" decoding="async">
-    <strong>In full bloom</strong><span>牡丹手势交互</span>
-  </a>
-  <a class="shelf-book" href="/projects/zhengmu/web.html" style="--spine:#1f3f4d;--book-ink:#eef2f4;--size:82.4;--stack:3" data-category="律师办案">
-    <small>律师办案</small><img src="/assets/projects/litigation-workbench-shelf.webp" alt="" decoding="async">
-    <strong>打官司助手</strong><span>律师的案件证据与策略工作台</span>
-  </a>
-  <a class="shelf-book" href="/projects/kaka/" style="--spine:#59632f;--book-ink:#f6f4e6;--size:73.6;--stack:2" data-category="饮食陪伴概念">
-    <small>饮食陪伴概念</small><img src="/assets/projects/kaka-shelf.webp" alt="" decoding="async">
-    <strong>咔卡</strong><span>像素农场饮食陪伴</span>
-  </a>
-  <a class="shelf-book" href="/projects/pally/" style="--spine:#463955;--book-ink:#f1eaf7;--size:64.8;--stack:1" data-category="AI 人事工作台">
-    <small>AI 人事工作台</small><img src="/assets/projects/pally-hr-shelf.webp" alt="" decoding="async">
-    <strong>HR 搭档</strong><span>AI 人事工作台</span>
-  </a>
-</div>
+  <section id="pdp" aria-live="polite" aria-hidden="true">
+    <h2 id="title"><span class="sq">Sora Vase</span></h2>
+    <div id="card" role="dialog" aria-label="产品信息">
+      <p class="copy"></p>
+      <div class="glaze">
+        <button type="button" aria-pressed="true"><i style="background:#e0a149"></i>Ember</button>
+        <button type="button" aria-pressed="false"><i style="background:#7d736c"></i>Ash</button>
+      </div>
+      <p class="price"><span class="sq">£180</span></p>
+      <button type="button" class="add">Add to cart</button>
+    </div>
+    <button type="button" id="close">Close</button>
+  </section>
 
-<canvas id="scene"></canvas>
-
-<p class="hint" id="hint">移动指针，让书本升起 · 点击书本打开项目</p>
-<div class="current"><b id="curName">百搭剪辑</b><span id="curCat">AI 剪辑工作台</span></div>
-
-<script>
-(function(){
-  const preview = document.getElementById('shelfPreview');
-  const list = [...preview.querySelectorAll('.shelf-book')].map(book => ({
-    name: book.querySelector('strong').textContent,
-    full: book.querySelector('span').textContent,
-    category: book.dataset.category,
-    demo: book.href,
-    spine: book.style.getPropertyValue('--spine'),
-    ink: book.style.getPropertyValue('--book-ink'),
-    image: book.querySelector('img')
-  }));
-  const rowButtons = [...document.querySelectorAll('#row a')];
-  const curName = document.getElementById('curName');
-  const curCat = document.getElementById('curCat');
-  const canvas = document.getElementById('scene');
-  canvas.addEventListener('webglcontextlost', () => {
-    preview.hidden = false;
-    canvas.classList.remove('ready');
-  });
-
-  if (window.innerWidth <= 760) {
-    document.getElementById('hint').textContent = '轻触书本或项目名称打开项目';
-  }
-
-  function supported(){
-    try {
-      const c = document.createElement('canvas');
-      return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
-    } catch(e){ return false; }
-  }
-  if (!supported()) return;
-
-  // Keep the CSS shelf instant and fetch the 3D engine only after the page has
-  // painted, so a slow connection never blocks the first screen or the load event.
-  const start3D = () => setTimeout(() => {
-    import('/assets/vendor/three.module.min.js').then((THREE) => {
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-
-    const key = new THREE.DirectionalLight(0xfff3e4, 2.4); key.position.set(-4, 6, 6); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xbfd2ff, 1.1); rim.position.set(6, 3, -4); scene.add(rim);
-    scene.add(new THREE.AmbientLight(0xffffff, .55));
-
-    const camera = new THREE.OrthographicCamera(-2, 2, 2, -2, .1, 100);
-    camera.position.set(3.6, 2.15, 7.4);
-    camera.lookAt(-1.4, .05, -.6);
-
-    // page edge texture, cream with thin brown lines
-    const pageCanvas = document.createElement('canvas'); pageCanvas.width = pageCanvas.height = 256;
-    const pg = pageCanvas.getContext('2d');
-    pg.fillStyle = '#efe7d6'; pg.fillRect(0,0,256,256);
-    for (let y=0; y<256; y+=2) { pg.fillStyle = 'rgba(96,72,44,'+(0.05 + Math.random()*0.12).toFixed(3)+')'; pg.fillRect(0,y,256,1); }
-    const pageTex = new THREE.CanvasTexture(pageCanvas);
-    pageTex.colorSpace = THREE.SRGBColorSpace;
-
-    const pageCanvasV = document.createElement('canvas'); pageCanvasV.width = pageCanvasV.height = 256;
-    const pgv = pageCanvasV.getContext('2d');
-    pgv.fillStyle = '#efe7d6'; pgv.fillRect(0,0,256,256);
-    for (let x=0; x<256; x+=2) { pgv.fillStyle = 'rgba(96,72,44,'+(0.05 + Math.random()*0.12).toFixed(3)+')'; pgv.fillRect(x,0,1,256); }
-    const pageTexV = new THREE.CanvasTexture(pageCanvasV);
-    pageTexV.colorSpace = THREE.SRGBColorSpace;
-
-    const geometry = new THREE.BoxGeometry(1, 1.5, .2);
-    const springs = [];
-    const books = [];
-
-    function coverTexture(project, shot){
-      const W = 640, H = 960;
-      const c = document.createElement('canvas'); c.width = W * .75; c.height = H * .75;
-      const g = c.getContext('2d');
-      g.scale(.75,.75);
-      g.fillStyle = project.spine; g.fillRect(0,0,W,H);
-      // subtle vertical sheen
-      const grad = g.createLinearGradient(0,0,W,H);
-      grad.addColorStop(0,'rgba(255,255,255,.10)'); grad.addColorStop(.5,'rgba(255,255,255,0)'); grad.addColorStop(1,'rgba(0,0,0,.22)');
-      g.fillStyle = grad; g.fillRect(0,0,W,H);
-
-      const pad = 54, shotH = 372;
-      if (shot){
-        const ar = shot.naturalWidth / shot.naturalHeight;
-        let dw = W - pad*2, dh = dw / ar;
-        if (dh > shotH) { dh = shotH; dw = dh * ar; }
-        const dx = (W - dw)/2, dy = 130 + (shotH - dh)/2;
-        g.save(); g.shadowColor='rgba(0,0,0,.45)'; g.shadowBlur=24; g.shadowOffsetY=10;
-        g.fillStyle='#000'; g.fillRect(dx,dy,dw,dh); g.restore();
-        g.drawImage(shot, dx, dy, dw, dh);
-        g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2; g.strokeRect(dx,dy,dw,dh);
-      }
-
-      g.fillStyle = project.ink; g.textBaseline = 'top';
-      g.font = '500 21px Inter, "PingFang SC", sans-serif';
-      g.globalAlpha = .72; g.fillText(project.category, pad, 74);
-      g.globalAlpha = 1;
-
-      g.font = '400 66px "Songti SC", SimSun, serif';
-      const nameW = g.measureText(project.name).width;
-      g.fillText(project.name, pad, 548);
-
-      g.globalAlpha = .82;
-      g.font = '400 30px "Songti SC", SimSun, serif';
-      wrapText(g, project.full, pad, 640, W - pad*2, 44);
-      g.globalAlpha = 1;
-
-      g.strokeStyle = project.ink; g.globalAlpha = .5; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(pad, 830); g.lineTo(W - pad, 830); g.stroke(); g.globalAlpha = 1;
-      g.font = '500 19px Inter, sans-serif'; g.globalAlpha = .62;
-      g.fillText('叶馨 / VIBECODING', pad, 852); g.globalAlpha = 1;
-
-      const t = new THREE.CanvasTexture(c);
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      return t;
-    }
-
-    function wrapText(g, text, x, y, maxW, lh){
-      const chars = String(text).split('');
-      let line = '', yy = y;
-      for (const ch of chars){
-        if (g.measureText(line + ch).width > maxW && line){ g.fillText(line, x, yy); line = ch; yy += lh; }
-        else line += ch;
-      }
-      if (line) g.fillText(line, x, yy);
-    }
-
-    const viewHeight = 4;
-    const bookAngle = .32;
-    const restingPosition = new THREE.Vector3();
-    const screenUp = new THREE.Vector3();
-
-    // Measure the projected covers so their overlap stays consistent on resize.
-    geometry.computeBoundingBox();
-    const projectedBox = geometry.boundingBox.clone();
-    camera.updateMatrixWorld(true);
-    const bookRotation = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), bookAngle);
-    const toCamera = camera.quaternion.clone().invert().multiply(bookRotation);
-    projectedBox.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(toCamera));
-    const bookWidth = projectedBox.max.x - projectedBox.min.x;
-    const bookHeight = projectedBox.max.y - projectedBox.min.y;
-    screenUp.set(0,1,0).applyQuaternion(camera.quaternion);
-
-    function placeBooks(){
-      const width = camera.right - camera.left;
-      const heights = books.map((_,i) => viewHeight * (.49 - .043 * i));
-      const widths = heights.map(height => height * bookWidth / bookHeight);
-      const overlap = widths.at(-1) * .18;
-      const rowWidth = widths.reduce((sum,coverWidth) => sum + coverWidth, 0) - overlap * (books.length - 1);
-      const fit = Math.min(1, width * .88 / rowWidth);
-      const depthStep = (projectedBox.max.z - projectedBox.min.z) * heights[0] * fit / bookHeight;
-      // The tallest book on the right covers the edge of the next book.
-      let edge = rowWidth * fit / 2;
-      const bottom = -viewHeight * (window.innerWidth <= 760 ? .23 : .43);
-      books.forEach((book,i) => {
-        const scale = heights[i] * fit / bookHeight;
-        const offsetX = edge - projectedBox.max.x * scale;
-        const offsetY = bottom + i * .035 - projectedBox.min.y * scale;
-        book.mesh.scale.setScalar(scale);
-        book.rest.copy(camera.localToWorld(restingPosition.set(offsetX, offsetY, -9 - i * depthStep)));
-        edge -= (widths[i] - overlap) * fit;
-      });
-    }
-    list.forEach((project, i) => {
-      const col = new THREE.Color(project.spine);
-      const spineMat = new THREE.MeshPhysicalMaterial({ color: col.clone().multiplyScalar(.62), roughness:.55, clearcoat:.3 });
-      const backMat = new THREE.MeshPhysicalMaterial({ color: col.clone().multiplyScalar(.62), roughness:.6 });
-      const edgeMat = new THREE.MeshStandardMaterial({ map: pageTex, roughness:.9 });
-      const topMat = new THREE.MeshStandardMaterial({ map: pageTexV, roughness:.9 });
-      const coverMat = new THREE.MeshPhysicalMaterial({ map: coverTexture(project, null), roughness:.42, clearcoat:.55, clearcoatRoughness:.35 });
-      project.image.decode().then(() => {
-        if (!project.image.naturalWidth) return;
-        const old = coverMat.map;
-        coverMat.map = coverTexture(project, project.image);
-        coverMat.needsUpdate = true;
-        old.dispose();
-      }).catch(() => {});
-
-      const mesh = new THREE.Mesh(geometry, [edgeMat, spineMat, topMat, topMat, coverMat, backMat]);
-      const group = new THREE.Group();
-      group.position.set(0, 0, 0);
-      group.rotation.y = bookAngle;
-      group.add(mesh);
-      mesh.userData.project = project;
-      mesh.userData.index = i;
-      scene.add(group);
-
-      const spring = { y: 0, v: 0, index: i };
-      springs.push(spring);
-      books.push({ mesh, group, rest: new THREE.Vector3() });
-    });
-
-    let pointer = { x:0, y:0, active:false };
-    const coarse = window.matchMedia('(pointer: coarse)').matches;
-    let lastMove = 0;
-
-    function setPointer(clientX, clientY){
-      const r = renderer.domElement.getBoundingClientRect();
-      pointer.x = clientX - r.left;
-      pointer.y = clientY - r.top;
-      pointer.active = true;
-      lastMove = performance.now();
-    }
-
-    window.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; setPointer(e.clientX, e.clientY); }, { passive:true });
-    window.addEventListener('pointerleave', () => { pointer.active = false; });
-    window.addEventListener('blur', () => { pointer.active = false; });
-
-    const SIZE = () => Math.max(window.innerWidth, window.innerHeight) * .085;
-
-    function resize(){
-      const w = window.innerWidth, h = window.innerHeight;
-      renderer.setSize(w, h, false);
-      camera.top = viewHeight / 2;
-      camera.bottom = -camera.top;
-      camera.right = camera.top * w / h;
-      camera.left = -camera.right;
-      camera.updateProjectionMatrix();
-      if (books.length) placeBooks();
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    const tmp = new THREE.Vector3();
-
-    function waveTarget(b, time){
-      if (coarse || !pointer.active || performance.now() - lastMove > 4000){
-        // idle sweep along the row
-        const a = books[books.length-1], z = books[0];
-        project(a.mesh, tmp); const ax = tmp.x, ay = tmp.y;
-        project(z.mesh, tmp); const bx = tmp.x, by = tmp.y;
-        const u = (Math.sin(time * .45) + 1) / 2;
-        pointer.x = ax + (bx - ax) * u;
-        pointer.y = ay + (by - ay) * u;
-        pointer.active = true;
-      }
-      project(b.mesh, tmp);
-      const s = SIZE();
-      const dx = (tmp.x - pointer.x), dy = (tmp.y - pointer.y) * .55;
-      return Math.exp(-(dx*dx + dy*dy) / (s*s));
-    }
-
-    function project(mesh, out){
-      mesh.getWorldPosition(out);
-      out.project(camera);
-      out.x = (out.x * .5 + .5) * renderer.domElement.clientWidth;
-      out.y = (-out.y * .5 + .5) * renderer.domElement.clientHeight;
-      return out;
-    }
-
-    rowButtons.forEach((button,i) => button.addEventListener('pointerenter', () => focusBook(i)));
-
-    let focused = 0;
-    function focusBook(i){
-      focused = i;
-      rowButtons.forEach((b,j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
-      curName.textContent = list[i].name;
-      curCat.textContent = list[i].category;
-    }
-    focusBook(0);
-
-    function open(project){
-      window.location.href = project.demo;
-    }
-
-    // click / tap on a book
-    const raycaster = new THREE.Raycaster();
-    const ndc = new THREE.Vector2();
-    let down = null;
-    canvas.addEventListener('pointerdown', (e) => { down = { x:e.clientX, y:e.clientY, t:performance.now() }; });
-    canvas.addEventListener('pointerup', (e) => {
-      if (!down) return;
-      const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
-      const quick = performance.now() - down.t < 600;
-      down = null;
-      if (moved > 12 || !quick) return;
-      const r = canvas.getBoundingClientRect();
-      ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-      ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-      raycaster.setFromCamera(ndc, camera);
-      const hits = raycaster.intersectObjects(books.map(b => b.mesh), false);
-      if (hits.length) open(hits[0].object.userData.project);
-    });
-
-    // keyboard
-    window.addEventListener('keydown', (e) => {
-      if (e.target.closest?.('a, button')) return;
-      if (e.key === 'ArrowRight'){ focusBook((focused + 1) % list.length); }
-      else if (e.key === 'ArrowLeft'){ focusBook((focused - 1 + list.length) % list.length); }
-      else if (e.key === 'Enter'){ open(list[focused]); }
-    });
-
-    let t = 0, last = performance.now();
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let rendered = false;
-    function frame(now){
-      const dt = Math.min((now - last) / 1000, .05);
-      last = now;
-      t += dt;
-
-      if (reduce){
-        for (const s of springs){ s.y = 0; s.v = 0; }
-      }
-
-      let nearest = focused, nearD = Infinity;
-      for (const s of springs){
-        const i = s.index;
-        const liftTarget = reduce ? 0 : waveTarget(books[i], t) * .24;
-        if (!reduce){
-          const targetY = liftTarget;
-          const h = dt / 4;
-          for (let k = 0; k < 4; k++){
-            s.v += ((targetY - s.y) * 70 - s.v * 12.5) * h;
-            s.y += s.v * h;
-          }
-        }
-        const book = books[i];
-        book.group.position.copy(book.rest).addScaledVector(screenUp, s.y);
-
-        project(book.mesh, tmp);
-        const dx = tmp.x - pointer.x, dy = tmp.y - pointer.y;
-        const d = dx*dx + dy*dy;
-        if (d < nearD){ nearD = d; nearest = i; }
-      }
-
-      if (nearest !== focused && !reduce) focusBook(nearest);
-
-      renderer.render(scene, camera);
-      if (!rendered) {
-        rendered = true;
-        Promise.race([
-          Promise.allSettled(list.map(project => project.image.decode())),
-          new Promise(resolve => setTimeout(resolve, 1200))
-        ]).then(() => {
-          if (renderer.getContext().isContextLost()) return;
-          preview.hidden = true;
-          canvas.classList.add('ready');
-        });
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-    }).catch(() => {});
-  }, 200);
-  if (document.readyState === 'complete') start3D();
-  else window.addEventListener('load', start3D, { once: true });
-})();
-</script>
-<script>
-(function(){
-  const video = document.getElementById('bgVideo');
-  if (!video) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const show = () => video.classList.add('is-live');
-  const start = () => {
-    if (reduce.matches) { video.pause(); return; }
-    const play = video.play();
-    if (play && play.catch) play.catch(() => {});
-  };
-  video.addEventListener('loadeddata', show, { once: true });
-  video.addEventListener('playing', show, { once: true });
-  if (video.readyState >= 2) show();
-  start();
-  reduce.addEventListener('change', () => {
-    if (reduce.matches) video.pause();
-    else start();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) video.pause();
-    else start();
-  });
-})();
-</script>
+  <div class="sr" id="srlist" role="group" aria-label="陶器列表"></div>
+</main>
+<script src="/assets/halden/halden.js?v=6" defer></script>
 </body>
 </html>

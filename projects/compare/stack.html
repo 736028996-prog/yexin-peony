@@ -61,10 +61,10 @@ h2{font-family:"Songti SC",SimSun,serif;font-size:clamp(22px,2.1vw,29px);font-we
 <p class="result-count" role="status" id="resultCount">显示全部 4 个项目</p>
 <div class="project-grid">
 <article class="project" data-category="workbench" aria-labelledby="title-baida-clip">
-<a class="cover" href="/projects/baida-clip/" target="_blank" rel="noopener noreferrer" aria-label="打开百搭剪辑 · AI 视频剪辑工作流演示"><img src="/assets/projects/baida-clip.png" alt="百搭剪辑 · AI 视频剪辑工作流界面预览" width="1440" height="900"></a>
+<a class="cover" href="/projects/baida-clip/" target="_blank" rel="noopener noreferrer" aria-label="打开全自动剪辑工具 · AI 视频剪辑工作流演示"><img src="/assets/projects/baida-clip.png" alt="全自动剪辑工具 · AI 视频剪辑工作流界面预览" width="1440" height="900"></a>
 <div class="project-body">
 <div class="meta"><span class="number">01</span><span class="tag category">AI 剪辑工作台</span><span class="tag">人机协作</span><span class="tag">本地运行</span></div>
-<h2 id="title-baida-clip"><a href="/projects/baida-clip/" target="_blank" rel="noopener noreferrer">百搭剪辑 · AI 视频剪辑工作流</a></h2>
+<h2 id="title-baida-clip"><a href="/projects/baida-clip/" target="_blank" rel="noopener noreferrer">全自动剪辑工具 · AI 视频剪辑工作流</a></h2>
 <p class="description">从长录像转写、挑片段到剪辑、文案与封面，再连接定时发布和数据复盘，把重复工作交给工具。</p>
 <div class="project-actions"><a class="demo-link" href="/projects/baida-clip/" target="_blank" rel="noopener noreferrer">查看演示 <span aria-hidden="true">↗</span></a><a class="demo-link" href="https://github.com/736028996-prog/baida-clip" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a></div><p class="note">完整工具需在本地运行。</p>
 </div></article>
@@ -104,7 +104,7 @@ filters.forEach(button=>button.addEventListener('click',()=>{
  const follower=document.querySelector('.deck-cursor');
  const items=projects.map((project,i)=>{
   const source=project.querySelector('.cover'),title=project.querySelector('h2').textContent;
-  const short=["百搭剪辑","In full bloom","打官司助手","咔卡"][i]||title;
+  const short=["全自动剪辑工具","In full bloom","打官司助手","咔卡"][i]||title;
   const category=project.querySelector('.category').textContent;
   const card=source.cloneNode(true);card.className='stack-card';card.removeAttribute('aria-label');
   card.setAttribute('aria-label',`${title}，展开预览并打开项目`);

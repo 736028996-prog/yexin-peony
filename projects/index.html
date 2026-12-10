@@ -8,7 +8,7 @@
 <meta name="description" content="Halden. 手工陶器展厅：四件手拉坯陶器，拖动这一排，点开看它原地转一圈。">
 <link rel="preload" href="/assets/halden/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/halden/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/halden/halden.css?v=6">
+<link rel="stylesheet" href="/assets/halden/halden.css?v=11">
 </head>
 <body>
 <main id="stage">
@@ -17,8 +17,8 @@
   <canvas id="gl" aria-hidden="true"></canvas>
 
   <h1 id="brand"><span class="sq">Halden.</span></h1>
-  <p id="lede">四件陶器，四个做过的项目 · 点开一件，看它背后在做什么</p>
-  <p id="hint">拖动这一排 · 点一件看详情</p>
+  <p id="lede">这些陶器就是我做过的项目 · 点开一件，看它在做什么</p>
+  <p id="hint">拖动这一排 · 点一件看详情 · <a class="more" href="/projects/gallery/">全部项目</a></p>
 
   <nav id="nav" aria-label="展厅导航">
     <div class="search"><span>Search</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.2 3.2"/></svg></div>
@@ -40,19 +40,16 @@
   <section id="pdp" aria-live="polite" aria-hidden="true">
     <h2 id="title"><span class="sq">Sora Vase</span></h2>
     <div id="card" role="dialog" aria-label="产品信息">
+      <p class="kicker"></p>
       <p class="copy"></p>
-      <div class="glaze">
-        <button type="button" aria-pressed="true"><i style="background:#e0a149"></i>Ember</button>
-        <button type="button" aria-pressed="false"><i style="background:#7d736c"></i>Ash</button>
-      </div>
-      <p class="price"><span class="sq">£180</span></p>
-      <button type="button" class="add">Add to cart</button>
+      <p class="price"><span class="sq">01</span></p>
+      <button type="button" class="add">打开项目 →</button>
     </div>
     <button type="button" id="close">Close</button>
   </section>
 
   <div class="sr" id="srlist" role="group" aria-label="陶器列表"></div>
 </main>
-<script src="/assets/halden/halden.js?v=6" defer></script>
+<script src="/assets/halden/halden.js?v=11" defer></script>
 </body>
 </html>

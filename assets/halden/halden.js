@@ -15,23 +15,30 @@
   var cardEl = document.getElementById('card');
   var closeEl = document.getElementById('close');
   var copyEl = cardEl.querySelector('.copy');
+  var kickerEl = cardEl.querySelector('.kicker');
   var glazeEl = cardEl.querySelector('.glaze');
   var priceEl = cardEl.querySelector('.price .sq');
+  var addEl = cardEl.querySelector('.add');
   var srEl = document.getElementById('srlist');
   var ledeEl = document.getElementById('lede');
   var hintEl = document.getElementById('hint');
 
   var MEDIA = '/assets/halden/';
   var V = [
-    { key: 'bottle', name: 'Sora Vase', price: '\u00a3180', h: 553, offset: 0, still: 'bottle.webp', clip: 'bottle.mp4',
-      copy: 'Sora is thrown tall and slender from red terracotta, then burnished by hand until the clay holds a low sheen. Lit from inside, its narrow neck glows like a struck match: one stem, one candle, or nothing at all.' },
-    { key: 'moon', name: 'Ora Jar', price: '\u00a3240', h: 377, offset: 367, still: 'moon.webp', clip: 'moon.mp4',
-      copy: 'Ora is thrown by hand from iron-flecked stoneware and fired twice, until the glaze runs like weather on stone. Set a candle inside and the rim wakes slowly: speckles warm, and the whole room settles into amber.' },
-    { key: 'amphora', name: 'Vela Urn', price: '\u00a3320', h: 407, offset: 790, still: 'amphora.webp', clip: 'amphora.mp4',
-      copy: 'Vela is ribbed with a wooden comb while the clay is still soft, then dipped in a tenmoku glaze that pools dark in every groove. Lit from within, each rib catches the light. Two loop handles, made to be carried.' },
-    { key: 'bowl', name: 'Nami Bowl', price: '\u00a3150', h: 209, offset: 1162, still: 'bowl.webp', clip: 'bowl.mp4',
-      copy: 'Nami is pinched from a single ball of clay, its rim left to wave the way the hand made it. Light a candle in its hollow and the waves throw soft shadows. A low bowl for fruit, keys or a small pool of lamplight.' }
+    { key: 'bottle', name: '全自动剪辑工具', cat: 'AI 视频工作流', url: '/projects/baida-clip/',
+      h: 553, offset: 0, still: 'bottle.webp', clip: 'bottle.mp4',
+      copy: '开源的 AI 视频工作流：长录像自动转写、挑片段、剪辑、写文案、做封面、多平台定时发布，再用发布数据反过来优化自己。交给任何 AI Agent 都能跑，越用越像你。' },
+    { key: 'moon', name: 'In full bloom', cat: '牡丹手势交互', url: '/bloom/?demo=peony-gesture',
+      h: 377, offset: 367, still: 'moon.webp', clip: 'moon.mp4',
+      copy: '一朵牡丹从花苞到盛开的交互实验：手势一推，花瓣就开，风一吹，花枝就动。把开花这件事拆成可以摸的动作，让屏幕上的花真的会因为你的手而开。' },
+    { key: 'amphora', name: '打官司助手', cat: '律师的案件工作台', url: '/projects/zhengmu/web.html',
+      h: 407, offset: 790, still: 'amphora.webp', clip: 'amphora.mp4',
+      copy: '给律师用的案件证据与策略工作台：把散落的材料收进一处，理清时间线、证据和争议点，帮你在开庭前把该想的都想一遍。' },
+    { key: 'bowl', name: '咔卡', cat: '像素农场饮食陪伴', url: '/projects/kaka/',
+      h: 209, offset: 1162, still: 'bowl.webp', clip: 'bowl.mp4',
+      copy: '吃什么，长什么。一个像素农场式的饮食陪伴小应用，把每天吃的东西变成地里长出来的东西，让记录饮食这件事不再像打卡。' }
   ];
+
 
   var W = 0, H = 0, DPR = 1, S = 1, SI = 1, BASE = 0, P = 0, phone = false;
   function RU_() { return phone ? SI : S; }
@@ -60,7 +67,7 @@
 
   var KEY = [
     'vec4 key(vec4 c){ float d = c.g - max(c.r, c.b);',
-    '  float a = 1.0 - smoothstep(.10, .38, d);',
+    '  float a = 1.0 - smoothstep(.05, .22, d);',
     '  c.g = min(c.g, max(c.r, c.b) * .96);',
     '  return vec4(c.rgb * a, a); }'
   ].join('\n');
@@ -190,6 +197,7 @@
 
   function startCaches() {
     if (reduce || !canGL) return;
+    if (/[?&]still\b/.test(location.search)) return;  // 省流量/慢设备：不预抓旋转帧
     V.forEach(function (v) { cacheQueue.push(v); });
     nextCache();
   }
@@ -767,7 +775,8 @@
     pdp.i = i; pdp.t = 0; pdp.closing = false;
     var v = V[i];
     copyEl.textContent = v.copy;
-    priceEl.textContent = v.price;
+    kickerEl.textContent = '项目 ' + String(i + 1).padStart(2, '0') + ' / ' + String(V.length).padStart(2, '0') + ' · ' + v.cat;
+    priceEl.textContent = String(i + 1).padStart(2, '0');
     titleSq.textContent = v.name;
     fitTitle();
     if (reduce) {
@@ -863,7 +872,8 @@
   document.addEventListener('mouseleave', function () { ptx = 0; pty = 0; });
 
   closeEl.addEventListener('click', closePdp);
-  var glazeBtns = glazeEl.querySelectorAll('button');
+  addEl.addEventListener('click', function () { if (pdp.i >= 0 && V[pdp.i].url) window.location.href = V[pdp.i].url; });
+  var glazeBtns = glazeEl ? glazeEl.querySelectorAll('button') : [];
   Array.prototype.forEach.call(glazeBtns, function (b) {
     b.addEventListener('click', function () {
       Array.prototype.forEach.call(glazeBtns, function (o) { o.setAttribute('aria-pressed', 'false'); });
@@ -892,7 +902,7 @@
       var b = document.createElement('button');
       b.className = 'sr';
       b.type = 'button';
-      b.textContent = v.name + ', ' + v.price;
+      b.textContent = v.name + '，' + v.cat;
       b.addEventListener('click', function () { openVessel(V.indexOf(v)); });
       srEl.appendChild(b);
     });
@@ -901,5 +911,4 @@
   });
 
   start();
-  window.__hv = V;
 })();

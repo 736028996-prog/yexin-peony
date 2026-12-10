@@ -77,10 +77,10 @@ h2{font-family:"Songti SC",SimSun,serif;font-size:clamp(22px,2.1vw,29px);font-we
 <div class="project-actions"><a class="demo-link" href="/bloom/?demo=peony-gesture" target="_blank" rel="noopener noreferrer">体验花开 <span aria-hidden="true">↗</span></a><a class="demo-link" href="https://github.com/736028996-prog/peony-gesture" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a></div><p class="note">手势模式需允许摄像头访问，识别在浏览器内完成。</p>
 </div></article>
 <article class="project" data-category="workbench" aria-labelledby="title-litigation-workbench">
-<a class="cover" href="https://736028996-prog.github.io/litigation-workbench/" target="_blank" rel="noopener noreferrer" aria-label="打开证目 · 律所诉讼证据与策略工作台演示"><img src="/assets/projects/litigation-workbench.png" alt="证目 · 律所诉讼证据与策略工作台界面预览" width="1440" height="900" loading="lazy"></a>
+<a class="cover" href="https://736028996-prog.github.io/litigation-workbench/" target="_blank" rel="noopener noreferrer" aria-label="打开打官司助手 · 律师的案件证据与策略工作台演示"><img src="/assets/projects/litigation-workbench.png" alt="打官司助手 · 律师的案件证据与策略工作台界面预览" width="1440" height="900" loading="lazy"></a>
 <div class="project-body">
-<div class="meta"><span class="number">03</span><span class="tag category">诉讼工作台</span><span class="tag">证据链</span><span class="tag">交互原型</span></div>
-<h2 id="title-litigation-workbench"><a href="https://736028996-prog.github.io/litigation-workbench/" target="_blank" rel="noopener noreferrer">证目 · 律所诉讼证据与策略工作台</a></h2>
+<div class="meta"><span class="number">03</span><span class="tag category">律师办案</span><span class="tag">证据链</span><span class="tag">交互原型</span></div>
+<h2 id="title-litigation-workbench"><a href="https://736028996-prog.github.io/litigation-workbench/" target="_blank" rel="noopener noreferrer">打官司助手 · 律师的案件证据与策略工作台</a></h2>
 <p class="description">把案件材料、证据链与庭审策略放进同一个工作台，体验材料脱敏、证据检索、时间线和庭前新证据应对。</p>
 <div class="project-actions"><a class="demo-link" href="https://736028996-prog.github.io/litigation-workbench/" target="_blank" rel="noopener noreferrer">手机端演示 <span aria-hidden="true">↗</span></a><a class="demo-link" href="https://736028996-prog.github.io/litigation-workbench/web.html" target="_blank" rel="noopener noreferrer">网页端演示 <span aria-hidden="true">↗</span></a><a class="demo-link" href="https://github.com/736028996-prog/litigation-workbench" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a></div><p class="note">使用示例数据的前端演示，未连接真实 AI 服务。</p>
 </div></article><article class="project" data-category="companion" aria-labelledby="title-kaka"><a class="cover" href="/projects/kaka/" target="_blank" rel="noopener noreferrer" aria-label="打开咔卡演示"><img src="/assets/projects/kaka.png" alt="咔卡像素农场饮食陪伴首页" width="1349" height="673" loading="lazy"></a><div class="project-body"><div class="meta"><span class="number">04</span><span class="tag category">饮食陪伴</span><span class="tag">像素农场</span><span class="tag">概念 Demo</span></div><h2 id="title-kaka">咔卡 · 吃什么，农场就长什么</h2><p class="description">记录一顿饭，像素农场按食物类别生长，陪伴角色给出温和的回应。一个陪人慢慢坚持下去的饮食陪伴产品概念。</p><div class="project-actions"><a class="demo-link" href="/projects/kaka/" target="_blank" rel="noopener noreferrer">项目介绍 ↗</a><a class="demo-link" href="/projects/kaka/demo.html" target="_blank" rel="noopener noreferrer">玩 Demo ↗</a></div><p class="note">拍照识别为模拟，热量为示例数字；源码未开源。</p></div></article>
@@ -104,7 +104,7 @@ filters.forEach(button=>button.addEventListener('click',()=>{
  const follower=document.querySelector('.deck-cursor');
  const items=projects.map((project,i)=>{
   const source=project.querySelector('.cover'),title=project.querySelector('h2').textContent;
-  const short=["百搭剪辑","In full bloom","证目","咔卡"][i]||title;
+  const short=["百搭剪辑","In full bloom","打官司助手","咔卡"][i]||title;
   const category=project.querySelector('.category').textContent;
   const card=source.cloneNode(true);card.className='stack-card';card.removeAttribute('aria-label');
   card.setAttribute('aria-label',`${title}，展开预览并打开项目`);

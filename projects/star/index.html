@@ -7,7 +7,7 @@
 <meta name="description" content="Twenty-four night-sky atlases on a lamplit shelf.">
 <link rel="preload" href="/assets/star/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"/assets/star/vendor/three.module.js","three/addons/":"/assets/star/vendor/"}}
 </script>
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/star/inter-var.woff2) format('woff2')}
@@ -123,6 +123,10 @@ body.is-long #long .sheetWrap{opacity:1}
   #close,#close svg,#cursorTag i,#inHint,.curtain,.curtain .line{transition:none!important;animation:none!important}
   .curtain .line{opacity:1}
 }
+nav.menu,a.mark { display:none }
+#previewFallback { position:fixed; z-index:100; inset:0; display:grid; place-content:center; gap:1rem; text-align:center; background:#070710; color:#eee2cc }
+#previewFallback a { color:inherit; text-decoration:underline }
+#previewFallback[hidden],body.is-ready #previewFallback { display:none }
 </style>
 </head>
 <body class="has-opening">
@@ -131,8 +135,8 @@ body.is-long #long .sheetWrap{opacity:1}
 <div class="grain" aria-hidden="true"></div>
 
 <nav class="menu" aria-label="Site">
-  <button id="aboutBtn" type="button">About</button>
-  <button id="contactBtn" type="button">Contact</button>
+  <button id="aboutBtn" type="button" aria-label="About"></button>
+  <button id="contactBtn" type="button" aria-label="Contact"></button>
 </nav>
 
 <div class="views" role="group" aria-label="View">
@@ -144,7 +148,7 @@ body.is-long #long .sheetWrap{opacity:1}
   </button>
 </div>
 
-<a class="mark" href="#" aria-label="Star Atlas, home"><b>Star</b><span>Atlas</span></a>
+<a class="mark" href="#" aria-label="Star Atlas, home"></a>
 
 <div id="label" aria-live="polite"><div class="line"></div><div class="words"><h2></h2><p></p></div></div>
 <div id="tiles" aria-hidden="true"></div>
@@ -159,6 +163,15 @@ body.is-long #long .sheetWrap{opacity:1}
 <div class="curtain" aria-hidden="true"><div class="line"><i id="lineFill"></i></div></div>
 <div id="plain"><h1>Star Atlas</h1><p>Twenty-four night-sky atlases on a lamplit shelf. Hover one to preview it, click to open it.</p><ol id="plainList"></ol></div>
 
-<script type="module" src="/assets/star/atlas.js?v=2"></script>
+<div id="previewFallback" hidden>
+  <p>3D 书房还在加载，或当前浏览器无法显示。</p>
+  <a href="/projects/gallery/">查看项目档案</a>
+</div>
+<script>
+  const previewFallback = document.getElementById('previewFallback');
+  setTimeout(() => { previewFallback.hidden = false; }, 8000);
+  import('/assets/star/atlas.js?v=2').catch(() => { previewFallback.hidden = false; });
+</script>
+<noscript><style>#previewFallback[hidden]{display:grid}</style></noscript>
 </body>
 </html>

@@ -1041,16 +1041,20 @@ function makeBook(b, T, H, row) {
 }
 
 {
-  const book = ATLAS[0];
-  book.name = '项目册';
-  book.title = '叶馨的项目';
-  book.sum = '点击打开项目册，查看五个项目。';
-  const thickness = .75, height = 2.04;
-  const group = makeBook(book, thickness, height, 0);
-  book.home.set(ROW_CX, SHELF.hi + height / 2, SHELF.zf - .08 - BD / 2);
-  book.boardY = SHELF.hi;
-  group.position.copy(book.home);
-  books.push(book);
+  const entries = document.querySelectorAll('#portfolio li strong');
+  const spacing = (ROW_X1 - ROW_X0) / entries.length;
+  entries.forEach((entry, index) => {
+    const book = ATLAS[index];
+    book.name = entry.textContent;
+    book.title = book.name;
+    book.sum = '点击打开项目';
+    const thickness = spacing * .78, height = 2.04;
+    const group = makeBook(book, thickness, height, 0);
+    book.home.set(ROW_X0 + spacing * (index + .5), SHELF.hi + height / 2, SHELF.zf - .08 - BD / 2);
+    book.boardY = SHELF.hi;
+    group.position.copy(book.home);
+    books.push(book);
+  });
 }
 
 /* 屏幕坐标工具 */
@@ -1704,7 +1708,7 @@ canvas.addEventListener('pointerdown', e => {
   if (st.mode === 'shelf') {
     const i = rayHit(e.clientX, e.clientY);
     if (overShade() && HOVER) { toggleLamp(); return; }
-    if (i >= 0) { document.getElementById('openPortfolio').click(); }
+    if (i >= 0) { window.showProject(i); }
     return;
   }
   if (st.mode === 'open' || st.mode === 'full') {
@@ -1737,7 +1741,7 @@ addEventListener('keydown', e => {
   if (k === 'l' || k === 'L') { toggleLamp(); return; }
   if (k === 'Enter' || k === ' ') {
     if (st.mode === 'open') { st.mode = 'full'; st.full = .001; st.openB.sky.preview = false; e.preventDefault(); }
-    else if (st.mode === 'shelf' && st.hover >= 0) { document.getElementById('openPortfolio').click(); e.preventDefault(); }
+    else if (st.mode === 'shelf' && st.hover >= 0) { window.showProject(st.hover); e.preventDefault(); }
     return;
   }
   if (st.mode === 'shelf' && !st.awayMode) {

@@ -58,6 +58,16 @@ h1{margin:0;font-size:36px;letter-spacing:-.04em}.toggle{display:inline-flex;mar
  .detail .record{grid-row:auto;justify-self:center;transform-origin:top center;margin:0 55px 0 0;height:210px}
  .detail h2{font-size:21px}.controls{justify-content:center}
 }
+
+.wall{height:470px;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px}
+.covers{position:relative;inset:auto;min-height:0;min-width:0}
+.track{height:100%}
+.album{height:calc(100% / 1.23 - 8px);aspect-ratio:auto}
+.album img{max-height:125px}
+.caption,.hint{position:static;inset:auto}
+.caption{min-height:0}
+.detail{inset-block-start:120px}
+@media(max-width:700px){.detail{inset-block-start:100px}}
 </style></head><body>
 <nav class="nav" aria-label="网站导航">
   <a class="brand" href="/home/">

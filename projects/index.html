@@ -59,7 +59,7 @@ h1{margin:0;font-size:36px;letter-spacing:-.04em}.toggle{display:inline-flex;mar
  .detail h2{font-size:21px}.controls{justify-content:center}
 }
 
-.wall{height:470px;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px}
+.wall{height:470px;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
 .covers{position:relative;inset:auto;min-height:0;min-width:0}
 .track{height:100%}
 .album{height:calc(100% / 1.23 - 8px);aspect-ratio:auto}
@@ -68,6 +68,8 @@ h1{margin:0;font-size:36px;letter-spacing:-.04em}.toggle{display:inline-flex;mar
 .caption{min-height:0}
 .detail{inset-block-start:120px}
 @media(max-width:700px){.detail{inset-block-start:100px}}
+
+body > .hint{position:fixed;inset:auto max(12px,3vw) max(12px,env(safe-area-inset-bottom)) auto;z-index:5;max-width:calc(100% - 24px);padding:5px 9px;border-radius:5px;background:#fffffff0;color:#17181c;pointer-events:none}
 </style></head><body>
 <nav class="nav" aria-label="网站导航">
   <a class="brand" href="/home/">
@@ -86,8 +88,8 @@ h1{margin:0;font-size:36px;letter-spacing:-.04em}.toggle{display:inline-flex;mar
 <div class="covers"><div class="track"><button class="album" style="--color:#2c3f52" aria-label="全自动剪辑工具"><img src="/assets/projects/baida-clip-shelf.webp" alt=""><span>全自动剪辑工具</span></button><button class="album" style="--color:#6d2b3d" aria-label="In full bloom"><img src="/assets/projects/peony-gesture-shelf.webp" alt=""><span>In full bloom</span></button><button class="album" style="--color:#1f3f4d" aria-label="打官司助手"><img src="/assets/projects/litigation-workbench-shelf.webp" alt=""><span>打官司助手</span></button><button class="album" style="--color:#59632f" aria-label="咔卡"><img src="/assets/projects/kaka-shelf.webp" alt=""><span>咔卡</span></button><button class="album" style="--color:#463955" aria-label="HR 搭档"><img src="/assets/projects/pally-hr-shelf.webp" alt=""><span>HR 搭档</span></button></div></div>
 <p class="caption" aria-live="polite"></p>
 <article class="detail" hidden><div class="record"><button class="sleeve" aria-label="放回唱片"><img alt=""></button><button class="disc" aria-label="播放唱片"></button><span class="needle" aria-hidden="true"></span></div><h2></h2><p></p><div class="controls"><button id="previous" aria-label="上一个项目">←</button><button id="play">播放</button><button id="next" aria-label="下一个项目">→</button><a id="projectLink">查看项目 ↗</a><a id="demoLink">体验 Demo ↗</a></div></article>
-<p class="hint">左右切换封面，或从下方抽出一张唱片</p>
-</section><div class="shelf" aria-label="项目唱片架"><button class="spine" style="--color:#2c3f52;--height:104px" aria-label="抽出全自动剪辑工具" title="全自动剪辑工具">全自动剪辑工具</button><button class="spine" style="--color:#6d2b3d;--height:107px" aria-label="抽出In full bloom" title="In full bloom">In full bloom</button><button class="spine" style="--color:#1f3f4d;--height:110px" aria-label="抽出打官司助手" title="打官司助手">打官司助手</button><button class="spine" style="--color:#59632f;--height:104px" aria-label="抽出咔卡" title="咔卡">咔卡</button><button class="spine" style="--color:#463955;--height:107px" aria-label="抽出HR 搭档" title="HR 搭档">HR 搭档</button></div></main>
+
+</section><div class="shelf" aria-label="项目唱片架"><button class="spine" style="--color:#2c3f52;--height:104px" aria-label="抽出全自动剪辑工具" title="全自动剪辑工具">全自动剪辑工具</button><button class="spine" style="--color:#6d2b3d;--height:107px" aria-label="抽出In full bloom" title="In full bloom">In full bloom</button><button class="spine" style="--color:#1f3f4d;--height:110px" aria-label="抽出打官司助手" title="打官司助手">打官司助手</button><button class="spine" style="--color:#59632f;--height:104px" aria-label="抽出咔卡" title="咔卡">咔卡</button><button class="spine" style="--color:#463955;--height:107px" aria-label="抽出HR 搭档" title="HR 搭档">HR 搭档</button></div></main><p class="hint">左右切换封面，或从下方抽出一张唱片</p>
 <script>
 const projects = [{"title": "全自动剪辑工具", "url": "/projects/baida-clip/", "demo": null, "category": "AI 剪辑工作台", "description": "AI 视频剪辑工作流", "img": "/assets/projects/baida-clip-shelf.webp", "color": "#2c3f52"}, {"title": "In full bloom", "url": "/bloom/?demo=peony-gesture", "demo": null, "category": "交互实验", "description": "牡丹手势交互", "img": "/assets/projects/peony-gesture-shelf.webp", "color": "#6d2b3d"}, {"title": "打官司助手", "url": "/projects/zhengmu/web.html", "demo": null, "category": "律师办案", "description": "律师的案件证据与策略工作台", "img": "/assets/projects/litigation-workbench-shelf.webp", "color": "#1f3f4d"}, {"title": "咔卡", "url": "/projects/kaka/", "demo": "/projects/kaka/demo.html", "category": "饮食陪伴概念", "description": "像素农场饮食陪伴", "img": "/assets/projects/kaka-shelf.webp", "color": "#59632f"}, {"title": "HR 搭档", "url": "/projects/pally/", "demo": null, "category": "AI 人事工作台", "description": "AI 人事工作台", "img": "/assets/projects/pally-hr-shelf.webp", "color": "#463955"}];
 const scene = document.querySelector('.scene'), covers = document.querySelector('.covers'), track = document.querySelector('.track');

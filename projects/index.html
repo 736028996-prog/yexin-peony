@@ -40,21 +40,24 @@ h1{margin:0;font-size:36px;letter-spacing:-.04em}.toggle{display:inline-flex;mar
 @media(max-width:700px){.record{scale:1}.nav{left:4vw;right:4vw;gap:8px;top:2vh}.links{gap:3vw}.brand{gap:5px}h1{font-size:27px}.detail p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.wall{top:91px;height:480px}
-.covers{position:absolute;inset:82px 0 62px}
-.caption{position:absolute;inset:auto 0 27px}
-.hint{position:absolute;inset:auto 0 0;margin:0}
-.shelf{pointer-events:auto}
+
+.wall{top:90px;width:min(var(--width,1025px),910px);left:var(--wall-center,753px);transform:translateX(-50%);height:430px}
+.wall h1{font-size:clamp(32px,5vw,60px);line-height:1.1}
 .album{width:var(--album-size,292px)}
 .track{gap:var(--album-gap,22px)}
-.spine{width:64px;height:calc((var(--height) + 14px)*2);font-size:22px;padding:11px 12px 30px}
-.detail{gap:5px;position:absolute;inset:65px 0 auto}
-.record{scale:var(--record-scale,2.24);height:calc(178px * var(--record-scale,2.24));transform-origin:top center}
-.detail .record{clip-path:none}
-.shelf{bottom:154px;z-index:2}
-.scene:has(.detail:not([hidden])) .shelf{bottom:41px}
-.scene:has(.detail:not([hidden])) .spine{height:130px;font-size:15px}
-@media(max-width:700px){.spine{width:46px;font-size:17px}.wall{height:480px}}
+.covers{position:absolute;inset:92px 0 47px}
+.caption{position:absolute;inset:auto 0 12px}
+.hint{position:absolute;inset:auto 0 0;margin:0}
+.detail{position:absolute;inset:102px 0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;justify-items:start;column-gap:24px;text-align:left}
+.detail[hidden]{display:none}
+.detail .record{grid-row:1/4;align-self:center;justify-self:start;scale:var(--record-scale,1.7);transform-origin:top left;height:303px;margin-left:12px;margin-right:0}
+.detail h2{align-self:end;font-size:30px}.detail p{padding:0}.controls{align-self:start;justify-content:flex-start}
+@media(max-width:700px){
+ .wall{top:102px}
+ .detail{inset:88px 0 auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto;justify-items:center;text-align:center;gap:7px}
+ .detail .record{grid-row:auto;justify-self:center;transform-origin:top center;margin:0 55px 0 0;height:210px}
+ .detail h2{font-size:21px}.controls{justify-content:center}
+}
 </style></head><body>
 <nav class="nav" aria-label="网站导航">
   <a class="brand" href="/home/">
@@ -90,7 +93,8 @@ function fit() {
   const visible = right - left;
   scene.style.setProperty('--album-size', Math.min(292, visible * .57) + 'px');
   scene.style.setProperty('--album-gap', Math.min(22, visible * .045) + 'px');
-  scene.style.setProperty('--record-scale', Math.min(2.24, visible / 305));
+  scene.style.setProperty('--record-scale', innerWidth <= 700 ? Math.min(1.18, visible / 305) : Math.min(1.7, visible / 515));
+  scene.style.setProperty('--wall-center', (left + right) / 2 + 'px');
   scene.style.setProperty('--scale', scale);
   scene.style.setProperty('--left', left + 'px');
   scene.style.setProperty('--width', (right - left) + 'px');

@@ -139,6 +139,21 @@ nav.menu,a.mark { display:none }
 #portfolio li { padding:12px 0; border-bottom:1px solid #ffffff30 }
 #portfolio li a { color:inherit; text-decoration:underline; display:inline-block; margin:6px 12px 0 0 }
 #portfolio button { color:inherit; background:transparent; border:1px solid currentColor; padding:5px 10px; float:right; cursor:pointer }
+
+#portfolio .project-photo { display:none }
+#portfolio.project-spread { width:min(850px,calc(100% - 28px)); padding:0; background:#f2e6cd; color:#24190f; border:2px solid #8c6744 }
+#portfolio.project-spread h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#portfolio.project-spread form { position:absolute; top:12px; right:12px; z-index:1 }
+#portfolio.project-spread ol { padding:0; margin:0; list-style:none }
+#portfolio.project-spread li:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; align-items:stretch; padding:0; border:0; min-height:320px }
+#portfolio.project-spread .project-photo { display:block; width:100%; height:100%; max-height:55dvh; object-fit:contain; padding:22px; background:#e5d6b7 }
+#portfolio.project-spread section { padding:48px 26px 28px; background:linear-gradient(90deg,#c8b58f,#f2e6cd 18px) }
+#portfolio.project-spread p { line-height:1.65 }
+@media(max-width:600px) {
+  #portfolio.project-spread li:not([hidden]) { grid-template-columns:1fr }
+  #portfolio.project-spread .project-photo { height:auto; max-height:38dvh; padding:16px }
+  #portfolio.project-spread section { padding:18px; background:#f2e6cd }
+}
 </style>
 </head>
 <body class="has-opening">
@@ -152,11 +167,11 @@ nav.menu,a.mark { display:none }
   <form method="dialog"><button>关闭</button></form>
   <h1 id="portfolioTitle">叶馨的项目</h1>
   <ol>
-    <li><strong>全自动剪辑工具</strong><br><a href="/projects/baida-clip/">查看项目</a></li>
-    <li><strong>In full bloom</strong><br><a href="/bloom/?demo=peony-gesture">体验交互 Demo</a></li>
-    <li><strong>打官司助手</strong><br><a href="/projects/zhengmu/web.html">体验网页版</a></li>
-    <li><strong>咔卡</strong><br><a href="/projects/kaka/">查看项目</a><a href="/projects/kaka/demo.html">体验 Demo</a></li>
-    <li><strong>HR 搭档</strong><br><a href="/projects/pally/">体验 Demo</a></li>
+    <li><img class="project-photo" src="/assets/projects/baida-clip-shelf.webp" alt="全自动剪辑工具 项目画面" loading="lazy"><section><h2>全自动剪辑工具</h2><p>AI 视频剪辑工作流，面向需要整理素材并完成剪辑的创作者。</p><a href="/projects/baida-clip/">查看项目</a></section></li>
+    <li><img class="project-photo" src="/assets/projects/peony-gesture-shelf.webp" alt="In full bloom 项目画面" loading="lazy"><section><h2>In full bloom</h2><p>用手势控制牡丹绽放的网页交互实验，探索动作如何融入数字花朵。</p><a href="/bloom/?demo=peony-gesture">体验交互 Demo</a></section></li>
+    <li><img class="project-photo" src="/assets/projects/litigation-workbench-shelf.webp" alt="打官司助手 项目画面" loading="lazy"><section><h2>打官司助手</h2><p>面向律师的网页版办案工作台，用来梳理案件材料、证据与诉讼策略。</p><a href="/projects/zhengmu/web.html">体验网页版</a></section></li>
+    <li><img class="project-photo" src="/assets/projects/kaka-shelf.webp" alt="咔卡 项目画面" loading="lazy"><section><h2>咔卡</h2><p>把日常饮食记录融入像素农场，通过农场的变化反馈用户的饮食选择。</p><a href="/projects/kaka/">查看项目</a><a href="/projects/kaka/demo.html">体验 Demo</a></section></li>
+    <li><img class="project-photo" src="/assets/projects/pally-hr-shelf.webp" alt="HR 搭档 项目画面" loading="lazy"><section><h2>HR 搭档</h2><p>AI 人事工作台的交互 Demo，展示人事任务在同一工作台中的操作流程。</p><a href="/projects/pally/">体验 Demo</a></section></li>
   </ol>
 </dialog>
 <script>
@@ -166,6 +181,7 @@ nav.menu,a.mark { display:none }
     projectEntries.forEach((entry, position) => {
       entry.hidden = index !== undefined && position !== index;
     });
+    portfolio.classList.toggle('project-spread', index !== undefined);
     portfolio.showModal();
   }
   document.getElementById('openPortfolio').addEventListener('click', () => showProject());
@@ -210,7 +226,7 @@ nav.menu,a.mark { display:none }
 <script>
   const previewFallback = document.getElementById('previewFallback');
   setTimeout(() => { previewFallback.hidden = false; }, 8000);
-  import('/assets/star/portfolio.js?v=3').catch(() => { previewFallback.hidden = false; });
+  import('/assets/star/project-book.js?v=1').catch(() => { previewFallback.hidden = false; });
 </script>
 <noscript><style>#previewFallback[hidden]{display:grid}</style></noscript>
 </body>

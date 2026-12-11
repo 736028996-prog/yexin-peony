@@ -201,7 +201,7 @@ nav.menu,a.mark { display:none }
 <div id="long"><div class="sheetWrap"><div class="sheet"></div></div></div>
 
 <div class="curtain" aria-hidden="true"><div class="line"><i id="lineFill"></i></div></div>
-<div id="plain"><h1>项目书架</h1><p>书架上的每本书对应一个项目。</p><ol id="plainList"></ol></div>
+<div id="plain"><h1>项目书架</h1><p>点击书架放大，再点一本书查看项目。</p><ol id="plainList"></ol></div>
 
 <div id="previewFallback" hidden>
   <p>3D 书房还在加载，或当前浏览器无法显示。</p>
@@ -210,7 +210,7 @@ nav.menu,a.mark { display:none }
 <script>
   const previewFallback = document.getElementById('previewFallback');
   setTimeout(() => { previewFallback.hidden = false; }, 8000);
-  import('/assets/star/portfolio.js?v=2').catch(() => { previewFallback.hidden = false; });
+  import('/assets/star/portfolio.js?v=3').catch(() => { previewFallback.hidden = false; });
 </script>
 <noscript><style>#previewFallback[hidden]{display:grid}</style></noscript>
 </body>

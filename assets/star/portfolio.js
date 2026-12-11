@@ -1275,7 +1275,6 @@ const st = {
 const raycaster = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 function rayHit(cx, cy) {
-  if (!HOVER) return -1;
   ndc.set((cx / innerWidth) * 2 - 1, -(cy / innerHeight) * 2 + 1);
   raycaster.setFromCamera(ndc, camera);
   const hits = raycaster.intersectObjects(hitMeshes, false);
@@ -1708,7 +1707,13 @@ canvas.addEventListener('pointerdown', e => {
   if (st.mode === 'shelf') {
     const i = rayHit(e.clientX, e.clientY);
     if (overShade() && HOVER) { toggleLamp(); return; }
-    if (i >= 0) { window.showProject(i); }
+    const topLeft = toScreen(new THREE.Vector3(SHELF.x0, SHELF.top, SHELF.zf));
+    const bottomRight = toScreen(new THREE.Vector3(SHELF.x1, SHELF.lo, SHELF.zf));
+    const onShelf = e.clientX >= topLeft.x && e.clientX <= bottomRight.x &&
+      e.clientY >= topLeft.y && e.clientY <= bottomRight.y;
+    if (mn < .95 && (i >= 0 || onShelf)) setMn(1);
+    else if (i >= 0) window.showProject(i);
+    else if (mn >= .95 && !onShelf) setMn(0);
     return;
   }
   if (st.mode === 'open' || st.mode === 'full') {
@@ -1736,6 +1741,7 @@ addEventListener('keydown', e => {
     else if (st.mode === 'open' || st.mode === 'opening') putBack();
     else if (st.awayMode) back();
     else if (st.list > .02) setList(false);
+    else if (mn > 0 && !document.getElementById('portfolio').open) setMn(0);
     return;
   }
   if (k === 'l' || k === 'L') { toggleLamp(); return; }

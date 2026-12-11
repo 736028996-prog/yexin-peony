@@ -3,53 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0a09">
-<title>项目 — 叶馨</title>
-<meta name="description" content="Halden. 手工陶器展厅：四件手拉坯陶器，拖动这一排，点开看它原地转一圈。">
-<link rel="preload" href="/assets/halden/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/halden/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/halden/halden.css?v=11">
+<title>项目 · 叶馨</title>
+<meta name="description" content="Twenty-four night-sky atlases on a lamplit shelf.">
+<link rel="preload" href="/assets/star/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">
+{"imports":{"three":"/assets/star/vendor/three.module.js","three/addons/":"/assets/star/vendor/"}}
+</script>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/star/inter-var.woff2) format('woff2')}
+:root{--bg:#070919;--fg:#f4eee4;--ink:244,238,228;--out:cubic-bezier(.33,1,.68,1);--in-out:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--fg);font-family:'Inter','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+canvas#room{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+canvas#room.is-over{cursor:pointer}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:1;transition:opacity .6s var(--out);
+  background:radial-gradient(120% 90% at 45% 42%,transparent 45%,rgba(0,0,0,.5)),linear-gradient(180deg,transparent 72%,rgba(4,5,12,.72))}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+html.lite .grain{display:none}
+
+nav.menu{position:fixed;left:66px;top:11px;z-index:10;display:flex;gap:45px;font-size:13px;font-weight:500;letter-spacing:-.01em;opacity:0;pointer-events:none;transition:opacity .45s var(--out)}
+nav.menu button{position:relative;padding:2px 0;color:rgba(var(--ink),.92);transition:color .2s}
+nav.menu button::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s var(--out)}
+nav.menu button:hover{color:rgb(var(--ink))}
+nav.menu button:hover::after,nav.menu button[aria-pressed=true]::after{transform:scaleX(1)}
+
+.views{position:fixed;top:4px;right:51px;z-index:10;display:flex;gap:17px;opacity:0;pointer-events:none;transition:opacity .45s var(--out)}
+.views button{width:36px;height:30px;display:grid;place-items:center;opacity:.55;transition:opacity .2s}
+.views button:hover{opacity:.8}
+.views button[aria-pressed=true]{opacity:1}
+.views svg{width:22px;height:18px;stroke:rgb(var(--ink));stroke-width:1.4;fill:none}
+
+a.mark{position:fixed;left:64px;bottom:71px;z-index:10;font-size:97.6px;line-height:.9;letter-spacing:-.035em;color:#eee2cc;text-shadow:0 1px 18px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .45s var(--out)}
+a.mark b{display:block;font-weight:700;letter-spacing:.012em}
+a.mark span{display:block;font-weight:300;margin-top:6px;letter-spacing:.01em}
+
+body.ui-in.is-ready nav.menu,body.ui-in.is-ready .views,body.ui-in.is-ready a.mark{opacity:1;pointer-events:auto}
+body.is-leaving-shelf nav.menu,body.is-leaving-shelf .views,body.is-leaving-shelf a.mark,body.is-in nav.menu,body.is-in .views,body.is-in a.mark{opacity:0!important;pointer-events:none!important}
+body.is-listed a.mark,body.is-away a.mark{opacity:0!important;pointer-events:none!important}
+body.is-away .views{opacity:0!important;pointer-events:none!important}
+
+#label{position:fixed;left:0;top:0;width:min(25em,70vw);z-index:8;pointer-events:none}
+#label .line{position:absolute;bottom:100%;left:0;width:1px;height:var(--lineH,80px);background:rgba(var(--ink),.8);transform-origin:top;transform:scaleY(0);transition:transform .3s var(--out)}
+#label.is-on .line{transform:scaleY(1);transition:transform .7s var(--out)}
+#label .words{position:absolute;left:0;top:14px;text-align:left}
+#label h2{font-size:19px;font-weight:500;letter-spacing:-.02em;margin-bottom:4px;text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.7);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .5s var(--out)}
+#label p{font-size:15px;line-height:1.5;color:rgba(var(--ink),.8);text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.7);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .5s var(--out)}
+#label.is-on h2{opacity:1;transform:none;transition-delay:.3s}
+#label.is-on p{opacity:1;transform:none;transition-delay:.4s}
+
+#tiles{position:fixed;inset:0;z-index:6;pointer-events:none}
+#tiles .tile{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#05060f;visibility:hidden;will-change:transform}
+#tiles .tile.is-shown{visibility:visible}
+#tiles .tile canvas{display:block;width:100%;height:100%}
+body.is-in #tiles .tile.is-active{pointer-events:auto}
+#tether{position:fixed;left:0;top:0;width:1px;z-index:7;background:rgba(var(--ink),.8);transform-origin:bottom;transform:scaleY(0);pointer-events:none}
+
+#cursorTag{position:fixed;left:0;top:0;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:20;display:grid;place-items:center;font-size:13px;font-weight:500;color:#161412;pointer-events:none}
+#cursorTag i{position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 10px rgba(0,0,0,.16);transform:scale(0);transition:transform .3s var(--out),background .25s}
+#cursorTag span{position:relative;opacity:0;transition:opacity .4s .1s}
+#cursorTag.is-on i{transform:scale(1)}
+#cursorTag.is-on span{opacity:1}
+#cursorTag.is-back i{background:#0c0c0e9e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cursorTag.is-back span{color:#f1ece2eb}
+#cursorTag.swap span{opacity:0;transition:opacity .1s}
+
+#hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:12;font-size:13px;font-weight:500;color:rgba(var(--ink),.72);text-shadow:0 1px 10px rgba(0,0,0,.8);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+body.is-reading:not(.is-in) #hint{opacity:1;transition:opacity .35s var(--out) .25s}
+#inHint{position:fixed;left:50%;bottom:28px;z-index:22;padding:9px 16px;border-radius:99px;background:#0c0c0e9e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:500;color:#f1ece2eb;white-space:nowrap;transform:translateX(-50%) scale(.6);opacity:0;transition:opacity .2s,transform .3s var(--out);pointer-events:none}
+#inHint span{opacity:0;transition:opacity .4s .4s}
+body.is-in #inHint{opacity:1;transform:translateX(-50%) scale(1);transition:opacity .3s .3s,transform .3s var(--out) .3s}
+body.is-in #inHint span{opacity:1}
+#inHint.is-used{opacity:0;transition:opacity .6s}
+
+#close{position:fixed;top:22px;right:28px;z-index:24;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .6s linear(0,.32 8%,.72 18%,1.02 30%,1.126 40%,1.09 52%,1.01 66%,.995 80%,1)}
+body.is-in #close,body.is-away #close,body.is-long #close{opacity:1;transform:none;pointer-events:auto}
+#close svg{width:27px;height:27px;transition:transform .5s linear(0,.4 12%,.9 28%,1.08 42%,1.02 62%,1)}
+#close:hover{background:#ecebe7}
+#close:hover svg{transform:rotate(90deg)}
+
+#awayHint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:12;font-size:13px;font-weight:500;color:rgba(var(--ink),.72);text-shadow:0 1px 10px rgba(0,0,0,.8);opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+body.is-away #awayHint{opacity:1;transition:opacity .4s var(--out) .8s}
+
+.curtain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:1;transition:opacity 1.3s var(--in-out)}
+body.is-ready .curtain{opacity:0}
+.curtain::before{content:'';position:absolute;inset:0;background:#070919;transition:opacity 1s var(--in-out)}
+body.is-opening .curtain::before{opacity:0}
+.curtain .line{position:fixed;left:50%;bottom:32px;width:96px;height:1px;margin-left:-48px;background:rgba(var(--ink),.16);opacity:0;animation:lineIn .6s var(--out) .3s forwards}
+.curtain .line>i{position:absolute;inset:0;background:rgba(var(--ink),.72);transform-origin:left;transform:scaleX(.06);transition:transform .6s var(--out)}
+@keyframes lineIn{to{opacity:1}}
+
+#long{position:fixed;inset:0;z-index:21;display:none;justify-content:center;pointer-events:none}
+body.is-long #long{display:flex}
+#long .sheetWrap{position:relative;width:min(460px,100vw - 30px);height:100%;overflow:hidden;opacity:0;transition:opacity .4s var(--out);pointer-events:auto}
+body.is-long #long .sheetWrap{opacity:1}
+#long .sheet{position:absolute;left:0;right:0;top:68px;background:#fff;color:rgb(30,26,40);border-radius:4px 4px 0 0;padding:30px 30px 60px;will-change:transform}
+#long .num{float:right;font-size:12px;font-weight:500;opacity:.55}
+#long h3{font-size:12px;font-weight:600;letter-spacing:.06em;line-height:1.5;color:rgba(30,26,40,.9)}
+#long h4{font-size:19px;font-weight:500;opacity:.9}
+#long .t{font-size:15px;opacity:.5;margin-bottom:14px}
+#long p{font-size:14px;line-height:1.55;opacity:.62;margin-bottom:16px}
+#long p b{font-weight:500;opacity:1}
+#long .ph{width:62%;aspect-ratio:236/300;margin:26px 0 18px;border-radius:2px;background:#0d1222;background-size:cover;background-position:center}
+#long .live{width:100%;aspect-ratio:3/4;margin-top:22px;border-radius:2px;background:#05060f}
+
+#plain{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:760px){
+  nav.menu{left:20px;top:16px;gap:28px}
+  a.mark{left:20px;bottom:24px;font-size:54px}
+  #label h2{font-size:17px}
+  #label p{font-size:14px}
+  #inHint{font-size:12px}
+}
+@media (max-width:699px){.views{top:9px;right:8px;gap:4px}}
+@media (prefers-reduced-motion:reduce){
+  #close,#close svg,#cursorTag i,#inHint,.curtain,.curtain .line{transition:none!important;animation:none!important}
+  .curtain .line{opacity:1}
+}
+nav.menu,a.mark { display:none }
+#previewFallback { position:fixed; z-index:100; inset:0; display:grid; place-content:center; gap:1rem; text-align:center; background:#070710; color:#eee2cc }
+#previewFallback a { color:inherit; text-decoration:underline }
+#previewFallback[hidden],body.is-ready #previewFallback { display:none }
+
+.site-nav { position:fixed; inset:0 0 auto; z-index:101; display:flex; flex-wrap:wrap; gap:clamp(12px,3vw,32px); padding:14px 22px; background:#070710e8 }
+.site-nav a { color:#eee2cc }
+.site-nav [aria-current] { text-decoration:underline }
+.views[hidden] { display:none }
+#openPortfolio { position:fixed; z-index:101; left:22px; bottom:22px; padding:12px 18px; color:#f5ead5; background:#19161b; border:1px solid #b1925f; border-radius:8px; cursor:pointer }
+#portfolio { color:#eee2cc; background:#17141b; border:1px solid #b1925f; border-radius:12px; padding:24px; width:min(540px,calc(100% - 32px)); max-height:85dvh; overflow:auto; margin:auto }
+#portfolio::backdrop { background:#0009 }
+#portfolio ol { padding-left:24px }
+#portfolio li { padding:12px 0; border-bottom:1px solid #ffffff30 }
+#portfolio li a { color:inherit; text-decoration:underline; display:inline-block; margin:6px 12px 0 0 }
+#portfolio button { color:inherit; background:transparent; border:1px solid currentColor; padding:5px 10px; float:right; cursor:pointer }
+</style>
 </head>
-<body>
-<main id="stage">
-  <canvas id="room" aria-hidden="true"></canvas>
-  <div id="shadow" aria-hidden="true"></div>
-  <canvas id="gl" aria-hidden="true"></canvas>
+<body class="has-opening">
+<nav class="site-nav" aria-label="网站导航">
+  <a href="/home/">首页</a><a href="/projects/" aria-current="page">项目</a>
+  <a href="/articles/">文章</a><a href="/about/">关于我</a>
+  <a href="/projects/gallery/">项目档案</a>
+</nav>
+<button type="button" id="openPortfolio" aria-haspopup="dialog">打开项目册 · 5 个项目</button>
+<dialog id="portfolio" aria-labelledby="portfolioTitle">
+  <form method="dialog"><button>关闭</button></form>
+  <h1 id="portfolioTitle">叶馨的项目册</h1>
+  <ol>
+    <li><strong>全自动剪辑工具</strong><br><a href="/projects/baida-clip/">查看项目</a></li>
+    <li><strong>In full bloom</strong><br><a href="/bloom/?demo=peony-gesture">体验交互 Demo</a></li>
+    <li><strong>打官司助手</strong><br><a href="/projects/zhengmu/web.html">体验网页版</a></li>
+    <li><strong>咔卡</strong><br><a href="/projects/kaka/">查看项目</a><a href="/projects/kaka/demo.html">体验 Demo</a></li>
+    <li><strong>HR 搭档</strong><br><a href="/projects/pally/">体验 Demo</a></li>
+  </ol>
+</dialog>
+<script>
+  document.getElementById('openPortfolio').addEventListener('click', () => {
+    document.getElementById('portfolio').showModal();
+  });
+</script>
+<canvas id="room" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
-  <h1 id="brand"><span class="sq">Halden.</span></h1>
-  <p id="lede">这些陶器就是我做过的项目 · 点开一件，看它在做什么</p>
-  <p id="hint">拖动这一排 · 点一件看详情 · <a class="more" href="/projects/gallery/">全部项目</a></p>
+<nav class="menu" aria-label="Site">
+  <button id="aboutBtn" type="button" aria-label="About"></button>
+  <button id="contactBtn" type="button" aria-label="Contact"></button>
+</nav>
 
-  <nav id="nav" aria-label="展厅导航">
-    <div class="search"><span>Search</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.2 3.2"/></svg></div>
-    <ul class="cats">
-      <li>New</li>
-      <li>Vessels</li>
-      <li>Tableware</li>
-      <li>Objects</li>
-      <li>Gifts</li>
-    </ul>
-    <ul class="acct">
-      <li>Bag<sup>2</sup></li>
-      <li>Wishlist<sup>10</sup></li>
-      <li>Account</li>
-      <li><a href="/projects/gallery/">项目档案</a></li>
-    </ul>
-  </nav>
+<div class="views" hidden role="group" aria-label="View">
+  <button id="viewShelf" type="button" aria-label="Shelf view" aria-pressed="true">
+    <svg viewBox="0 0 22 18" aria-hidden="true"><path d="M4 2v14M8.7 2v14M13.3 2v14M18 2v14"/></svg>
+  </button>
+  <button id="viewList" type="button" aria-label="List view" aria-pressed="false">
+    <svg viewBox="0 0 22 18" aria-hidden="true"><path d="M2 3.5h18M2 9h18M2 14.5h18"/></svg>
+  </button>
+</div>
 
-  <section id="pdp" aria-live="polite" aria-hidden="true">
-    <h2 id="title"><span class="sq">Sora Vase</span></h2>
-    <div id="card" role="dialog" aria-label="产品信息">
-      <p class="kicker"></p>
-      <p class="copy"></p>
-      <p class="price"><span class="sq">01</span></p>
-      <button type="button" class="add">打开项目 →</button>
-    </div>
-    <button type="button" id="close">Close</button>
-  </section>
+<a class="mark" href="#" aria-label="Star Atlas, home"></a>
 
-  <div class="sr" id="srlist" role="group" aria-label="陶器列表"></div>
-</main>
-<script src="/assets/halden/halden.js?v=11" defer></script>
+<div id="label" aria-live="polite"><div class="line"></div><div class="words"><h2></h2><p></p></div></div>
+<div id="tiles" aria-hidden="true"></div>
+<div id="tether" aria-hidden="true"></div>
+<div id="cursorTag" aria-hidden="true"><i></i><span>Open</span></div>
+<p id="hint">Click the page to open it · Esc puts it back</p>
+<div id="inHint" aria-hidden="true"><span>Move to stir the stars · click for a shooting star</span></div>
+<button id="close" type="button" aria-label="Close"><svg viewBox="0 0 27 27" aria-hidden="true"><path d="M7 7l13 13M20 7L7 20" stroke="#161412" stroke-width="2" fill="none"/></svg></button>
+<p id="awayHint" aria-hidden="true">Esc to return</p>
+<div id="long"><div class="sheetWrap"><div class="sheet"></div></div></div>
+
+<div class="curtain" aria-hidden="true"><div class="line"><i id="lineFill"></i></div></div>
+<div id="plain"><h1>项目书架</h1><p>书架上的一本项目册收录了五个项目。</p><ol id="plainList"></ol></div>
+
+<div id="previewFallback" hidden>
+  <p>3D 书房还在加载，或当前浏览器无法显示。</p>
+  <a href="/projects/gallery/">查看项目档案</a>
+</div>
+<script>
+  const previewFallback = document.getElementById('previewFallback');
+  setTimeout(() => { previewFallback.hidden = false; }, 8000);
+  import('/assets/star/portfolio.js?v=1').catch(() => { previewFallback.hidden = false; });
+</script>
+<noscript><style>#previewFallback[hidden]{display:grid}</style></noscript>
 </body>
 </html>

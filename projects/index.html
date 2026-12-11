@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .serif{font-family:"Libre Caslon Display",LibreCaslonDisplay,"Songti SC",SimSun,serif;font-weight:400}
 
 /* background video (decorative) */
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#05070a url(/assets/video/crystal-bloom-poster.jpg) center 55%/cover no-repeat}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#05070a url(/assets/video/blue-gradient-orb-poster.jpg) center 55%/cover no-repeat}
 .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:0;transition:opacity 1.2s ease;filter:saturate(1.05)}
 .bg-video.is-live{opacity:1}
 .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,#00000047 0%,#00000026 24%,#0000002e 55%,#000000a6 100%),linear-gradient(180deg,#0000 24%,#0000009e 36%,#0000009e 58%,#0000 72%),radial-gradient(115% 75% at 52% 42%,#0000 34%,#0000008c 100%)}
@@ -82,7 +82,7 @@ canvas#scene.ready{visibility:visible}
 }
 @media (prefers-reduced-motion:reduce){
   .bg-video{display:none}
-  .bg{background:#05070a url(/assets/video/crystal-bloom-poster.jpg) center 55%/cover no-repeat}
+  .bg{background:#05070a url(/assets/video/blue-gradient-orb-poster.jpg) center 55%/cover no-repeat}
   .shelf-book{transition:none}
   .links a,.links button,.row a{transition:none}
 }
@@ -90,8 +90,8 @@ canvas#scene.ready{visibility:visible}
 </head>
 <body>
 <div class="bg" aria-hidden="true">
-  <video class="bg-video" id="bgVideo" poster="/assets/video/crystal-bloom-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1">
-    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_154629_a31a2372-bd54-4f7e-ac9b-21246141a664.mp4" type="video/mp4">
+  <video class="bg-video" id="bgVideo" poster="/assets/video/blue-gradient-orb-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260302_094301_a14978cb-069c-4fdb-a8cb-57d2d0de50fb.mp4" type="video/mp4">
   </video>
   <div class="bg-scrim"></div>
 </div>

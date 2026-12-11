@@ -631,11 +631,6 @@ footer a:hover{color:var(--gold)}
       <div class="tag"><i></i>开源免费 · 本地运行 · MIT 协议</div>
       <h1>把录像扔进去，<br><span class="gold">剩下的交给它</span></h1>
       <p class="sub">全自动剪辑工具是一个<b>会长成你样子的 AI 剪辑团队</b>：长录像自动转写、挑片段、剪辑、写文案、做封面、多平台定时发布，再用发布数据反过来改进自己。</p>
-      <div class="copybox">
-        <div class="txt" id="short1"></div>
-        <button class="btn" data-copy="short"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>复制一句话</span></button>
-      </div>
-      <div class="hint">粘贴给你的 AI Agent，它会帮你下载、安装、配置好，需要你动手的地方会停下来告诉你。</div>
       <div class="agents">支持
         <span class="a">Claude Code</span><span class="a">Codex</span><span class="a">Cursor CLI</span><span class="a">Pi</span>
       </div>
@@ -827,7 +822,7 @@ footer a:hover{color:var(--gold)}
       <details class="rv"><summary>支持哪些平台？</summary><p>抖音最成熟；视频号、小红书、B站、快手还在实验中，可能偶尔要你在发布页手动补一两步。想发哪几个自己选。发布通过浏览器完成，登录由你自己来。</p></details>
       <details class="rv"><summary>会不会自己乱发、乱改？</summary><p>不会。默认在挑片段、看成片、选封面、确认发布这 4 步等你拍板；发布只会设成定时；标准的修改只提建议，你同意后才生效。想更省心，可以逐个打开「AI 代审」开关。AI 做到一半觉得不对，也能随时点「不做了」关掉。</p></details>
       <details class="rv"><summary>能在手机或另一台电脑上看工作台吗？</summary><p>可以。在配置里打开「工作台局域网」，同一个 Wi‑Fi 下的设备就能打开工作台；打开前必须先设一个密码，没设密码不让开。默认只有本机能看。</p></details>
-      <details class="rv"><summary>我不会写代码，能用吗？</summary><p>能。复制上面那一句话交给你的 AI，它会一步步问你几个问题、帮你装好。日常用本地的网页工作台点按钮就行，不用碰命令行。</p></details>
+      <details class="rv"><summary>我不会写代码，能用吗？</summary><p>能。交给你的 AI Agent，它会一步步问你几个问题、帮你装好。日常用本地的网页工作台点按钮就行，不用碰命令行。</p></details>
     </div>
   </div>
 </section>
@@ -835,17 +830,8 @@ footer a:hover{color:var(--gold)}
 <!-- 结尾 -->
 <section class="end" id="start">
   <div class="wrap">
-    <h2 class="rv">一句话，<span class="gold">开始养你的剪辑团队</span></h2>
-    <p class="lead rv" style="margin:0 auto">复制下面这句话，粘贴给你的 AI Agent 就行。</p>
-    <div class="copybox rv">
-      <div class="txt" id="short2"></div>
-      <button class="btn" data-copy="short"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>复制一句话</span></button>
-    </div>
-    <details class="full rv">
-      <summary>想让 AI 更小心一点？看完整版提示词</summary>
-      <pre id="fullp"></pre>
-      <button class="btn" data-copy="full"><span>复制完整版</span></button>
-    </details>
+    <h2 class="rv">开始养你的<span class="gold">剪辑团队</span></h2>
+    <p class="lead rv" style="margin:0 auto">装好之后，日常就在本地的网页工作台里点按钮，不用碰命令行。</p>
     <p class="req rv">Mac（Apple 芯片） · ChatCut · Claude Code / Codex / Cursor CLI / Pi 任选其一</p>
   </div>
 </section>
@@ -859,27 +845,6 @@ footer a:hover{color:var(--gold)}
 
 <script>
 const REPO="https://github.com/736028996-prog/baida-clip";
-const SHORT=`请把 ${REPO} 克隆到我的电脑（没有 git 就先帮我装），完整阅读 AGENTS.md，按「第一次启动」帮我部署；需要我本人操作的地方用大白话告诉我，并等我做完再继续。`;
-const FULL=`请把 ${REPO} 克隆到我的电脑（没有 git 就先帮我装），
-进入项目后完整阅读 AGENTS.md，按其中「第一次启动」部署：
-按「启动问卷.md」一次问我一两题生成 配置.json，
-运行 python3 3-工具/check_env.py --fix，缺的工具你能装就直接装，需要我操作的用大白话告诉我并等我，
-最后运行 python3 3-工具/verify_flow.py，用大白话告诉我结果和下一步。
-不要编造路径或账号，不代填密码，人工关卡（挑选 / 看片 / 授权发布 / 改标准）不要代做。`;
-document.getElementById("short1").textContent=SHORT;
-document.getElementById("short2").textContent=SHORT;
-document.getElementById("fullp").textContent=FULL;
-
-function copyText(t){
-  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
-  return new Promise((ok,no)=>{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")?ok():no()}catch(e){no(e)}a.remove()});
-}
-document.querySelectorAll("[data-copy]").forEach(b=>{
-  const lab=b.querySelector("span"),orig=lab.textContent;
-  b.addEventListener("click",()=>{
-    copyText(b.dataset.copy==="full"?FULL:SHORT).then(()=>{b.classList.add("done");lab.textContent="已复制，去粘贴给 AI 吧";setTimeout(()=>{b.classList.remove("done");lab.textContent=orig},2400)}).catch(()=>{lab.textContent="复制失败，请手动选中复制"});
-  });
-});
 
 /* 首屏动画 */
 const STEPS=[["📥","收件","AI"],["🎧","转写 + 复盘","AI"],["👤","挑片段","你"],["✂️","剪辑","AI"],["👤","看成片","你"],["✍️","写文案","AI"],["🎨","做封面","AI"],["👤","选封面 · 确认发布","你"],["⏰","定时发布","AI"]];

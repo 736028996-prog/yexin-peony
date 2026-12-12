@@ -63,7 +63,9 @@ h1{margin:0;font-size:36px;letter-spacing:-.04em}.toggle{display:inline-flex;mar
 .covers{position:relative;inset:auto;min-height:0;min-width:0}
 .track{height:100%}
 .album{height:calc(100% / 1.23 - 8px);aspect-ratio:auto}
-.album img{max-height:125px}
+.album img{max-height:250px;min-height:0}
+.album{grid-template-rows:minmax(0,auto) auto}
+.album span{font-size:12px}
 .caption,.hint{position:static;inset:auto}
 .caption{min-height:52px}
 .detail{inset-block-start:120px}
@@ -103,7 +105,7 @@ function fit() {
   const half = innerWidth / (2 * scale);
   const left = Math.max(240, 800 - half + 9), right = Math.min(1265, 800 + half - 9);
   const visible = right - left;
-  scene.style.setProperty('--album-size', Math.min(292, visible * .57) + 'px');
+  scene.style.setProperty('--album-size', Math.min(420, visible * .79) + 'px');
   scene.style.setProperty('--album-gap', Math.min(22, visible * .045) + 'px');
   scene.style.setProperty('--record-scale', innerWidth <= 700 ? Math.min(1.18, visible / 305) : Math.min(1.7, visible / 515));
   scene.style.setProperty('--wall-center', (left + right) / 2 + 'px');
